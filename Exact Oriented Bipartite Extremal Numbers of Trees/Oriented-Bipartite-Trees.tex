@@ -1,0 +1,419 @@
+% Compile with XeLaTeX, pdfLaTeX, or Tectonic. The bibliography is included.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=27mm,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exact Oriented Bipartite Extremal Numbers of Trees},
+  pdfauthor={longjia X},
+  pdfsubject={Preprint. This manuscript has not been peer reviewed. A solution to Question 6.1 of Waite and Aydin.},
+  pdfkeywords={extremal graph theory, bipartite graphs, trees, prescribed embeddings}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\exor}{\operatorname{ex}_{\mathrm{bip}}^{\to}}
+\newcommand{\exb}{\operatorname{ex}_{\mathrm{bip}}}
+\newcommand{\diff}{\setminus}
+\newcommand{\du}{\mathbin{\dot\cup}}
+\newcommand{\size}[1]{\lvert#1\rvert}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Oriented bipartite extremal numbers of trees}}
+\fancyhead[R]{\small longjia X}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\fontsize{15.4}{19}\selectfont\bfseries
+   Exact Oriented Bipartite Extremal Numbers of Trees\par}
+  \vspace{7pt}
+  {\large longjia X\par}
+  \vspace{5pt}
+  {\small\itshape Preprint. This manuscript has not been peer reviewed.\par}
+\end{center}
+
+\begin{abstract}
+Let \(T\) be a tree with colour classes of sizes \(a\ge b\ge 2\).
+We determine the maximum number of edges in a bipartite graph with parts
+of sizes \(m\) and \(n\) that contains no copy of \(T\) with its \(b\)-vertex
+class in the first part and its \(a\)-vertex class in the second.
+For \(m\ge a(b-1)\) and \(n\ge b(a-1)\), the maximum is
+\((a-1)m+(b-1)n-2(a-1)(b-1)\).
+This answers Question~6.1 of Waite and Aydin.
+The proof combines two minimum-degree conditions by first embedding a
+path of length three. For trees with equal colour classes the formula
+also holds when both orientations are forbidden.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite, simple and undirected. Fix a tree \(T\) with
+bipartition \((A,B)\), where \(\size{A}=a\ge b=\size{B}\ge 1\).
+Write \(G=(M,N;E)\) for a bipartite graph with
+\(\size{M}=m\) and \(\size{N}=n\). An embedding of \(T\) in the
+\emph{prescribed orientation} is an injective edge-preserving map \(f\)
+with \(f(B)\subseteq M\) and \(f(A)\subseteq N\). Additional edges
+among the images are allowed. The choice of colour classes is fixed
+even when \(a=b\).
+
+Following Waite and Aydin~\cite[Section~5]{WA}, let
+\(\exor(m,n;T)\) denote the largest number of edges in such a graph
+\(G\) with no embedding in the prescribed orientation. Put
+\(\alpha=a-1\) and \(\beta=b-1\). For \(m\ge\beta\) and \(n\ge\alpha\),
+their Propositions~5.3 and~5.4 give
+\[
+ \alpha m+\beta n-2\alpha\beta
+ \ \le\ \exor(m,n;T)\ \le\
+ \alpha m+\beta n-\alpha\beta .
+\]
+They ask whether the lower bound is exact for each fixed tree when
+both parts are sufficiently large~\cite[Question~6.1]{WA}.
+
+\begin{theorem}\label{thm:main}
+Let \(T\) be a tree with specified colour classes of sizes
+\(a\ge b\ge1\). For all positive integers \(m,n\) satisfying
+\(m\ge a(b-1)\) and \(n\ge b(a-1)\), we have
+\begin{equation}\label{eq:answer}
+ \exor(m,n;T)=(a-1)m+(b-1)n-2(a-1)(b-1).
+\end{equation}
+\end{theorem}
+
+\noindent
+The thresholds need not be optimal. For instance, if \(a=4\) and \(b=3\),
+the answer is \(3m+2n-12\) whenever \(m\ge8\) and \(n\ge9\).
+At \((m,n)=(8,9)\) this gives \(30\) edges, compared with the previous
+upper bound of \(36\).
+
+\begin{proof}[Lower bound and the case \(b=1\)]
+Consider the disjoint union in~\cite[Proposition~5.3]{WA},
+\begin{equation}\label{eq:construction}
+ K_{\beta,n-\alpha}\ \du\ K_{m-\beta,\alpha},
+\end{equation}
+where the first coordinate of each complete bipartite graph refers
+to \(M\). A copy of the connected graph \(T\) must lie in one summand.
+The first has too few vertices in \(M\) and the second too few in \(N\).
+Together they have \(\beta(n-\alpha)+\alpha(m-\beta)\) edges.
+
+If \(b=1\), then \(T\) is a star with its centre in \(B\).
+Avoiding the prescribed copy is equivalent to requiring every vertex
+of \(M\) to have degree at most \(\alpha\). This gives the matching
+upper bound \(\alpha m\), including the case \(a=b=1\).
+\end{proof}
+
+For the upper bound we find two subgraphs, each short of a greedy
+embedding bound by one. A path of length three lets us compensate
+for both shortfalls at once. Starting from a single edge, the same
+argument bounds the remaining edge count.
+
+\newpage
+\section{Two subgraphs with complementary degree bounds}
+
+For a vertex \(v\) and a set \(Z\) of vertices, write
+\(d_Z(v)=\size{N_G(v)\cap Z}\). For \(X\subseteq M\) and
+\(Y\subseteq N\), let \(e(X,Y)\) count the edges between \(X\) and \(Y\).
+We use the deletion argument from the proof of
+\cite[Proposition~5.4]{WA} with two different pairs of parameters.
+
+\begin{lemma}\label{lem:delete}
+Let \(p,q\) be nonnegative integers with \(m\ge q\) and \(n\ge p\).
+If \(e(G)>pm+qn-pq\), then there are nonempty sets
+\(I\subseteq M\), \(J\subseteq N\) such that
+\[
+ d_J(x)\ge p+1\quad(x\in I),\qquad
+ d_I(y)\ge q+1\quad(y\in J).
+\]
+\end{lemma}
+
+\begin{proof}
+Start with \(I=M\) and \(J=N\). As long as possible, delete a vertex
+of \(I\) with at most \(p\) neighbours in \(J\), or a vertex of \(J\)
+with at most \(q\) neighbours in \(I\). Each deletion preserves
+\[
+ e(I,J)>p\size{I}+q\size{J}-pq.
+\]
+If \(\size{I}=q\) or \(\size{J}=p\), the right-hand side equals
+\(\size{I}\size{J}\), which is impossible. Thus the process stops with
+\(\size{I}>q\) and \(\size{J}>p\), and the remaining vertices have the
+required degrees.
+\end{proof}
+
+Assume henceforth that \(b\ge2\) and that \(m,n\) satisfy the bounds
+in Theorem~\ref{thm:main}. Suppose \(G\) contains no prescribed copy but
+\begin{equation}\label{eq:excess}
+ e(G)>F,\qquad F=\alpha m+\beta n-2\alpha\beta .
+\end{equation}
+The two thresholds in the theorem enter through the identities
+\begin{align*}
+ F-\bigl(\alpha m+(\beta-1)n-\alpha(\beta-1)\bigr)
+     &=n-\alpha(\beta+1)\ge0,\\
+ F-\bigl((\alpha-1)m+\beta n-(\alpha-1)\beta\bigr)
+     &=m-(\alpha+1)\beta\ge0 .
+\end{align*}
+Apply Lemma~\ref{lem:delete} to \(G\) first with \((p,q)=(\alpha,\beta-1)\)
+and then with \((p,q)=(\alpha-1,\beta)\). We obtain nonempty sets
+\(S,U\subseteq M\) and \(W,R\subseteq N\) satisfying
+\begin{align}
+ d_W(s)&\ge a     &&(s\in S), & d_S(w)&\ge b-1 &&(w\in W),\label{eq:SW}\\
+ d_R(u)&\ge a-1   &&(u\in U), & d_U(r)&\ge b   &&(r\in R).\label{eq:UR}
+\end{align}
+We have imposed no disjointness condition on \(S,U\) or on \(W,R\).
+
+\section{Delaying a leaf or a branch}
+
+When parents precede their children, each new vertex has just one
+previously embedded neighbour. We choose which vertices to place last.
+
+\begin{lemma}\label{lem:limits}
+The sets in \eqref{eq:SW} and \eqref{eq:UR} satisfy
+\begin{align}
+  d_R(x)\ge a-1 &\ \Longrightarrow\ d_N(x)\le a-1 &&(x\in M),\label{eq:leaf}\\
+ d_S(y)&\le b-1 &&(y\in N).\label{eq:branch}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:leaf}, the degree sum in \(A\) is \(a+b-1<2a\), so
+\(A\) contains a leaf \(\ell\). Send its neighbour to \(x\) and embed
+\(T-\ell\) from there, placing the other \(B\)-vertices in \(U\) and
+the remaining \(A\)-vertices in \(R\). By \(d_R(x)\ge a-1\) and
+\eqref{eq:UR}, every parent has at least as many neighbours in the
+required set as there are vertices of that colour in \(T-\ell\).
+An unused neighbour therefore exists at each step, even if \(x\notin U\).
+If \(d_N(x)\ge a\), we can add \(\ell\) at an unused neighbour of
+\(x\), a contradiction.
+
+For \eqref{eq:branch}, suppose that \(d_S(y)\ge b\) for some \(y\in N\).
+Root \(T\) at any vertex of \(B\), and choose \(t\in B\) at maximum
+distance from the root. Since \(b\ge2\), the vertex \(t\) has a parent
+\(v\in A\). All children of \(t\) are leaves, since a grandchild would
+be a more distant vertex of \(B\). Let \(L\) be the set of these
+children.
+
+Send \(v\) to \(y\) and embed \(T-(L\cup\{t\})\) greedily from \(v\),
+placing its \(B\)-vertices in \(S\) and its other \(A\)-vertices in
+\(W\). This tree has only \(b-1\) vertices in \(B\), so \eqref{eq:SW}
+suffices. The root image \(y\) may lie outside \(W\), since its degree
+into \(S\) is at least \(b\). We can now place \(t\) at an unused
+neighbour of \(y\) in \(S\). This vertex has at least \(a\) neighbours
+in \(W\), of which at most \(a-\size{L}\) have been used. Placing the
+leaves of \(L\) completes a forbidden copy.
+\end{proof}
+
+By \eqref{eq:SW}, every \(s\in S\) has \(d_N(s)\ge a\).
+Consequently \eqref{eq:leaf} gives \(d_R(s)\le a-2\). In view of
+\eqref{eq:UR} we obtain
+\begin{equation}\label{eq:separation}
+ S\cap U=\varnothing
+ \qquad\text{and}\qquad
+ d_{W\diff R}(s)\ge2\quad(s\in S).
+\end{equation}
+
+\section{Extending a prescribed path}
+
+Write \(G[P,Q]\) for the subgraph induced by \(P\cup Q\), where
+\(P\subseteq M\) and \(Q\subseteq N\). Once one vertex of \(B\) has been
+mapped into \(M\diff S\), at most \(b-1\) images can lie in \(S\).
+Similarly, placing one vertex of \(A\) in \(N\diff R\) leaves at most
+\(a-1\) images in \(R\). These two observations allow us to combine \eqref{eq:SW}
+and \eqref{eq:UR}.
+
+\begin{lemma}\label{lem:extend}
+Let \(S\subseteq P\subseteq M\) and \(R\subseteq Q\subseteq N\).
+Suppose that
+\begin{align*}
+ d_Q(x)\ge a &\quad\text{or}\quad d_R(x)\ge a-1 &&(x\in P),\\
+ d_P(y)\ge b &\quad\text{or}\quad d_S(y)\ge b-1 &&(y\in Q).
+\end{align*}
+Let a connected subtree of \(T\) be embedded in \(G[P,Q]\) in the
+prescribed orientation. If its image meets both \(P\diff S\) and
+\(Q\diff R\), the embedding extends to all of \(T\) in \(G[P,Q]\).
+\end{lemma}
+
+\begin{proof}
+Attach one vertex at a time to the embedded subtree. When the next
+vertex belongs to \(A\), at most \(a-1\) vertices of \(Q\) have been
+used. At least one of these lies outside \(R\), so at most \(a-2\)
+vertices of \(R\) have been used. Either degree bound for the parent
+therefore gives an unused neighbour in \(Q\). For a vertex of \(B\)
+the analogous counts are \(b-1\) in \(P\) and \(b-2\) in \(S\).
+The two original images outside \(S\) and \(R\) remain in place
+throughout the embedding.
+\end{proof}
+
+\begin{lemma}\label{lem:nocross}
+There are no edges between \(S\) and \(R\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(sr\in E\) with \(s\in S\) and \(r\in R\).
+By \eqref{eq:separation}, choose a neighbour \(w\in W\diff R\) of \(s\).
+By \eqref{eq:UR}, choose a neighbour \(u\in U\) of \(r\).
+As \(u\notin S\) and \(w\notin R\), we have a path on four distinct vertices
+\[
+ w\mathbin{-}s\mathbin{-}r\mathbin{-}u .
+\]
+Both colour classes of \(T\) have size at least two. Hence \(T\) is
+not a star and contains a path of length three. Map this path to
+\(w,s,r,u\) in order, starting at its endpoint in \(A\).
+
+Take \(P=S\cup U\) and \(Q=W\cup R\). Conditions \eqref{eq:SW}
+and \eqref{eq:UR} give the degree bounds in Lemma~\ref{lem:extend}.
+The endpoints satisfy \(u\in P\diff S\) and \(w\in Q\diff R\).
+The lemma now completes a forbidden copy.
+\end{proof}
+
+\newpage
+\section{Counting the remaining edges}
+
+Set \(X=M\diff S\) and \(Y=N\diff R\). For \(x\in X\) and \(y\in Y\)
+define
+\[
+ c(x)=\alpha-d_R(x),\qquad h(y)=\beta-d_S(y).
+\]
+Both weights are nonnegative by Lemma~\ref{lem:limits} and \(d_R(x)\le d_N(x)\).
+
+\begin{lemma}\label{lem:count}
+The number of edges between \(X\) and \(Y\) satisfies
+\begin{equation}\label{eq:count}
+ e(X,Y)\le \sum_{x\in X}c(x)+\sum_{y\in Y}h(y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose \eqref{eq:count} fails. In \(G[X,Y]\), repeatedly delete
+any vertex whose current degree is at most its weight, keeping all
+weights fixed. Each deletion reduces the edge count by at most the
+weight removed, so the strict reverse inequality persists.
+
+Write \(X',Y'\) for the sets left when no further deletion is possible.
+Nonnegativity of the weights guarantees that at least one edge
+\(xy\) remains, with \(x\in X'\) and \(y\in Y'\). As \(Y'\cap R\)
+and \(X'\cap S\) are empty, the stopping condition gives
+\begin{align*}
+ d_{Y'\cup R}(x')&=d_{Y'}(x')+d_R(x')\ge a &&(x'\in X'),\\
+ d_{X'\cup S}(y')&=d_{X'}(y')+d_S(y')\ge b &&(y'\in Y').
+\end{align*}
+Enlarge the sets used in Lemma~\ref{lem:nocross} to
+\[
+ P=S\cup U\cup X',\qquad Q=W\cup R\cup Y'.
+\]
+The displayed inequalities give the full degree bounds for \(X'\)
+and \(Y'\), while \eqref{eq:SW} and \eqref{eq:UR} still apply to the
+other vertices. Send the \(B\)-endpoint of any edge of \(T\) to \(x\)
+and its \(A\)-endpoint to \(y\). Since \(x\notin S\) and \(y\notin R\),
+Lemma~\ref{lem:extend} gives a forbidden embedding.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:nocross} gives \(e(S,R)=0\). The two sums in
+\eqref{eq:count} are \(\alpha\size{X}-e(X,R)\) and
+\(\beta\size{Y}-e(S,Y)\). Thus
+\begin{align*}
+ e(G)&=e(X,Y)+e(X,R)+e(S,Y)\\
+     &\le \alpha\size{X}+\beta\size{Y}\\
+     &\le \alpha(m-\beta)+\beta(n-\alpha)=F .
+\end{align*}
+For the last inequality, \(\size{S}\ge\beta\) follows from
+\eqref{eq:SW} and \(W\ne\varnothing\), and \(\size{R}\ge\alpha\)
+follows from \eqref{eq:UR} and \(U\ne\varnothing\).
+This contradicts \eqref{eq:excess}.
+\end{proof}
+
+\section{Trees with equal colour classes}
+
+\begin{corollary}\label{cor:balanced}
+Let \(T\) have two colour classes of size \(s\ge2\), and let
+\(\exb(m,n;T)\) denote the maximum number of edges in an
+\((m,n)\)-bipartite graph containing no copy of \(T\) in either
+orientation. If \(m,n\ge s(s-1)\), then
+\[
+ \exb(m,n;T)=(s-1)(m+n)-2(s-1)^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+Forbidding both orientations gives the upper bound by
+Theorem~\ref{thm:main}. In \eqref{eq:construction} each summand has
+one part of size \(s-1\). Since \(T\) is connected, any copy lies
+in one summand and uses \(s\) vertices on each side, regardless of
+orientation. Thus the same construction attains the bound.
+No symmetry of \(T\) interchanging the colour classes is needed.
+\end{proof}
+
+\newpage
+\appendix
+\section{Formal verification}
+
+Theorem~\ref{thm:main} is formalized in Lean~4.36.0 with Mathlib.
+The declarations listed below are in the namespace \texttt{WA61}
+of the supplementary file \texttt{Question61.lean}.
+
+\paragraph{Embeddings and attainable edge counts.}
+The predicate \texttt{Copy} requires a single injective map on the
+vertices of \(T\) that preserves adjacency and sends \(A\) into \(N\)
+and \(B\) into \(M\). For fixed disjoint sets \(M,N\), the definition
+\texttt{spectrum} represents the set
+\[
+ \mathcal{E}_T(M,N)=
+ \bigl\{ e(G) \mid G\text{ is bipartite on }(M,N)
+                 \text{ and has no prescribed copy of }T\bigr\}.
+\]
+The ambient finite type may contain vertices outside \(M\cup N\).
+The bipartition predicate forces all such vertices to be isolated,
+so they have no effect on the extremal number.
+
+\paragraph{The maximum.}
+For \(p=a-1\) and \(q=b-1\), the declaration \texttt{question61}
+expresses the conclusion of Theorem~\ref{thm:main} as
+\[
+ \mbox{\texttt{IsGreatest}}\ \mathcal{E}_T(M,N)\,
+ \bigl(p\size{M}+q\size{N}-2pq\bigr).
+\]
+This asserts both membership in the set and an upper bound on all
+of its elements. The theorem \texttt{thresholds} quantifies the two
+positive thresholds before the choice of host graph, as in
+\cite[Question~6.1]{WA}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\hline
+\textbf{Step in the proof} & \textbf{Lean declarations}\\
+\hline
+Construction \eqref{eq:construction} and stars & \texttt{realize}, \texttt{star}\\
+Minimum-degree subgraphs (Lemma~\ref{lem:delete}) & \texttt{smallest}, \texttt{peel}\\
+Delayed embeddings (Lemma~\ref{lem:limits}) & \texttt{finishTip}, \texttt{limits}\\
+Extension from a subtree (Lemma~\ref{lem:extend}) & \texttt{place}, \texttt{grow}\\
+Absence of edges between \(S\) and \(R\) & \texttt{viaPath}, \texttt{noCross}\\
+Weighted deletion (Lemma~\ref{lem:count}) & \texttt{weighted}, \texttt{viaEdge}, \texttt{remaining}\\
+Upper bound for \(b\ge 2\) & \texttt{upper}\\
+Extremal number (Theorem~\ref{thm:main}) & \texttt{actual}, \texttt{question61}, \texttt{thresholds}\\
+\hline
+\end{tabular*}
+\end{center}
+
+The formalization includes the star case \(b=1\). The argument
+deducing Corollary~\ref{cor:balanced} from Theorem~\ref{thm:main}
+and construction~\eqref{eq:construction} is given in Section~6
+and has not been formalized separately.
+
+\begin{thebibliography}{1}
+\bibitem{WA}
+L.~Waite and N.~Aydin,
+\emph{Bipartite extremal numbers of trees},
+\href{https://arxiv.org/abs/2607.29579v2}{arXiv:2607.29579v2}
+[math.CO] (2026).
+\end{thebibliography}
+\end{document}
