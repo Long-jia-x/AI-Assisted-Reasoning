@@ -1,0 +1,2060 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[left=30mm,right=30mm,top=29mm,bottom=28mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{RGB}{19,45,62}
+\definecolor{teal}{RGB}{0,89,95}
+\definecolor{muted}{RGB}{63,79,86}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={A sharp lower bound for bipartite distinct distances in the plane},
+ pdfauthor={longjia Xue},pdfsubject={Erdos problem 661. Generated with AI assistance. The full mathematical proof has been formalized in Lean 4. Not peer reviewed.},
+ pdfkeywords={bipartite distinct distances, Erdos 661, Lean, arithmetic sieve}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}Erd\H os problem 661}
+\fancyhead[R]{\footnotesize\color{muted}Bipartite distinct distances in the plane}
+\fancyfoot[L]{\footnotesize\color{muted}AI-assisted preprint \enspace$\cdot$\enspace Not peer reviewed}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}30 December 2026\quad $\cdot$\quad Version 2}
+\fancyfoot[R]{\small\color{ink}\thepage}}
+\setlength\parindent{1.35em}
+\setlength\parskip{1.5pt}
+\setlength\emergencystretch{2em}
+\setlength\abovedisplayskip{8pt plus 2pt minus 3pt}
+\setlength\belowdisplayskip{8pt plus 2pt minus 3pt}
+\raggedbottom
+\widowpenalty=8000\clubpenalty=8000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{inputthm}[theorem]{Formal lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\dx}{\mathcal D}
+\newcommand{\BiggB}{\mathcal B}
+\newcommand{\BX}{\operatorname{Box}}
+\newcommand{\Adm}{\operatorname{Adm}}
+\newcommand{\Cst}{\mathcal K}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frI}{\mathfrak a}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\Lean}[1]{\text{\small\ttfamily\detokenize{#1}}}
+\newcommand{\loc}[2]{\textcolor{teal}{\Lean{#1}\,\textup{\footnotesize(#2)}}}
+\newcommand{\cert}[1]{\par\nopagebreak[3]\smallskip\begingroup\raggedright
+\noindent{\footnotesize\sffamily\color{teal}LEAN}\enskip{\small #1}\par\endgroup\smallskip}
+\newcommand{\casehead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\bb}[1]{\bigl(#1\bigr)}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Dvec}{\mathcal V}
+\newcommand{\grad}{\medskip\hrule\medskip}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\small\sffamily\color{teal} DISCRETE GEOMETRY\quad / \quad ERD\H OS PROBLEM 661}\\[14pt]
+{\LARGE\bfseries\color{ink}A sharp lower bound for bipartite\\[4pt]
+distinct distances in the plane\par}
+\vspace{12pt}
+{\large longjia Xue}\par
+\vspace{6pt}
+{\small\sffamily\color{muted}Generated with AI assistance\enspace $\cdot$ \enspace Not peer reviewed\par}
+\vspace{3pt}
+{\normalsize\bfseries\color{teal}The full mathematical proof has been formalized in Lean~4.\par}
+\end{center}
+\begin{abstract}
+Let $A$ and $B$ be disjoint sets of $n$ points each in the Euclidean
+plane. We give an unconditional Lean~4 proof that the distances
+between the sets take at least $c n/\sqrt{\log n}$ distinct values
+for all sufficiently large $n$, with an absolute constant $c>0$.
+This gives a negative answer to Erd\H os problem~661 and matches
+the square-grid upper bound. We adapt Price's arithmetic method
+to the bipartite setting. Common neighbours recover additive
+information about the union from displacements between the colours.
+Two adjacent centres place substantial subsets of both colours
+in a single arithmetic box. We then shrink the box while controlling
+the loss in each colour. At the last scale we apply a sieve and
+a comparison count to pairs of opposite colours.
+\end{abstract}
+\noindent{\small \textit{Keywords.} Distinct distances, bipartite point sets, additive structure,
+number fields, sieve methods, formal verification.\\
+\textit{2020 Mathematics Subject Classification.} 52C10, 11B30, 11N36.}
+% --- introduction.tex ---
+\section{The problem and the result}\label{sec:intro}
+
+For finite subsets of the plane put
+\[
+ \dx(A,B)=\{\lVert a-b\rVert_2:a\in A,\ b\in B\},
+ \qquad \Del(A,B)=|\dx(A,B)|.
+\]
+Let $m(n)$ be the least possible value of $\Del(A,B)$ for disjoint
+$A,B$ of cardinality $n$. We use the formulation of Erd\H os
+problem~661 in the \emph{Formal Conjectures} project and in the
+Goldbach problem registry \cite{FC,GB}. It asks whether
+\begin{equation}\label{eq:question}
+ m(n)=o\!\left(\frac n{\sqrt{\log n}}\right).
+\end{equation}
+The two sets are required to be disjoint even at a single point.
+All logarithms in the paper are natural.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $c>0$ and $n_0$ such that, for every
+$n\ge n_0$ and every pair of disjoint $n$-point sets $A,B\subset\RR^2$,
+\[
+                 \Del(A,B)> c\,\frac{n}{\sqrt{\log n}}.
+\]
+In particular, \eqref{eq:question} is false.
+\end{theorem}
+
+\begin{cor}\label{cor:order}
+As $n\to\infty$, one has $m(n)\asymp n/\sqrt{\log n}$.
+\end{cor}
+\begin{proof}
+For the upper bound let $h=\lfloor\sqrt{2n}\rfloor$ and partition
+any $2n$ points of $\{0,\ldots,h\}^2$ into two sets of $n$.
+Every squared cross-distance is a positive sum of two integer
+squares and is at most $2h^2\le 4n$. The two-squares estimate
+\cite[eq.~(1.2)]{BM} bounds their number by $O(n/\sqrt{\log n})$.
+The lower bound is Theorem~\ref{th:main}.
+\end{proof}
+
+\subsection{Previous work and formal contribution}
+The classical distinct distances problem of Erd\H os \cite{Erdos}
+concerns \emph{all} pairs of a point set. Elekes and Sharir \cite{ES}
+related equal-length pairs to rigid motions. Guth and Katz \cite{GK}
+used this approach to prove a lower bound of order $N/\log N$ for
+a set of $N$ points. In the bipartite setting Mathialagan
+\cite{Mathialagan} obtained, in particular, the bound
+$\Omega(n/\log n)$ for equal sizes. Price's preprint \cite{Price}
+gives an arithmetic approach at the scale $N/\sqrt{\log N}$ for
+the all-pairs problem. We use the version of its formal development
+adapted to Lean~4.36 in \cite{GB,PriceLean}.
+
+Hasegawa~\cite{Hasegawa} and Alc\'antara~\cite{Alcantara}
+previously proposed negative answers to Erd\H os problem~661.
+Both preprints give the lower bound at the scale in
+Theorem~\ref{th:main}. Hasegawa's accompanying Lean development
+proves the grid upper bound and a balanced splitting inequality
+unconditionally. Its theorem \Lean{negativeAnswer} for the planar
+question assumes three inputs, called \Lean{HistoryInput},
+\Lean{HighMultiplicity} and \Lean{GeometryInput}
+in \Lean{HeightBridge.lean}.
+
+Our proof adapts Price's method and shares two steps with
+Alc\'antara's preprint~\cite[Sections~6 and~7.2]{Alcantara}.
+The two-star construction places both colours in a common box
+by choosing adjacent centres (Lemma~\ref{lem:stars}). The
+mixed-difference argument represents a difference between
+opposite colours by two same-colour differences and the
+displacement of a third edge. Counting the choices of this edge
+cancels the sieve density in~\eqref{eq:bridge}. Figure~\ref{fig:paths}
+illustrates both steps.
+
+\paragraph{Formal contribution.}
+To the best of our knowledge, this is the first publicly available
+unconditional Lean~4 proof of the negation of the main statement
+of Erd\H os problem~661 in \emph{Formal Conjectures}~\cite{FC}.
+The Goldbach repository contains the complete proof~\cite{Public661}.
+The priority claim concerns the formal proof alone.
+Section~\ref{sec:formal} identifies the exact statement and
+explains how the proof discharges all mathematical hypotheses.
+
+\subsection{What changes when only cross-distances count?}
+There is a direction issue in using an all-pairs bound.
+If $P=A\sqcup B$, then the positive distance set of $P$ contains
+$\dx(A,B)$. A lower bound for the containing set says nothing by
+itself about which distances occur across the cut. The issue
+persists inside a small region or an arithmetic progression.
+For instance, obtaining a highly structured large subset of $P$
+does not by itself ensure that the subset meets both colours.
+
+The main distinction in the proof is between the objects furnishing
+a lower bound and those used to estimate an error from above. We
+pigeonhole lengths and count surviving edges in $A\times B$,
+occasionally using both orientations for displacements. We may
+bound a nonnegative error by counting more pairs in $P\times P$.
+We keep track of these two directions explicitly.
+
+\subsection{Outline and scope}
+Identify the plane isometrically with $\CC$. A small number of
+cross-distances has three consequences. First, the points have an
+algebraic model of controlled degree. A count of displacement vectors,
+followed by an argument with common neighbours, gives a large set
+with small difference set. Second, arithmetic restrictions on
+equal-length comparisons produce many links from one colour to the
+other. Two adjacent stars of links give one box for both colours.
+The same construction with much smaller loss reduces the scale
+of an existing box. Third, once the scale is bounded, a sieve on
+one member of each pair of conjugate prime ideals yields the required
+count on a cross rectangle.
+
+Figure~\ref{fig:paths} illustrates three uses of two colours.
+In the first and last, many choices of an intermediate point or a
+bridge edge represent the same difference. In the middle, it is
+the existence of one adjacent pair of centres that matters.
+% --- paths.tex ---
+\begin{figure}[htbp]
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\dotA}[2]{\put(#1,#2){\color{teal}\circle*{5.6}}}
+\newcommand{\dotB}[2]{\put(#1,#2){\makebox(0,0){\color{ink}\rule{5.1pt}{5.1pt}}}}
+\newcommand{\symbolAt}[3]{\put(#1,#2){\makebox(0,0){$#3$}}}
+\small
+\begin{picture}(384,96)
+\color{ink}
+\linethickness{0.65pt}
+\put(29,75){\vector(2,-1){48}}
+\put(29,21){\vector(2,1){48}}
+\dotA{26}{76.5}\dotA{26}{19.5}\dotB{83}{48}
+\symbolAt{16}{76.5}{x}\symbolAt{16}{19.5}{y}\symbolAt{94}{48}{z}
+\symbolAt{56}{73}{z-x}\symbolAt{56}{22}{z-y}
+\put(57,2){\makebox(0,0){\footnotesize (a) Common target}}
+\color{muted}
+\put(162,76){\line(2,-1){56}}\put(162,20){\line(2,1){56}}
+\put(162,48){\line(2,-1){56}}\put(162,48){\line(2,1){56}}
+\linethickness{1.5pt}
+\color{teal}\put(162,48){\line(1,0){56}}
+\dotA{162}{48}\dotB{218}{48}\dotA{162}{76}\dotA{162}{20}
+\dotB{218}{76}\dotB{218}{20}
+\color{ink}
+\symbolAt{151}{48}{x}\symbolAt{229}{48}{y}
+\symbolAt{151}{76}{q}\symbolAt{229}{76}{r}
+\put(190,2){\makebox(0,0){\footnotesize (b) Adjacent centres}}
+\linethickness{0.65pt}
+\put(294,24){\vector(0,1){44}}\put(350,70){\vector(0,-1){44}}
+\color{teal}\linethickness{1.1pt}\put(300,74){\vector(1,0){44}}
+\dotA{294}{20}\dotA{294}{74}\dotB{350}{74}\dotB{350}{20}
+\color{ink}
+\symbolAt{283}{20}{a}\symbolAt{283}{74}{x}
+\symbolAt{361}{20}{b}\symbolAt{361}{74}{y}
+\symbolAt{322}{86}{y-x}\symbolAt{322}{45}{b-a}
+\put(322,2){\makebox(0,0){\footnotesize (c) A mixed difference}}
+\end{picture}
+\endgroup
+\caption{Circles and squares distinguish the two sets. In (a)
+subtract the two arrows. In (b) use the link $xy$ to express the
+points $q,r$ relative to $x$. In (c) sum the arrows along the
+path from $a$ to $b$. See Lemmas~\ref{lem:common},
+\ref{lem:stars} and equation~\eqref{eq:bridge}.}
+\label{fig:paths}
+\end{figure}
+
+We give the numerical reduction first. This makes precise how much
+uniformity each estimate must supply. Sections~\ref{sec:comp}--\ref{sec:end}
+prove the three ingredients. Some of the algebraic and sieve estimates
+are long finite arguments. We state the forms we use as \emph{formal
+lemmas}, explain their construction, and supply their proofs in the
+accompanying Lean sources. These proofs are part of this paper's
+mathematical argument. A source locator gives a module name and line
+numbers in that exact version. The dependency table in the supplement
+also distinguishes new modules from the 99 imported modules for
+problem~89. No unproved form of the all-pairs conjecture is assumed.
+The Lean proof of Corollary~\ref{cor:order} combines our lower bound
+with an adaptation of Hasegawa's unconditional proof of the grid
+upper bound~\cite{Hasegawa}. It also proves the required
+two-squares estimate.
+% --- reduction.tex ---
+\section{Arithmetic boxes and the reduction}\label{sec:reduction}
+For a disjoint union $P=A\sqcup B$ let
+\[
+ N=|P|,\quad L(N)=\log(2N),\quad W(N)=\log L(N),\quad
+ \Cst(A,B)=\Del(A,B)\sqrt{L(N)} .
+\]
+Call the pair \emph{balanced} if $|A|=|B|$. In particular $N$ is
+the total population, and $n$ in Theorem~\ref{th:main} is the size
+of one colour. If $Q\subseteq A$, $R\subseteq B$ and $|Q\cup R|\ge2$,
+then
+\begin{equation}\label{eq:mono}
+                   \Cst(Q,R)\le\Cst(A,B).
+\end{equation}
+Indeed both factors are monotone. A simultaneous similarity
+$z\mapsto uz+v$, $u\ne0$, leaves the number of different lengths
+unchanged. This assertion would fail for two independently chosen
+similarities.
+
+\begin{definition}\label{def:box}
+Write $\BX(P;H,D)$ if there exist a number field $F\subset\CC$ stable
+under complex conjugation, a map $f(z)=uz+v$ with $u\ne0$ and
+$f(P)\subset F$, a nonzero fractional ideal $\frI$ of $\OO_F$,
+and positive radii $R_\sigma$ indexed by the $d=[F:\QQ]$ embeddings
+$\sigma:F\hookrightarrow\CC$, such that
+\begin{align}
+ d&\le D,\qquad \log|\disc F|\le H,\qquad R_{\bar\sigma}=R_\sigma,
+ \label{eq:disc}\\
+ |\sigma f(z)|&\le R_\sigma\quad(z\in P),\qquad
+ \prod_\sigma R_\sigma\le |P|\ee^H\Norm\frI,\label{eq:volume}\\
+ &\forall z\in P\quad\exists m_z\in\NN,\quad
+ 1\le m_z\le\ee^H,\quad m_z f(z)\in\frI.\label{eq:den}
+\end{align}
+Here $\Norm\frI$ is the absolute ideal norm extended to fractional
+ideals, and $\bar\sigma(a)=\overline{\sigma(a)}$. The product counts
+both embeddings of a complex pair. The clearing integer may vary
+with the point.
+\end{definition}
+\cert{Problem 89, \loc{Geometry}{161--195}.}
+
+We work with
+\[
+ \eps=10^{-14},\qquad \delta=\eps/2,\qquad
+ \Adm(P,t):\Longleftrightarrow
+ |P|\ge2,\quad t\le\eps W(|P|),\quad\BX(P;\ee^t,t^3).
+\]
+Notice the two exponentials in the volume allowance $\exp(\ee^t)$.
+The distinction between $t$ and the box parameter $H=\ee^t$ will
+matter in passing to subsets.
+
+\begin{lemma}[Restriction and balancing]\label{lem:balance}
+Suppose $\BX(U;H,D)$ and $V\subseteq U$ with $|U|\le\ee^a|V|$,
+$a\ge0$. Then $\BX(V;H+a,D)$. In particular, let $A,B$ be a
+balanced pair and suppose $Q\subseteq A$, $R\subseteq B$ satisfy
+$|Q|,|R|\ge\rho |A|$ and $\BX(Q\cup R;H,D)$, where
+$0<\rho\le1$. We can make their sizes equal without falling below
+$\rho |A|$ and use $H+a$ for any $a\ge\log(1/\rho)$.
+\end{lemma}
+\begin{proof}
+Keep all data in Definition~\ref{def:box}. The only potential loss is
+in \eqref{eq:volume}, and $|U|\ee^H\le |V|\ee^{H+a}$ pays for it.
+For the second assertion keep $\min(|Q|,|R|)$ points of each
+colour. Their union has size at least $\rho |A\cup B|\ge\rho|Q\cup R|$.
+\end{proof}
+\cert{\loc{ReboxTrim}{18--64}.}
+
+Here are the three estimates used in the reduction. They have
+different types of uniformity. The first holds eventually in $N$.
+The other two hold eventually in the real variable $t$, uniformly
+over all pairs meeting the displayed conditions.
+
+\begin{prop}[First box]\label{prop:first}
+For sufficiently large $N$, if $A,B$ are balanced and
+$\Cst(A,B)\le N/1024$, there are $Q\subseteq A$, $R\subseteq B$
+with
+\[
+ |Q|\ge |A|/160,\quad |R|\ge |B|/160,\qquad
+ \BX\bigl(Q\cup R;\exp((\delta/2)W(N)),100W(N)^2\bigr).
+\]
+\end{prop}
+
+\begin{prop}[Improvement]\label{prop:improve}
+For all sufficiently large $t$, assume $\Adm(P,t)$, balance, and
+$\Cst(A,B)\le N/2$. There are $Q\subseteq A$, $R\subseteq B$
+such that
+\[
+ |Q|=|R|\ge (1-t^{-4})|A|,\qquad
+ \BX\bigl(Q\cup R;\exp(t/2),(t/2)^3\bigr).
+\]
+\end{prop}
+
+\begin{prop}[Terminal count]\label{prop:terminal}
+For all sufficiently large $t$, a balanced pair satisfying $\Adm(P,t)$
+obeys
+\[
+                   \Cst(A,B)\ge\exp(-114t)N.
+\]
+\end{prop}
+\cert{The three interfaces are \Lean{Begin}, \Lean{Improve}, and \Lean{Finish}
+in \loc{PairIteration}{19--36}.}
+
+\begin{lemma}[Uniform descent]\label{lem:descent}
+Propositions~\ref{prop:first}--\ref{prop:terminal} imply that there
+is an absolute $c>0$ such that every sufficiently large balanced
+pair satisfies $\Cst(A,B)>cN$.
+\end{lemma}
+\begin{proof}
+Choose $T\ge2$ beyond both thresholds in the last two propositions.
+Set
+\[
+ p=\exp(-228T),\qquad c=p/2048,\qquad t_0=\delta W(N),\qquad
+ s=|A|/160 .
+\]
+For $N$ sufficiently large we have $t_0\ge T$,
+$100W(N)^2\le t_0^3$ and
+\[
+                 \exp(t_0/2)+160\le\exp(t_0).
+\]
+Also, uniformly for $N/320\le M\le N$,
+\begin{equation}\label{eq:dense}
+ M\ge2,\qquad W(N)\le 2W(M).
+\end{equation}
+Indeed $L(M)\ge L(N)-\log 320$, and the ratio of the two iterated
+logarithms tends uniformly to one.
+
+Suppose $\Cst(A,B)\le cN$. Proposition~\ref{prop:first} and
+Lemma~\ref{lem:balance} with $a=160$ give equally large subsets of
+size at least $s$ each, in a box of parameters $\ee^{t_0},t_0^3$.
+At scale $t$ we maintain, for the two current sets $U,V$,
+\begin{equation}\label{eq:invariant}
+ T\le t\le t_0,\quad |U|=|V|\ge s(1-t^{-4}),\quad
+                 \BX(U\cup V;\ee^t,t^3).
+\end{equation}
+This holds at $t_0$. It implies $M=|U\cup V|\ge N/320$, since
+$t^{-4}\le1/2$. Thus \eqref{eq:dense} gives $t\le\eps W(M)$.
+By \eqref{eq:mono},
+\[
+ \Cst(U,V)\le cN\le N/2048\le M/2.
+\]
+We have recovered both hypotheses needed to continue at the current
+population. If $t>2T$, apply Proposition~\ref{prop:improve}.
+The new size per colour is at least
+\[
+ s(1-t^{-4})^2\ge s(1-16t^{-4})=s\bigl(1-(t/2)^{-4}\bigr).
+\]
+This proves \eqref{eq:invariant} at $t/2$. In particular no
+unbounded product of unspecified retention factors is needed.
+
+After finitely many halvings we reach $u\in[T,2T]$. Writing
+$U,V$ for the final pair, Proposition~\ref{prop:terminal} gives
+\[
+ cN\ge\Cst(A,B)\ge\Cst(U,V)
+ \ge \exp(-114u)|U\cup V|\ge pN/320,
+\]
+a contradiction.
+\end{proof}
+\cert{\loc{PairIteration}{38--161} and problem 89, \loc{Lattice}{20--105}.}
+% --- comparisons.tex ---
+\section{Comparisons and the arithmetic model}\label{sec:comp}
+A segment is an ordered pair of distinct points. Write $d(s)=y-x$
+and $\ell(s)=|d(s)|$ for $s=(x,y)$, and put
+\[
+ \Omega=(A\times B)\cup(B\times A).
+\]
+A comparison is an ordered pair $(s,s')$ of segments of equal
+length. It determines a unique direct isometry carrying the endpoints
+of $s$ to the respective endpoints of $s'$, and a unique indirect one.
+Indeed, the multiplier of the direct isometry is $d(s')/d(s)$,
+and that of the indirect one is $d(s')/\overline{d(s)}$.
+
+\subsection{Two counting conventions}
+For $U\subset\Omega$ let $j$ be an auxiliary label, taking at most
+$k$ values on each length class. Define
+\[
+ E_j(U)=|\{(s,s')\in U^2:\ell(s)=\ell(s'),\ j(s)=j(s')\}|.
+\]
+If $u_{r,i}$ denotes the multiplicity of $(r,i)$, then
+\begin{equation}\label{eq:cs}
+ |U|^2=\Big(\sum_{r,i}u_{r,i}\Big)^2
+      \le \Del(A,B) k\sum_{r,i}u_{r,i}^2
+      =\Del(A,B) k E_j(U).
+\end{equation}
+This also holds if we count only $A\times B$. In applying an upper
+bound to $E_j(U)$ we can drop restrictions, provided every comparison
+originally counted remains included. In particular, the factor
+$\Del(A,B)$ in \eqref{eq:cs} is fixed \emph{before} such an enlargement.
+When a set $P$ is known to admit a balanced colouring with
+$256\Cst(A,B)\le N$, the formalization sometimes chooses a witness
+afresh. Statements about the resulting uncoloured set $P$ survive
+that choice. When extracting two colours or estimating their
+rectangle we always specify the colouring being used.
+
+Here is a useful device for the two possible colour assignments
+of a motion. Write $m_{XY}(r)$ for the number of ordered pairs in
+$X\times Y$ at distance at most $r$, including the diagonal.
+\begin{lemma}\label{lem:near}
+For finite sets in a metric space and $r\ge0$,
+\[
+ m_{XY}(r)\le m_{XX}(2r)+m_{YY}(2r),\qquad
+ m_{X\cup Y,X\cup Y}(r)\le3\big(m_{XX}(2r)+m_{YY}(2r)\big).
+\]
+\end{lemma}
+\begin{proof}
+Charge all pairs with first endpoint $x$ to the first term if
+$|Y\cap B(x,r)|\le|X\cap B(x,2r)|$, using closed balls. For a fixed
+$y$ having any remaining neighbour $x$, all its remaining neighbours
+lie in $X\cap B(x,2r)$. This set has fewer points than $Y\cap B(x,r)$,
+which is contained in $Y\cap B(y,2r)$. Summing by $y$ proves the
+first bound. Sum over the four choices of sides for the second.
+\end{proof}
+\cert{\loc{MatchNear}{37--89} and \loc{MatchShort}{37--48}.}
+
+For example, if a motion interchanges two specified sets of
+endpoints, its admissible domain is a union of two sets. The lemma
+reduces a near-pair count on this union to counts on single sets,
+where the source and image restrictions are unambiguous. The diagonal
+is charged to the number of points of the motion.
+
+A second estimate concerns short comparisons. For $X,Y\subset P$ put
+$Q_{XY}(r)=|\{(s,s'):\ s\in X^2,\ s'\in Y^2,\ 0<\ell(s)=\ell(s')\le r\}|$.
+Use the patch cover of radius scale $2v$ of \cite{GB}, with $v>0$.
+Each relevant segment is contained in a patch, and the sums of the
+patch sizes on the two sides are at most $49|X|$ and $49|Y|$.
+Let $a,b$ bound the two maximum patch sizes. The all-pairs
+incidence estimate in \loc{Rich}{871--901} bounds the number of
+comparisons between patches of sizes $u,w$ by
+$16C L(N)(uw)^{3/2}$, where $C$ is absolute. Summing gives
+\begin{equation}\label{eq:short}
+ Q_{XY}(2v)\le16C L(N)\sqrt{ab}\,(49N)^2
+                \le40000 C L(N)N^2\sqrt{ab}.
+\end{equation}
+The value $N$ in this upper bound can be the size of the whole
+ambient set. The restrictions on which endpoints a motion may send
+to each other remain in the smaller sets $X,Y$.
+\cert{\loc{MatchShort}{111--151}, \loc{MatchEnergy}{1--160},
+\loc{MatchLedger}{1--179} and \loc{MatchLow}{96--174}.}
+
+\subsection{Forcing a whole colour from a section}
+A set is \emph{over} a subfield $E\subset\CC$ if some similarity
+maps it into $E$. Take $E$ invariant under conjugation. An $E$-linear
+map $f:\CC\to\CC$ is called faithful on $P$ if, for differences
+$a,b$ of points of $P$ with $b\ne0$,
+\[
+               f(a)b=f(b)a\quad\Longrightarrow\quad a/b\in E.
+\]
+Such maps exist. In the finite-dimensional $E$-span of $P$, for
+each ratio outside $E$ avoid the proper linear subspace defined by
+the indicated equality. It is proper because $a,b$ are independent
+over $E$. There are finitely many constraints and $E$ is infinite.
+Extend the map linearly to $\CC$. For a complex affine map $g$
+write $S_g=\{x\in P:f(x)=g(x)\}$.
+
+\begin{lemma}\label{lem:section}
+If $|S_g\cap A|>2\Del(A,B)$, then $B\subset S_g$. If the pair is
+balanced, $2\Del(A,B)<N/2$, and $P$ is not over $E$, then
+$|S_g|\le4\Del(A,B)$.
+\end{lemma}
+\begin{proof}
+Fix $z\in B$. Some three distinct $x,y,w\in S_g\cap A$ are
+equidistant from $z$. Translate and divide by $y-x$ so that these
+points have coordinates $0,1,r$, where $r=(w-x)/(y-x)\in E$
+by faithfulness. They lie on a circle, so $r\notin\RR$. Its centre
+$q=(z-x)/(y-x)$ solves
+\[
+ q+\bar q=1,\qquad q\bar r+\bar q r=r\bar r .
+\]
+The determinant is nonzero and all coefficients are in $E$.
+Hence $q\in E$. Linearity gives $f(z)=f(x)+q(f(y)-f(x))=g(z)$.
+This proves the first assertion. If the size bound fails, one
+colour triggers the first assertion, and the entire other colour
+triggers it in reverse. Thus $S_g=P$. Normalizing any two points
+of $P$ to $0,1$ now places $P$ over $E$, a contradiction.
+\end{proof}
+\cert{\loc{ColorCore}{182--240} uses the weaker cap
+$2\cdot256\Del(A,B)$. See also problem 89, \loc{Projection}{83--92}.}
+
+% --- middle.tex ---
+\subsection{How the middle motions force a field}
+Write $q=W(N)/100$ and $H=\exp(\exp(8q))$. A middle motion has
+unit multiplier and between $H^2$ and $N/H^2$ points mapped back
+into $P$. Let $E$ be the subfield generated by the multipliers of
+middle motions coming from comparisons on $P$. It is stable under
+conjugation since the inverse of each multiplier is its conjugate.
+
+\begin{lemma}\label{lem:over}
+For sufficiently large $N$, if $256\Cst(A,B)\le N$ and $A,B$
+are balanced, then $P$ is over $E$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise and choose a faithful $f$ as above. For a segment
+$s=(x,y)$ write $a_s=(f(y)-f(x))/(y-x)$. The unique complex
+affine map taking $x,y$ to $f(x),f(y)$ is denoted by $g_s$.
+Take $k=\lceil\ee^{20q}\rceil$. Call $s$ thin if $|S_{g_s}|<8k$.
+By Lemma~\ref{lem:section} and the rich-pair estimate of
+\loc{Support}{1620--1630} in problem 89, the number of nonthin
+segments is at most
+\[
+                192N^2/k+4\Del Nk .
+\]
+Here $\sqrt{L(N)}=\ee^{50q}$, so both terms are $o(N^2)$.
+Consequently the set $U$ of thin segments in $\Omega$ has size
+at least $N^2/4$ eventually. By \eqref{eq:cs} there are at least
+$N^4/(16\Del)\ge16\ee^{50q}N^3$ comparisons in $U^2$.
+
+There are at most $\ee^{10q}N^3$ comparisons on $P$ outside
+the middle range, by \Lean{Large.outside} in
+\loc{Scale}{830--850}. Every remaining comparison $(s,s')$ has
+$d(s')/d(s)\in E$. By $E$-linearity this implies $a_s=a_{s'}$.
+Fix the two endpoints of $s$ and the first endpoint $x'$ of $s'$.
+The second endpoint lies in the section of the map
+$z\mapsto f(x')+a_s(z-x')$. Since $s'$ is thin, there are fewer
+than $8k$ choices whenever the fibre is nonempty. Thus at most
+$8kN^3$ comparisons remain. The sum of the two upper bounds is
+less than $16\ee^{50q}N^3$ for large $q$, a contradiction.
+\end{proof}
+\cert{\loc{ColorField}{20--38, 232--280}. The formal argument
+allows a finite family of forbidden fields and uses a larger
+upper bound for the section size.}
+
+The same count supplies comparisons on a smaller set $P'\subseteq P$
+with $|P'|\ge3N/4$. Each colour still has at least $N/4$ points.
+After discarding at most $\ee^{-16q}N^2$ exceptional segments,
+there remain at least $N^2/16$ cross-segments. They give at least
+$\ee^{50q}N^3$ comparisons. If the cost of a further forbidden
+class of comparisons is at most $\ee^{26q}N^3$, then more than
+$N^3$ permissible comparisons remain. This is the version of
+\Lean{Supply.bi_rich} used in the degree estimate.
+\subsection{The degree estimate}
+\begin{inputthm}[Field model]\label{lem:degree}
+For all sufficiently large $N$, a balanced pair with
+$256\Cst(A,B)\le N$ has a common similarity into a conjugation-stable
+number field of degree at most $100 W(N)^2$.
+\end{inputthm}
+\cert{\loc{ColorDegree}{428--716}, culminating in \Lean{bi_degree_bound}.
+See \loc{ColorField}{232--280} for the field of motion multipliers.}
+
+Lemma~\ref{lem:over} by itself gives no bound on the degree of
+the field. We describe the entropy contradiction that supplies
+the missing bound. Failure of the degree estimate gives a real coordinate
+grid, by \Lean{BiRegime.real_grid}. The chart selection keeps more
+than $3N^3/4$ comparisons. Removing large fibres leaves a sample
+$\mathcal R$ with $|\mathcal R|>N^3/2$ and at most $\exp(1000q)N$
+entries over each value of the left label of
+\loc{SampleEntropy}{74--82}. Write $X,Y$ for the first points
+of the two segments under the uniform law on this sample. Then
+\[
+ H(\mathcal R)\ge3\log N-q,\qquad I(X;Y)\le1001q.
+\]
+Here $H(\mathcal R)$ is Shannon entropy with natural logarithms,
+and $I(X;Y)=H(X)+H(Y)-H(X,Y)$. The left label fixes this pair
+of first points. Bounding the conditional entropy of the sample
+given the label by $1000q+\log N$ gives the second estimate.
+The separated grid has $g\ge\lceil W(N)^2\rceil$ groups of axes.
+The real or complex chart gap gives a net gain $1/q$ per group.
+The trial inequality, with its loss term bounded by $302q$, gives
+\[
+       10000q\le g/q\le302q+I(X;Y)+2\le1303q+2,
+\]
+which fails for large $q$. This last step uses both the sample
+size and its fibre cap.
+\cert{\loc{ColorDegree}{503--575, 628--700}, problem 89,
+\loc{SampleEntropy}{789--844} and \loc{TrialBound}{687--713, 793--810}.}
+
+The geometric input for the next counting argument also has to
+be available with only the cross hypothesis. In the notation of
+\loc{LastScale}{693--750} put $F_0=\Lean{fieldSpread}(N)$ and
+$Z^{175}=\sqrt N$. The construction in \loc{ColorSpread}{149--175}
+deletes at most $\exp(-W(N)/200)N$ points. A similarity places the
+rest in the unit disk, with at most $NF_0r^{7/4}$ points in a ball
+of radius $r\ge Z^{-100}$. The short-comparison estimate
+\eqref{eq:short} and the motion counts then give the low-multiplicity
+estimate on every subset of the remainder. Its bound is
+$C_1(B_0+1)(1+\log F_0)N^3$ when the two motion frequencies are at
+most $\sqrt N F_0^{50}$ and the line through the first segment
+contains at most $B_0$ points of the subset for each comparison.
+Here $C_1$ is absolute. This is the form used in listing the
+possible valuations of a displacement.
+% --- first.tex ---
+\section{From cross-displacements to a common progression}\label{sec:first}
+We use $\BiggB_a(x)=\exp(\exp(ax))$ for $a>0$. There is a
+substantial difference between counting lengths and counting
+vectors in $\CC$. A priori many points of a circle may occur as
+vectors of the same length. We first bound this multiplicity on
+almost all directed cross-edges.
+
+\subsection{Counting possible displacement vectors}
+Choose a model from Lemma~\ref{lem:degree}. Work in its image and
+let $d=[F:\QQ]$, $w=W(N)$. For a nonzero displacement $z$ consider
+the valuations $\operatorname{ord}_{\frp}(z)$ at finite primes of
+$F$, together with the archimedean data
+\[
+                \big(\lfloor\log|\sigma z|\rfloor\big)_\sigma .
+\]
+Only finitely many finite primes are needed to distinguish
+valuations of this finite set of displacements. For example take
+the union of the supports of the principal fractional ideals of
+their pairwise ratios. A prime of $F$ is classified by the
+\emph{rational prime below it} in the next lemma.
+
+\begin{inputthm}[Lists of local data]\label{lem:profiles}
+Fix $0<\gamma\le0.001$. There are constants $a\ge1$ and $\eta>0$
+such that for sufficiently large $N$ with a balanced colouring
+satisfying $256\Cst\le N$ the following holds, using a witnessing
+colouring. Take $d\le100w^3$. Divide the finite collection above
+at $\exp(aw)$, putting equality on the small side. Put
+\[
+ M=\exp((a+1)w),\quad B_*=\exp(83(a+1)w),\quad h=\exp(2\gamma w).
+\]
+The following three restrictions hold simultaneously after deleting
+at most $(\ee^{-0.0005w}+\ee^{-0.1w}+\ee^{-\eta w})N^2$ elements of
+$\Omega$.
+\begin{enumerate}
+\item At a fixed length there are at most $\BiggB_{6\gamma}(w)$
+joint valuation vectors on the large primes.
+\item There are at most $M$ small primes. Each small coordinate
+takes at most $B_*$ values, and the entire archimedean vector takes
+at most $B_*^d$ values.
+\item There is a single vector on the small primes from which any
+surviving valuation vector differs in at most $h$ coordinates.
+\end{enumerate}
+\end{inputthm}
+\cert{\loc{PairPlaces}{173--217}, \loc{PairOrders}{242--254},
+\loc{ColorLists}{71--100}, \loc{ReboxUniform}{316--329} and
+\loc{PairDoubling}{53--95}.}
+
+Here the first restriction is per length. In passing from comparisons
+to a list one chooses reference segments within each length class
+of the retained edges. The second restriction follows by making
+the exclusions for individual coordinates simultaneously, using
+\loc{ColorLevels}{92--125}. The third is a statement about most
+segments in the whole set. Its exceptions may be intersected
+with $\Omega$. The saving in the third restriction is essential.
+Using all $M$ coordinates independently in the second restriction
+would give a logarithmic cost of order $M\log B_*$, too large for
+the next step.
+
+\begin{lemma}\label{lem:vectors}
+For any $b>0$, under the smallness hypothesis of
+Lemma~\ref{lem:profiles}, one can retain a set $D\subset\Omega$
+with $|\Omega\setminus D|=o(N^2)$ such that, for
+$S=\{y-x:(x,y)\in D\}$, one has
+\[
+                     64|S|^3\le N^3\BiggB_b(w).
+\]
+\end{lemma}
+\begin{proof}
+Take $\gamma=\min(0.001,b/7)$. For each $k\le\lfloor h\rfloor$
+there are at most $M^k B_*^k$ choices for the exceptional positions
+and their values. For fixed finite and archimedean data choose
+one reference displacement $z_0$. Each $z/z_0$ is a unit of
+$\OO_F$ with $|\sigma(z/z_0)|\le\ee$ for every $\sigma$. There
+are at most $(2\ee+1)^d$ possibilities. Indeed the difference of
+two distinct such algebraic integers has absolute norm at least
+one, so in some embedding their images differ by at least one.
+In $\RR^{r_1}\times\CC^{r_2}$ with the maximum of the absolute
+values, the open balls of radius $1/2$ centred at these points
+are disjoint and contained in a ball of radius $\ee+1/2$.
+The real dimension is $r_1+2r_2=d$.
+
+Consequently each length contributes at most
+\[
+ V_*=\BiggB_{6\gamma}(w)(\lfloor h\rfloor+1)
+           (M B_*)^{\lfloor h\rfloor} B_*^d (2\ee+1)^d
+\]
+vectors. We have
+$\log V_*\le\exp(6\gamma w)+O_a(w\exp(2\gamma w)+w^4)$.
+As $6\gamma<b$, we obtain $64 V_*^3\le\BiggB_b(w)$ eventually.
+Now use $|S|\le\Del V_*$ and $\Del\le N$. Similarities multiply all
+displacements by the same nonzero factor, preserving their count.
+\end{proof}
+\cert{Problem 89, \loc{LevelLists}{804--856}, \loc{SmallControl}{1164--1188}
+and \loc{FirstDoubling}{128--150}. See \loc{PairDoubling}{32--52}.}
+
+\subsection{Two applications of common neighbours}
+The following purely additive step also works in an arbitrary
+abelian group. The edges of $D$ need not occur in reverse pairs.
+\begin{lemma}\label{lem:common}
+Let $P=A\sqcup B$ be balanced and $D\subseteq\Omega$. With $S$
+as above there is $V\subseteq P$ such that
+\begin{equation}\label{eq:common}
+ N|P\setminus V|\le64|\Omega\setminus D|,\qquad
+              N^2|V-V|\le64|S|^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $s=|S|$, $r=|\Omega\setminus D|$. If $N^2\le64r$ take
+$V=\varnothing$. Otherwise delete every vertex missing more than
+$N/8$ outgoing edges. The remaining set $V$ satisfies
+$N|P\setminus V|\le8r$ and $|P\setminus V|\le N/8$.
+
+Let $J$ be the set of all differences of two vertices of $V$ of
+the same colour. For each $\xi\in J$ fix one representation
+$\xi=x-y$. At least $N/2-2(N/8)=N/4$ opposite vertices $z$
+are common out-neighbours in $D$. The ordered pair
+$(z-x,z-y)\in S^2$ recovers $\xi$ by subtraction and then $z$ by
+the fixed representation. Hence
+\[
+                              N|J|\le4s^2.
+\]
+For each $\xi\in V-V$ fix a representation $x-y$ again. If the
+colours agree, at least $N/8$ of the common neighbours just used
+are in $V$. If the colours differ, take any out-neighbour of $x$
+in $V$. There are at least $N/2-N/8-N/8=N/4$ choices, all of the
+colour of $y$. In either case at least $N/8$ pairs
+$(z-x,z-y)$ lie in $S\times(S\cup J)$ and again determine the
+difference and the choice of $z$. Thus $N|V-V|\le8s(s+|J|)$.
+A surviving vertex has at least $N/4$ different displacements.
+Using $N\le4s$ gives
+\[
+ N^2|V-V|\le8Ns^2+32s^3\le64s^3 .
+\]
+\end{proof}
+\cert{\loc{CrossDoubling}{28--248}, in particular \Lean{cross_neighbor_subset}.}
+
+Lemmas~\ref{lem:vectors} and \ref{lem:common} imply that for every
+fixed $b>0$ and sufficiently large $N$ there is $V\subset P$ with
+\begin{equation}\label{eq:difference}
+            |P\setminus V|\le N/4,\qquad
+            |V-V|\le N\BiggB_b(W(N)).
+\end{equation}
+Both conclusions are independent of the colouring used to obtain
+the list of displacements. We return now to the given $A,B$.
+
+\subsection{Recovering a common coordinate system}
+A logarithmic doubling bound $k$ means $|P-P|\le\ee^k|P|$.
+A progression chart consists of a proper progression $U$ with
+steps $\beta_i$ and integer side parameters $M_i$, a set of offsets
+$\Lambda\subset P$, and expressions
+\begin{equation}\label{eq:chart}
+       z=\lambda(z)+\sum_{i=1}^r c_i(z)\beta_i,\qquad
+ \lambda(z)\in\Lambda,\quad c_i(z)\in\ZZ,\quad |c_i(z)|\le 2M_i .
+\end{equation}
+In the chart used here $U\subseteq4P-4P$, with $4P$ the fourfold
+sumset. Properness means that the progression parameters give
+distinct points. We record the quantitative input for the sieve.
+
+\begin{inputthm}[Preparation]\label{lem:prep}
+Fix $b>1000$, put $\rho=10^{-5}/b$, and use
+$b_0=\min(\rho/1000,10^{-4})$ in \eqref{eq:difference}.
+If $\Cst(A,B)\le N/1024$, for large $N$ there are equally large
+subsets of the original colours with total size $m\ge N/4$, and
+a simultaneous similarity, with the following properties.
+Write $P_*$ for the transformed union, $A_*,B_*$ for its two
+parts, $X=W(m)/b$, and $Y=\exp(10^{-5}X)$.
+\begin{enumerate}
+\item $256\Cst(A_*,B_*)\le m$. The points are algebraic integers
+in a nonreal conjugation-stable field $F$ of degree
+$d\le\min(Y,100W(m)^2)$, and all their conjugates have modulus
+at most $\exp(\exp Y)$.
+\item There is a chart \eqref{eq:chart} with $r,k\le Y$,
+$|\Lambda|\le\ee^Y$, and $\ee^{-Y}m\le|U|\le\ee^Y m$.
+\item For some index $o$ one has $M_o\ge\BiggB_{10}(X)$.
+The ratios $\beta_i/\beta_o$ with $M_i\ge\BiggB_{0.4}(X)$ generate
+$F$ over $\QQ$.
+\end{enumerate}
+\end{inputthm}
+\cert{\loc{CrossHeight}{23--73}, \loc{CrossScene}{29--45, 100--164}.
+The chart and the quantitative data are in problem 89,
+\loc{FirstDoubling}{428--446} and \loc{WideField}{29--39, 89--94}.}
+
+Here is how one keeps the two colours through height recovery.
+Normalize the score by $s=256\Cst(A,B)/N$. Restricting to a
+balanced subset of at least half the union at most doubles $s$.
+After losing $N/4$ points in \eqref{eq:difference}, either colour
+still has at least $N/4$ points. Equalize them and form the first
+chart on this set. This gives the first doubling of $s$.
+
+For the second restriction, let the current total size be $m'$.
+In the chart a shift of offsets is recoverable if it is zero or
+is determined by two middle comparisons with the same chart code
+and distinct multipliers. The two equations then have nonzero
+difference of multipliers as the coefficient to be divided out.
+The exceptional-edge bound in \loc{CrossHeightRecovery}{159--197}
+leaves at most $(m')^2/8$ directed cross-edges on which recovery
+fails. For each orientation separately, at least half the rectangle
+therefore remains. Some $x$ of the first colour recovers the
+shifts to at least half the second colour, and some $y$ of the
+second colour does the reverse. The two selected sets can be made
+equal in size, keeping $x$ in the first set if necessary by an
+exchange. The zero shift is available for $x$ itself.
+
+There is no need for $x$ and $y$ to recover each other at this
+stage. Adjoin $\lambda(y)-\lambda(x)$ as one extra parameter.
+Then every recovered offset is expressible relative to
+$\lambda(x)$, since
+\[
+ \lambda(z)-\lambda(x)
+   =(\lambda(z)-\lambda(y))+(\lambda(y)-\lambda(x)).
+\]
+The bounded-coefficient linear model and the height estimate
+now apply to both sets together. This costs the second doubling,
+so $s\le1$ and $m\ge N/4$. The field is chosen minimal for the
+common model. A real model would put the points on a line, where
+distances from one fixed point of the first colour already give
+at least $m/4$ values. The remaining rank, height and generation
+claims are the progression estimates in the preparation lemma.
+\cert{\loc{CrossHeightCore}{92--103, 138--181},
+\loc{CrossHeightRecovery}{116--221}, \loc{CrossHeightChart}{49--136}
+and \loc{CrossHeightModel}{1--161}.}
+
+The two centres in this argument are used only for coordinate
+recovery. Extracting the actual arithmetic box will require two
+\emph{adjacent} centres for a different graph.
+% --- links.tex ---
+\section{Converting comparisons into a box}\label{sec:links}
+We next give the argument common to the first box and to the
+improvement step. In this section $P=A\sqcup B$ again denotes the
+\emph{current} set and $N=|P|$. The threshold in $X$ below is
+independent of $P$. This uniformity allows the same argument to be
+used at every scale.
+
+\subsection{The input at scale \texorpdfstring{$X$}{X}}
+For a set $D\subseteq P^2$ let $D(U,V)=|D\cap(U\times V)|$.
+Use the following two rectangle bounds for all $U,V\subseteq P$,
+with a fixed density parameter $\omega>0$:
+\begin{align}
+ \mathrm{Up}(C,\xi)\quad &D(U,V)\le
+ \omega\big(C|U||V|+\xi N(|U|+|V|)\big),\label{eq:upper}\\
+ \mathrm{Lo}(c_0,\xi)\quad &D(U,V)\ge
+ \omega\big(c_0|U||V|-\xi N(|U|+|V|)\big).\label{eq:lower}
+\end{align}
+Put $\tau=\exp(-\exp(0.27X))$ and $K=\exp(0.11X)$. The two
+upper bounds required are
+\begin{equation}\label{eq:two-upper}
+       \mathrm{Up}(C,\tau^2),\qquad
+       \mathrm{Up}(\ee^K,\exp(-\exp(20X))).
+\end{equation}
+The second permits a much larger leading constant in exchange
+for a smaller additive error.
+
+\begin{definition}\label{def:input}
+By comparison data at scale $X$ we mean a field $G$, a number
+$\omega>0$, sets $E\subseteq D\subseteq P^2$ and a set $\cS$ of
+equal-length comparisons on $P$, with the following properties.
+\begin{enumerate}
+\item $N>\BiggB_9(X)$, $N\ge2$, $\Cst(A,B)\le N$, and
+$\omega\sqrt{L(N)}\ge\ee^{0.4X}$. There is a chart as in
+part 2 of Lemma~\ref{lem:prep} with parameter at most $K$.
+Both bounds in \eqref{eq:two-upper} hold.
+\item $G$ is conjugation-stable with $[G:\QQ]\le\ee^{0.001X}$.
+Every multiplier $u=d(s')/d(s)$ from $\cS$ has a positive integer
+$m\le\exp(\exp(2X))$ such that $mu\in\OO_G$ and
+$|\sigma(mu)|\le\exp(\exp(2X))$ for all $\sigma$.
+The number of distinct joint valuation vectors of these $u$
+at primes over rational primes $\le\BiggB_{0.012}(X)$, plus one,
+is at most $\BiggB_{0.11}(X)$.
+\item Every $U\subseteq E\cap(A\times B)$ satisfies
+\begin{equation}\label{eq:control}
+ |U|^2\le \Del(A,B)\ee^{0.04X}
+ \big(|\cS\cap U^2|+\omega\ee^{0.22X}N^3\big).
+\end{equation}
+\end{enumerate}
+\end{definition}
+\cert{\loc{ReboxControl}{33--99}, problem 89, \loc{RotationBox}{33--42},
+\loc{SignificantSet}{1000--1011} and \loc{WideField}{493--496}.}
+
+The set $D$ need not consist of cross-pairs. Its rectangle
+estimates have to hold even on thin subsets chosen after $D$ is
+fixed. The universal quantifier in \eqref{eq:control} will allow
+us to take $U$ to be precisely the surviving pairs that fail a
+geometric test.
+
+\subsection{Grouping and the cost of missing links}
+\begin{inputthm}[Projection and volume]\label{lem:group}
+For fixed $C>0$ and large $X$, comparison data give a stable
+subfield $F\subseteq G$ and a directed graph of links
+$\mathcal L\subseteq P^2$ with the following properties. Write
+$\mathcal H=P^2\setminus\mathcal L$.
+\begin{enumerate}
+\item Each source has a label $i$. All vertices with label $i$
+have the same allowable targets $T_i$, where
+$\sum_i|T_i|\le\ee^K N$ over labels in use.
+\item For $U=E\cap(A\times B)\cap\mathcal H$,
+\begin{equation}\label{eq:combined}
+ |\cS\cap U^2|+\omega\ee^{0.22X}N^3\le\omega\ee^{0.24X}N^3 .
+\end{equation}
+\item If there is a link, there is a common $u\ne0$ such that
+each link $(x,y)$ has $u(y-x)\in F$, with conjugate bounds
+$R_\sigma$ and a positive clearing integer at most $\ee^{a}$ into
+a fixed nonzero ideal $I$, where $a=\exp(5X)$. The radii are
+positive and conjugation-paired. For $T=\exp(20X)$ and
+$\rho\ge\exp(-K)$ the bounds include
+\[
+       \log|\disc F|\le T,\qquad
+       \prod_\sigma R_\sigma\le\rho N\ee^T\Norm I,\qquad
+       2a+1\le T .
+\]
+\end{enumerate}
+\end{inputthm}
+\cert{\loc{ReboxControl}{57--118}, \loc{CrossRayBox}{253--350}.
+The ingredients from problem 89 are \Lean{build_setup},
+\Lean{combined_cost}, \Lean{ray_volume} and \Lean{good_hold}.}
+
+Here the projection is made from a restricted set of rotations.
+One adjoins $1$ to the multipliers in $\cS$ whose motions map at
+least $\exp(-\exp(4X))N$ points back to $P$. Relations among the
+steps of the chart, with coefficients of controlled size, give a
+quotient of the coordinate space over $F$. A label records the
+offset and the projected coordinate of the point. A link requires
+the long directions to lie on one line in this quotient and the
+difference of the labels to satisfy the relation test. For a
+prescribed offset difference the accepted projected difference is
+unique. Summing the possible targets over labels gives part 1.
+In part 2 comparisons on missing links are counted by their motions,
+using both rectangle bounds. The argument of \Lean{combined_cost}
+allows the first segment to be restricted to the holes in $D$.
+In particular its upper bound applies to $\cS\cap U^2$.
+The one-dimensional quotient for a link allows the same scalar
+$u$ to be used for every accepted difference. The lattice volume
+estimate for this direction gives part 3. This last uniformity is
+needed even if the two parts of the original set are far apart.
+
+Combining \eqref{eq:control} and \eqref{eq:combined} yields
+\begin{align}
+ |E\cap(A\times B)\cap\mathcal H|^2
+ &\le \Del\,\omega\ee^{0.28X}N^3
+ \le\omega^2\ee^{-0.12X}N^4,\nonumber\\
+ |E\cap(A\times B)\cap\mathcal H|
+ &\le\omega\ee^{-0.06X}N^2. \label{eq:holes}
+\end{align}
+The second inequality on the first line follows from
+$\Del\ee^{0.4X}\le N\omega$. This is the only point at which
+the distance count enters the passage from the comparison data to
+coverage.
+
+\subsection{From weighted counts to actual neighbours}
+Write $R=A\times B$ and let $A_i$ be the set of vertices of $A$
+of label $i$. Applying \eqref{eq:upper} to the disjoint rectangles
+$A_i\times(B\cap T_i)$ gives
+\begin{equation}\label{eq:linksupper}
+ |D\cap R\cap\mathcal L|\le\omega\big(C|R\cap\mathcal L|
+                   +\tau^2(1+\ee^K)N^2\big).
+\end{equation}
+There is a further estimate when $\mathrm{Lo}(c_0,\tau^2)$ holds:
+\begin{equation}\label{eq:holeslower}
+ \omega c_0|R\cap\mathcal H|
+ \le 2|D\cap R\cap\mathcal H|+
+       \omega\tau\big((C+1)\ee^K+5\big)N^2 .
+\end{equation}
+To see it, partition the labels according as their fibre in $P$
+has size $\le\tau N$ or $>\tau N$. For the light labels use the
+lower bound on the product of their combined source set in $A$
+with $B$. Subtract the upper bound for links from these labels,
+whose total area is at most $\tau N\sum_i|T_i|\le\tau\ee^K N^2$.
+The two errors together with this area cost at most
+$\omega\tau(C\ee^K+1+\ee^K+2)N^2$. For the heavy labels there
+are at most $1/\tau$ rectangles $A_i\times(B\setminus T_i)$.
+Use the lower bound on each separately. Their total error is at
+most $2\omega\tau N^2$. Bounding each of the two hole counts
+by the full one proves \eqref{eq:holeslower}.
+\cert{\loc{CrossGraphCoverage}{42--136}.}
+
+Two consequences will be used. For fixed $c_0,C>0$ they hold
+for all sufficiently large $X$.
+\begin{enumerate}
+\item If $|E\cap R|\ge c_0\omega N^2$, then by
+\eqref{eq:holes} and \eqref{eq:linksupper},
+\[
+ |R\cap\mathcal L|\ge (c_0/2C) N^2\ge 2(c_0/C)|A||B|.
+\]
+Here $\ee^{-0.06X}+\tau^2(1+\ee^K)\le c_0/2$ and
+$4|A||B|\le N^2$.
+\item Suppose $A,B$ are balanced,
+$\mathrm{Lo}(c_0,\tau^2)$ holds and $|D\setminus E|\le
+\omega\ee^{-0.04X}N^2$. Then by \eqref{eq:holes},
+\[
+ |D\cap R\cap\mathcal H|\le\omega(\ee^{-0.04X}+\ee^{-0.06X})N^2.
+\]
+In \eqref{eq:holeslower} the total coefficient after division by
+$\omega N^2$ is eventually at most $(c_0/8)\ee^{-0.03X}$,
+since $\tau\ee^K=\exp(-\ee^{0.27X}+\ee^{0.11X})$.
+Consequently $|R\cap\mathcal H|\le\tfrac12\ee^{-0.03X}|A||B|$.
+\end{enumerate}
+
+\begin{lemma}[Adjacent centres]\label{lem:stars}
+Let $\Gamma\subseteq A\times B$ with $|A|=m>0$, $|B|=n>0$.
+If $\rho>0$ and $2\rho mn\le(1+\rho)|\Gamma|$, there is an edge
+$(x,y)\in\Gamma$ with $\deg(x)\ge\rho n$ and $\deg(y)\ge\rho m$.
+\end{lemma}
+\begin{proof}
+Sum $n/\deg(x)+m/\deg(y)$ over edges. The first sum is at most
+$mn$ and the second at most $mn$. On some edge the sum is at
+most $2mn/|\Gamma|\le1+1/\rho$. Each summand is at least one,
+so each is at most $1/\rho$.
+\end{proof}
+\cert{\loc{CrossRayBox}{41--111}.}
+
+Apply the lemma to $\Gamma=R\cap\mathcal L$. The first consequence
+allows $\rho=c_0/C$. In the second take $\rho=1-\ee^{-0.03X}$,
+using $2\rho/(1+\rho)\le(1+\rho)/2$. Both choices exceed
+$\exp(-K)$ eventually. Put $Q=\{z:(z,y)\in\Gamma\}$ and
+$R'=\{z:(x,z)\in\Gamma\}$. A single similarity works on
+$Q\cup R'$:
+\[
+ f(z)=\frac{u(z-x)}2=
+ \begin{cases}
+ (u(y-x)-u(y-z))/2& z\in Q,\\
+ (u(z-x)-0)/2& z\in R'.
+ \end{cases}
+\]
+Both terms in each numerator satisfy the bounds of
+Lemma~\ref{lem:group}, so the average difference satisfies the same
+archimedean bounds. If $m_1,m_2$ clear the two terms, then
+$2m_1m_2\le\exp(2a+1)\le\ee^T$ clears the result. Finally,
+$|Q\cup R'|\ge\rho N$ pays for the volume bound in that lemma.
+We have proved the following transfer.
+
+\begin{prop}[Two forms of box extraction]\label{prop:transfer}
+From the data in Definition~\ref{def:input} and either of the
+two hypotheses following \eqref{eq:holeslower}, one obtains
+subsets of $A,B$ of relative sizes at least $c_0/C$ in the first
+case and $1-\ee^{-0.03X}$ in the second. Their union lies in
+a box with $H=\ee^{20X}$ over a stable subfield of $G$.
+\end{prop}
+\cert{\loc{CrossRayBox}{154--350}, \loc{ReboxControl}{119--151}.}
+% --- sieves.tex ---
+\section{Obtaining the first box}\label{sec:sieves}
+Use the prepared set of Lemma~\ref{lem:prep}, temporarily writing
+$N$ for its size $m$ and $F$ for its field. Thus $W(N)=bX$ with
+$b>1000$ fixed. Write
+\[
+ \zeta_a(X)=\exp(-\exp(aX)),\qquad \mathcal R=A\times B .
+\]
+The goal is to meet Definition~\ref{def:input} with $C=2$ and
+$|E\cap\mathcal R|\ge\omega N^2/20$. There are two different
+constructions according to the size of $\log|\disc F|$.
+
+\subsection{Local tests and a comparison code}
+Complex conjugation on $F$ acts on prime ideals by
+$\frp\mapsto\frp^*$. Let $p(\frp)$ be the rational prime below
+$\frp$ and $q_{\frp}=\Norm\frp$. A prime has degree one when
+$q_{\frp}=p(\frp)$. For $u=d(s')/d(s)$ from a comparison we have
+$u\bar u=1$, and therefore
+\begin{equation}\label{eq:mirror}
+   \operatorname{ord}_{\frp^*}u=-\operatorname{ord}_{\frp}u .
+\end{equation}
+In particular a fixed prime of this involution cannot contribute
+a nonzero order. We keep exceptional primes, including primes of
+the discriminant and the support of the distinguished progression
+axis with their conjugates, in a separate record. At level $Z$ the
+record also includes all primes with $\log p(\frp)\le Z$.
+The full exceptional set is defined in \loc{CrossReadMask}{301--311}.
+At a prime outside the record, a mark on a segment records equality
+of the two residue labels at that prime.
+
+\begin{inputthm}[Initial screening]\label{lem:screen}
+For fixed $b>1000$ and large $X$ one can use $D\subseteq P^2$,
+$E\subseteq D\cap\mathcal R$, a label $j$ on $E$ refining length
+and a set $S_0$ of equal-length comparisons as follows.
+\begin{enumerate}
+\item $\omega\ge\ee^{-bX}$, $\omega\sqrt{L(N)}\ge\ee^{0.4X}$,
+\eqref{eq:two-upper} holds with $C=2$, and $|E|\ge\omega N^2/20$.
+\item The number of labels is at most $\Del\ee^{0.04X}$ and
+at most $\omega\ee^{0.2X}N^3$ ordered equal-label comparisons on $E$
+are outside $S_0$.
+\item $S_0$ has at most $\BiggB_{1.1}(X)$ distinct multipliers.
+Deleting from it those comparisons failing the height condition
+in Definition~\ref{def:input} costs at most $\zeta_1(X)N^3$.
+The remaining multipliers meet the joint valuation bound in
+that definition.
+\end{enumerate}
+\end{inputthm}
+\cert{\loc{CrossNormCost}{305--322, 425--555, 924--1003, 1066--1115},
+\loc{CrossPassingDensity}{602--658, 1245--1276} and
+\loc{CrossBandInduction}{692--812, 935--1050, 1095--1128}.}
+
+We give the construction and the accounting of this lemma.
+The local moment estimates and the algebraic height estimates
+used in it are proved in the modules indicated below. The common
+height step starts by discarding segments with excessive valuation
+changes relative to the progression axes, extreme local sizes or
+a failure of the residue estimates. The exact tests are
+\Lean{Clean} and \Lean{Safe} in \loc{CrossReadMask}{522--538} and
+\loc{CrossPrimeFew}{269--280}. On clean segments the initial
+valuation records of rotations are bounded by the two displacement
+records. Proposition~\ref{prop:transfer} needs the much smaller
+bound $\BiggB_{0.11}(X)$ for these initial data, even though the
+full list of rotations may have size $\BiggB_{1.1}(X)$.
+The two counts are separate in \Lean{initial_information} and
+\Lean{height_discard}.
+
+\casehead{Large discriminant}
+Suppose $\log|\disc F|\ge\ee^{0.8X}$. Use $D=P^2$ and $\omega=1$.
+In addition to the safety tests, bound the number of marks on
+degree-one primes outside the level $\ee^{0.1X}$ record up to
+$p(\frp)\le N\zeta_{0.078}(X)$, as in
+\loc{CrossPrimeFew}{681--705, 892--896}. The number of failures
+among \emph{all} off-diagonal segments is at most $N^2/5$
+by \Lean{unsound_cost}. Restricting the good ones to $\mathcal R$
+gives $|E|\ge(1/4-1/5)N^2=N^2/20$. Label by length alone.
+
+Retain comparisons whose direct motions have at least
+$\BiggB_{0.09}(X)$ matches on $P$, and for which the sum of
+$\log q_{\frp}$ over the indicated primes of negative multiplier
+order is at most $\ee^X$. The incidence estimate for the smaller
+motions costs at most $\ee^{0.10X}N^3$. The bound for motions above
+the order budget uses the large discriminant. In the notation of
+\Lean{costly_weight}, the sum over the distinct inverse multipliers
+of the reciprocal norms contributed by the tail of their profiles
+is at most $\zeta_{0.4}(X)$. Counting possible sources for each such
+profile costs at most $\zeta_{0.3}(X)N^3$ comparisons in total
+by \Lean{costly_count}. Hence the omitted comparisons number at most
+\[
+               (\ee^{0.10X}+\zeta_{0.3}(X))N^3
+                     \le\ee^{0.2X}N^3.
+\]
+The list bound for the remaining rotations is \Lean{outer_list}.
+The height step described above finishes this case.
+\cert{\loc{CrossNormCost}{506--532, 702--722, 834--866, 1204--1323, 1371--1387}.}
+
+\casehead{Small discriminant}
+Suppose $\log|\disc F|\le\ee^{0.8X}$. Among the degree-one primes
+outside the level $\ee^X$ record take those with
+$\log p(\frp)\le\ee^{(b-0.002)X}$ and $\frp^*\ne\frp$.
+They are a union of conjugate pairs. Select exactly one member of
+each pair and write $I$ for the selection. Set
+\[
+ v(I)=\sum_{\frp\in I} q_{\frp}^{-1},\qquad
+ \omega=\ee^{-v(I)},\qquad
+ D=\{s\in P^2:\ s\text{ has no mark at any }\frp\in I\}.
+\]
+Taking one side halves $v$ exactly. The prime-mass estimate in
+\loc{CrossPassingDensity}{162--194, 305--368} gives
+$\omega\ge\ee^{-bX/2}$ and $\omega\sqrt{L(N)}\ge\ee^{0.4X}$.
+
+The rectangle estimate in \Lean{pass_estimate} is
+\begin{equation}\label{eq:pass}
+ \bigl|D(U,V)-\omega\,|U|\,|V|\bigr|\le
+ \zeta_{0.35}(X)N^2+\zeta_{0.00007}(X)|U||V|.
+\end{equation}
+This discrepancy is estimated by truncated
+inclusion--exclusion. For a test set $J$ the counted event is
+simultaneous equality of the residue labels modulo all primes of
+$J$, with main density $\prod_{\frp\in J}q_{\frp}^{-1}$.
+The truncation is made on collections for which both the cardinality
+and the product of norms are controlled. Their aggregate errors
+are summed before specializing the two sets $U,V$.
+In particular, independence of the actual congruences is not an
+assumption.
+\cert{\loc{CrossUnionTests}{508--531, 682--695},
+\loc{CrossSampleEstimate}{630--655, 859--891} and
+\loc{CrossPassingDensity}{436--462}.}
+
+For the first bound in \eqref{eq:two-upper}, if one side has
+size at most $\omega\tau^2 N$, the trivial product bound suffices.
+Otherwise $\omega\tau^2 N(|U|+|V|)$ absorbs the first error of
+\eqref{eq:pass}, since $\zeta_{0.35}(X)\le\omega^2\tau^4$ for
+large $X$. The second error is absorbed by the factor $2$.
+The finer upper bound follows from $\omega\ee^K\ge1$.
+Specializing \eqref{eq:pass} to the balanced rectangle gives
+\[
+                         |D\cap\mathcal R|\ge0.1875\,\omega N^2 .
+\]
+One can choose the side $I$ and safe cross-segments so that,
+at each fixed length, their orders agree at the remaining outer
+primes with $p(\frp)>N\zeta_{0.078}(X)$. The cost of this choice
+inside $D\cap\mathcal R$ is at most $0.01\,\omega N^2$. This is
+the averaging argument over choices of representatives in
+\Lean{chosen_side}. It uses a reference segment for each relevant
+cross-length, hence does not ask for few lengths on $P^2$.
+
+Consider the intervening range $J$ of degree-one primes outside
+the record with
+\[
+    \ee^{(b-0.002)X}<\log p(\frp),\qquad
+    p(\frp)\le N\zeta_{0.078}(X).
+\]
+Write $M(s)$ for the marked primes there. The precise bound needed
+for this range is
+\begin{equation}\label{eq:tally}
+              \sum_{s\in D}|M(s)|\le0.0024X\,\omega N^2 .
+\end{equation}
+For the part below $\ee^{bX}-\ee^{(b-0.001)X}$ in logarithmic
+prime size, the mixed moment bound gives
+$(0.002X+14)\omega N^2$. For the remaining part one uses bands
+with endpoints $\ee^{bX}-\ee^{aX}$, changing $a$ by $0.0003$.
+The estimates \Lean{end_tally} and \Lean{band_tally} give a bound
+$2\omega N^2$ for each of the terminal pieces. The number of
+bands depends on $b$ alone. Their constant is absorbed by
+$0.0004X$ for sufficiently large $X$, giving \eqref{eq:tally}.
+\cert{\loc{CrossBandInduction}{373--414, 503--534, 586--616, 672--717}.}
+
+Delete the segments with $|M(s)|>0.02X$. By \eqref{eq:tally}
+this costs at most $0.12\,\omega N^2$. We are left with
+\[
+ |E|\ge(0.1875-0.01-0.12)\omega N^2
+       =0.0575\,\omega N^2\ge\omega N^2/20 .
+\]
+Use $j(s)=(\ell(s),M(s))$. For a retained reference $s_0$ of
+the same length the order identity for squared lengths and the
+cleanliness tests imply
+\[
+ M(s)\subseteq M(s_0)\cup M(s_0)^*.
+\]
+Indeed a mark gives positive order relative to the local reference
+axis. Equality of the two sums of conjugate orders forces a mark
+on one of the two conjugate primes for the other segment.
+There are at most $2^{0.04X}\le\ee^{0.04X}$ choices at this length.
+For equal labels, the chosen half of the small tests, the common
+large-prime orders and the intermediate marks give nonnegative
+multiplier orders outside the record. Applying this also at the
+conjugate prime and using \eqref{eq:mirror} shows the orders are
+zero there. Thus \Lean{fixed_list} gives the bound on the full
+rotation list. Here one can use \emph{all} equal-label comparisons
+for $S_0$, so the loss before the height step is zero.
+\cert{\loc{CrossBandInduction}{876--945, 996--1050} and
+\loc{CrossNormCost}{533--555}.}
+
+\subsection{Completing the first extraction}
+\begin{proof}[Proof of Proposition~\ref{prop:first}]
+Use the set $\cS$ from Lemma~\ref{lem:screen} after the height
+deletion. For every $U\subseteq E$ the equal-label comparison
+count is at most
+\[
+ |\cS\cap U^2|+
+       (\omega\ee^{0.2X}+\zeta_1(X))N^3
+ \le|\cS\cap U^2|+\omega\ee^{0.22X}N^3 ,
+\]
+since $\omega\ge\ee^{-bX}$. Equation~\eqref{eq:cs} proves
+\eqref{eq:control}. The size, degree and chart bounds follow from
+Lemma~\ref{lem:prep}, since $W(N)=bX$ and $b>1000$.
+Proposition~\ref{prop:transfer} with $c_0=1/20$ and $C=2$
+now gives a fraction $1/40$ of each prepared colour.
+
+Return to $N$ for the original population and $m$ for the prepared
+one. Take $b=20/(\delta/2)$ in Lemma~\ref{lem:prep}. Since
+$N/4\le m\le N$ and the preparation is balanced, the net fraction
+in each colour is at least $1/160$. The field of the box has
+degree at most $100W(m)^2\le100W(N)^2$ and
+\[
+                  20X=(20/b)W(m)\le(\delta/2)W(N).
+\]
+Pulling back by the preparation similarity proves the claim.
+\end{proof}
+\cert{\loc{CrossFirstBridge}{49--112}, \loc{CrossFirstBox}{23--53}
+and \loc{PairConclusion}{13--33}.}
+% --- terminal.tex ---
+\section{Counting in a normalized box}\label{sec:term}
+We prove Proposition~\ref{prop:terminal} before the improvement
+step because a consequence of the same count supplies primes for
+that step. Write $L=L(N)$ and $W=W(N)$.
+
+\subsection{Normalization}
+Consider a balanced pair with $\Adm(P,t)$ and $\Cst(A,B)\le N$.
+The inequality $t\le10^{-14}W$ implies $L\ge\exp(10^{14}t)$.
+For sufficiently large $t$ the box can be normalized by a single
+similarity so that its points lie in the same field $F$ and, for
+$H_0=\exp(2t)$, satisfy
+\begin{equation}\label{eq:room}
+ \begin{gathered}
+ d=[F:\QQ]\le t^3,\qquad \log|\disc F|\le H_0,\\
+ |\sigma z|\le\exp(H_0+L/d),\quad
+ 1\le m_z\le\exp H_0,\quad m_z z\in\OO_F .
+ \end{gathered}
+\end{equation}
+Here the $m_z$ are integers. We use the fractional-ideal balancing
+lemma proved in \loc{PrimeAbundance}{630--707}. It selects a common
+multiplier taking the fractional ideal into $\OO_F$ and compensating
+for the different embedding radii. In the volume estimate the
+factor $\Norm\frI$ cancels against the norm of the inverse ideal.
+The discriminant and dimension costs are absorbed by
+$\exp(\exp(2t))$. The resulting field is nonreal. If all points
+were on a line, any fixed point of $B$ would have at most two
+points of $A$ at each distance, giving $N\le4\Del$. This contradicts
+$\Cst\le N$ for $\sqrt L\ge5$.
+\cert{\loc{ReboxNormalize}{21--83}, \loc{ReboxSetup}{22--80} and
+problem 89, \loc{PrimeAbundance}{709--718}.}
+
+The count below only needs the relaxed version of \eqref{eq:room}
+with $H=\ee^{3t}$ in place of $H_0$, and $L\ge\exp(10^{12}t)$.
+This difference allows restriction to a dense subset later.
+Use the parameters
+\begin{equation}\label{eq:tscales}
+ X=\ee^{10t},\quad Y=\ee^{100t},\quad Z=\ee^{111t},\quad
+ B_0=\ee^{115t},\quad \lambda=L/10^6 .
+\end{equation}
+These letters are local to this section. Define
+\[
+  \mathcal P=\{\frp:Y<\log q_{\frp}\le\lambda,\ \frp^*\ne\frp\}.
+\]
+Choose a half $I$ of $\mathcal P$, one member of each conjugate
+pair, and put $\omega=\exp(-\sum_{\frp\in I}1/q_{\frp})$.
+A pair passes if its displacement is nonzero and has no positive
+order at a prime of $I$. The test in the code allows the diagonal
+when $I$ is empty. The subsequent removal of close pairs always
+excludes it. Write $D$ for the set before this removal, including
+that convention.
+
+\subsection{The half sieve and the finite label}
+For $s=(x,y)$ write $z_s=d(s)$ and
+$w_s=m_xm_y z_s\in\OO_F$. The set $D'$ of cleaned pairs in $D$
+imposes the two additional conditions
+\begin{equation}\label{eq:cleanup}
+ \min_\sigma|\sigma z_s|>\exp(H+L/d-X),\qquad
+ \sum_{\log q_{\frp}\le Y}\operatorname{ord}_{\frp}(w_s)
+                                 \log q_{\frp}\le Z .
+\end{equation}
+For $s\in D'$ use the label
+\[
+ j(s)=\left(\ell(s),
+       \big(\max(0,\operatorname{ord}_{\frp}z_s)\big)_{
+                                         \log q_{\frp}>\lambda}\right).
+\]
+The upper cutoff serves two purposes. It keeps the sieve within
+its range of distribution and leaves a bounded number of prime
+coordinates to record for a fixed length.
+
+\begin{inputthm}[Estimates for a normalized box]\label{lem:sheet}
+Uniformly in the relaxed setting of \eqref{eq:room} for large $t$
+and for every choice of $I$, one has the following estimates.
+\begin{enumerate}
+\item $D$ satisfies $\mathrm{Up}(2,\ee^{-Y/3})$ and
+$\mathrm{Lo}(1/2,\ee^{-Y/3})$, with
+\begin{equation}\label{eq:density}
+       \omega\sqrt L\ge\exp\big(\tfrac12\log Y-7\big),\qquad
+       |D\setminus D'|\le\omega N^2\exp(-X/5).
+\end{equation}
+\item For each length there are at most $S=(2000001)^{4000000}$
+distinct labels on $D'$. Among all equal-label comparisons on $D'$
+there are at most $R_*$ distinct direct multipliers, where
+\begin{align*}
+ h_F(Z)&=(24+16\log(Z+1))d,\\
+ R_*&=\exp(2Z+2h_F(Z)+4H)
+                  (2(X+5)+1)^d(2\ee+1)^d .
+\end{align*}
+\item For any collection $\mathcal M$ of comparisons on $P$
+whose first segment passes, with at most $R$ multipliers, one has
+\begin{equation}\label{eq:passcount}
+ |\mathcal M|\le\omega N^3\big(\ee^{18-B_0/2}R+C_*\big),
+ \qquad C_*=\ee^{16}(1+B_0/Y)\,8C(1+B_0),
+\end{equation}
+where $C$ is the absolute incidence constant.
+\end{enumerate}
+\end{inputthm}
+\cert{Problem 89, \loc{SheetSieve}{908--923, 1135--1142},
+\loc{TerminalCleanup}{548--580, 913--1066, 1422--1438} and
+\loc{PrimeAbundance}{95--99, 167--186}.}
+
+We explain the estimates that govern the powers of $N$ here.
+For the rectangle bound one first separates points according to
+their denominator. On each pair of denominator classes a residue
+test is a linear congruence between two integral coordinates.
+The error is summed over denominator classes in the sheet sieve.
+For the density, $2\sum_{\frp\in I}q_{\frp}^{-1}$ equals the
+corresponding sum on $\mathcal P$. The interval estimate bounds
+this by $\log L-\log Y+14$, giving \eqref{eq:density}. This
+factor of two is the source of the square root of the logarithm.
+
+For the label count, $\log|\Norm w_s|$ is at most
+$L+d(3H+\log 2)\le2L$ by \eqref{eq:room}. Thus there are at most
+$2000000$ prime factors counted with multiplicity above $\lambda$
+on the logarithmic scale. For primes in this range no denominator
+contributes. Indeed the norm of a denominator is at most $\ee^{dH}$,
+and $dH<\lambda$. Fix one reference segment at the given length.
+The identity $z_s\bar z_s=z_{s'}\bar z_{s'}$ puts all the relevant
+prime factors in the union of its large-prime support and the
+conjugate support. This gives at most $4000000$ positions, each
+with values from $0$ to $2000000$, as claimed.
+
+For a ratio of two equal-label segments, the orders at primes
+above $\lambda$ cancel. In the middle interval both displacements
+pass on $I$ and have no denominator primes there. Their orders
+on $I$ are zero, hence the ratio also has order zero on $I^*$
+by \eqref{eq:mirror}. At fixed primes use \eqref{eq:mirror}
+directly. The remaining small-prime parts in \eqref{eq:cleanup}
+are ideals of norm at most $\ee^Z$. Counting the two ideals and
+the denominator products gives the exponential factor in $R_*$.
+The embedding ratios lie in logarithmic intervals of width
+controlled by $X$ by the first condition in \eqref{eq:cleanup}.
+Partitioning into unit intervals and applying the packing argument
+of Lemma~\ref{lem:vectors} gives the two remaining factors in $R_*$.
+The motion estimate \eqref{eq:passcount} splits according to the
+size of the domain matched by the motion, applying the thin-set
+and dense-set estimates of \loc{SheetSieve}{1011--1077} before
+summing. It is important that the factor $\omega$ appears also
+in this upper bound.
+
+\subsection{Restricting the lower bound to the cut}
+\begin{lemma}\label{lem:terminalcut}
+Under the hypotheses of Lemma~\ref{lem:sheet}, if $A,B\subseteq P$
+are disjoint and $|A||B|\ge\ee^{-t}N^2$, then
+\begin{equation}\label{eq:omegacount}
+                         \omega N\le\ee^{163t}\Del(A,B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $u=\ee^{-t}$, and let $E=D'\cap(A\times B)$. Both
+$\ee^{-Y/3}$ and $\ee^{-X/5}$ are at most $u/64$ for $t\ge100$.
+Apply the rectangle lower bound and subtract the entire cleaning
+cost, including any discarded segments outside the rectangle.
+This gives
+\begin{equation}\label{eq:terminaledges}
+ |E|\ge \omega u N^2(1/2-2/64-1/64)\ge\omega u N^2/4 .
+\end{equation}
+The labels on $E$ number at most $S\Del(A,B)$. By \eqref{eq:cs}
+we may bound the comparisons on $E$ by the number of equal-label
+comparisons on all of $D'$. Since $d\le t^3$,
+$\log R_*=O(\ee^{111t}+t^4)$, whence
+$\ee^{18-B_0/2}R_*\le1$ eventually. It follows that
+\[
+ \frac{\omega^2u^2N^4}{16}
+   \le |E|^2\le S\Del(A,B)\,\omega(1+C_*)N^3 .
+\]
+After cancellation,
+$\omega N u^2\le16S(1+C_*)\Del(A,B)$.
+Now $C_*=O(\ee^{130t})$ and $S$ is an absolute constant, so
+$4S(1+C_*)\le\ee^{160t}$ for large $t$. Since $4\le\ee^t$,
+this proves \eqref{eq:omegacount}.
+\end{proof}
+\cert{\loc{Terminal}{38--169} and problem 89,
+\loc{PrimeAbundance}{321--334, 393--401}.}
+
+\begin{proof}[Proof of Proposition~\ref{prop:terminal}]
+If $\Cst(A,B)>N$, the result follows at once. Otherwise normalize
+as in \eqref{eq:room}. Balance gives $|A||B|=N^2/4\ge\ee^{-t}N^2$.
+Combining \eqref{eq:density} with Lemma~\ref{lem:terminalcut} gives
+\[
+ \ee^{49t}N\le\ee^{50t-7}N\le \omega\sqrt L\,N
+                    \le\ee^{163t}\Cst(A,B).
+\]
+The similarity preserves the score. Dividing by $\ee^{163t}$
+proves the asserted exponent $-114t$.
+\end{proof}
+\cert{\loc{PairFinish}{21--95}.}
+
+There is also a consequence valid when $\Cst(A,B)\le N$.
+Then $\omega\sqrt L\le\ee^{163t}$ by \eqref{eq:omegacount}, so
+\begin{equation}\label{eq:abundance}
+           \sum_{\frp\in\mathcal P}q_{\frp}^{-1}
+                 =-2\log\omega\ge W-326t .
+\end{equation}
+Raising the lower logarithmic cutoff from $\ee^{100t}$ to
+$\ee^{1000t}$ costs at most $900t+13$ in the interval estimate.
+Thus the remaining mass is at least $W-1300t$ for large $t$.
+This is the abundance estimate used in the next section.
+\cert{\loc{ReboxAbundant}{22--59}.}
+% --- improvement.tex ---
+\section{Improving a box with summable loss}\label{sec:end}
+At the first extraction a fixed fraction of each colour sufficed.
+Repeating such a loss at every halving would give a constant tending
+to zero with the original population. We use the normalized box to
+retain almost all points instead.
+
+\subsection{The field degree and two displacement lists}
+We shall call the following the normalized hypotheses at $t$.
+The pair is balanced, has $N\ge2$ and $\Cst(A,B)\le N$, and satisfies
+\eqref{eq:room} with $H=\ee^{3t}$ in a nonreal stable field $F$
+of degree $d\le t^3$, with $L(N)\ge\exp(10^{12}t)$.
+The first normalization in Section~\ref{sec:term}, before relaxation,
+also works on balanced subsets with at least half the population
+and score at most their population, in the \emph{same} field.
+Indeed $L$ decreases by at most $\log2$, and the difference between
+$\ee^{3t}$ and $\ee^{2t}$ absorbs this change in the common radius.
+
+\begin{inputthm}[Inner degree and displacement estimates]\label{lem:inner}
+Under the normalized hypotheses, for all sufficiently large $t$,
+\[
+                              [F:\QQ]\le(t/2)^3 .
+\]
+For any fixed $\alpha>0$ there is $d_0>0$ such that for large $t$
+and every half $I$ of $\mathcal P$ from Section~\ref{sec:term},
+there is a subset $D_I$ of the passing pairs $P_I$ with
+\begin{equation}\label{eq:edgelist}
+ |P_I\setminus D_I|\le\ee^{-d_0t}\omega N^2,\qquad
+ |\{d(s):s\in D_I\cap\Omega\}|\le\omega N\BiggB_\alpha(t).
+\end{equation}
+Both halves of $\mathcal P$ have the same density parameter.
+\end{inputthm}
+\cert{\loc{ReboxSetup}{123--139, 203--232},
+\loc{ReboxInnerDegree}{413--457} and
+\loc{ReboxDisplacementList}{697--731, 774--849}.}
+
+We indicate the two distinct uses of the existing model. One
+cannot simply apply Lemma~\ref{lem:degree} again. Its bound is
+in terms of $W(N)$, which need not decrease appreciably when the
+box is improved. Instead the coordinate trials are calibrated at
+a parameter $q\le 2000000\,t$. With the auxiliary integer $n_1$
+of that calibration, $W(n_1)=100q$. The comparison sample uses
+middle motions whose first segment is separated in all embeddings.
+If the degree were at least $16\lceil W(n_1)^2\rceil$, selection
+of embedding orbits for conjugation gives a real, a circle, or a
+complex chart. In each case the grid estimate rules out the sample.
+The resulting bound is $O(t^2)$ and hence at most $(t/2)^3$ for
+large $t$. This argument bounds the field already containing the
+normalized box.
+\cert{\loc{ReboxGridAllowance}{1--1345},
+\loc{ReboxInnerDegree}{413--457}, in particular
+\Lean{grid_degree} and \Lean{grid_size_bound}.}
+
+For the second assertion, the terminal label already controls
+large primes and the half tests control intermediate primes. For
+the small primes the per-length list, after an exponentially small
+relative deletion, has size at most $\BiggB_{\alpha/2}(t)$.
+The list is obtained by separating the primes according to rational
+prime size. On a selected residue domain a segment touches few
+exceptional coordinates. At every untouched coordinate of a
+reference segment the order of any segment of the same length
+in the domain is fixed. On the exceptional coordinates use the
+individual lists. This is the argument of
+\loc{ReboxInnerDegree}{1262--1282, 1386--1440} and
+\loc{ReboxDisplacementList}{441--470, 529--580}. Combining the
+three ranges and packing the possible units bounds the number of
+vectors on the retained cross-pairs by
+\[
+ \Del\,S\,\BiggB_{\alpha/2}(t)
+      \big(2(\ee^{10t}+5)+1\big)^d(2\ee+1)^d .
+\]
+The factors after $\Del$ are at most $\BiggB_\alpha(t)$ eventually.
+Moreover $\Del\le N/\sqrt L\le\omega N$ by \eqref{eq:density}.
+This gives the density factor on the right of \eqref{eq:edgelist}.
+Losing that factor would make the next common-neighbour estimate
+ineffective when $\omega$ is small.
+
+\subsection{Dense subsets with small difference set}
+\begin{lemma}\label{lem:second-diff}
+For each $b_1>0$ there exists $d_1>0$ such that, under the
+normalized hypotheses and for large $t$, there is $V\subseteq P$
+satisfying
+\begin{equation}\label{eq:second}
+           |P\setminus V|\le\ee^{-d_1t}N,\qquad
+                   |V-V|\le N\BiggB_{b_1}(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $0<\alpha<b_1$ and set $J=\BiggB_\alpha(t)$.
+Take the two sets $D_1,D_2$ in \eqref{eq:edgelist} for complementary
+halves. Let $S_i$ be their displacement sets restricted to $\Omega$.
+Write $\eta=\ee^{-d_0t}$ and enlarge the threshold in $t$ so that
+$\ee^{-Y/3}\le\eta$ and $100000\eta\le1$.
+
+We first work with ordered pairs $x,y\in A$. Call a pair rare if
+there are fewer than $\omega^2N/4$ representations
+\[
+                y-x=v_1-v_2,\qquad v_i\in S_i .
+\]
+Let $\mathcal T$ be the set of rare pairs. Retain a target set
+$U\subseteq B$ at whose vertices the incoming degree in each
+passing graph is at most $64\omega N$. The total number of passing
+pairs in each graph is at most $2\omega N^2$ by the total estimate
+of the sheet sieve. At most $N/32$ points are deleted for each
+of the two conditions, so $|U|\ge3N/8$.
+
+For $(x,y)\in\mathcal T$ count $z\in U$ with $(x,z)$ passing the
+first half and $(y,z)$ passing the second. The three-point estimate
+\Lean{common_sum} of \loc{SheetSieve}{1188--1202} gives at least
+\[
+            \omega^2\big(0.95|\mathcal T|\,|U|-\eta N^3\big)
+\]
+triples in all. It applies to an arbitrary subset of endpoint
+pairs, because the tests in the two legs are disjoint. If both
+edges are retained, their displacements give a representation
+of $y-x$. Distinct $z$ give distinct representations. Hence the
+retained triples number at most $|\mathcal T|\omega^2N/4$.
+A deleted edge has at most $64\omega N$ partners at its target.
+Both deletions together cost at most $128\eta\omega^2N^3$. Therefore
+\[
+   (0.95\cdot3/8-1/4)|\mathcal T|\le129\eta N^2,\qquad
+                         |\mathcal T|\le2000\eta N^2 .
+\]
+All other pairs have at most $4NJ^2$ different differences,
+by dividing $|S_1||S_2|$ by $\omega^2N/4$.
+
+Delete the points of $A$ with more than $N/8$ rare outgoing pairs.
+This costs at most $16000\eta N$ points. For any two remaining
+points at least $N/4$ points of $A$ are common nonrare targets.
+The same injection as in Lemma~\ref{lem:common} gives, for the
+remaining $A_0$,
+\[
+              |A_0-A_0|\le\frac{(4NJ^2)^2}{N/4}=64NJ^4.
+\]
+Interchanging the colours gives $B_0$ with the same bounds.
+
+It remains to count mixed differences. Both sets have at least
+$N/4$ points. The rectangle estimate for the first half, less
+the deletions in \eqref{eq:edgelist}, gives a set
+$D=D_1\cap(A_0\times B_0)$ with $|D|\ge\omega N^2/32$.
+Here one may use the stronger retained sizes
+$|A_0|,|B_0|\ge(1/2-16000\eta)N$ to absorb the errors.
+For each $\xi\in B_0-A_0$ fix $b-a=\xi$.
+Send $\xi$ and $(x,y)\in D$ to
+\[
+                       (b-y,\ y-x,\ x-a).
+\]
+Their sum recovers $\xi$, and the fixed representation then recovers
+$x,y$. Consequently
+\begin{equation}\label{eq:bridge}
+ |B_0-A_0|\le
+ \frac{(64NJ^4)^2\,\omega NJ}{\omega N^2/32}=131072NJ^9 .
+\end{equation}
+The opposite difference set has the same size. With $V=A_0\cup B_0$ we have
+$|V-V|\le300000NJ^9$ and $|P\setminus V|\le100000\eta N$.
+Since $\alpha<b_1$, $300000J^9\le\BiggB_{b_1}(t)$ for large $t$.
+Taking, for instance, $d_1=d_0/2$ proves \eqref{eq:second}.
+\end{proof}
+\cert{\loc{ReboxNeighbors}{63--94, 319--392} and
+\loc{ReboxExtract}{62--102, 128--255}.}
+
+\subsection{Using the smaller scale}
+We state the precise reapplication of the comparison estimate
+needed after Lemma~\ref{lem:second-diff}.
+\begin{inputthm}[New comparison data]\label{lem:second-data}
+Suppose the normalized hypotheses hold at $t=10000x$ and $x$
+is large. Assume a chart as in part 2 of Lemma~\ref{lem:prep}
+with $Y=\ee^{0.00001x}$ and $[F:\QQ]\le Y$.
+There are comparison data at $x$ in the same field, with
+\[
+ C=4,\qquad \mathrm{Lo}(1/4,\tau^2),\qquad
+        |D\setminus E|\le\omega\ee^{-0.04x}N^2 ,
+ \qquad \tau=\exp(-\exp(0.27x)).
+\]
+\end{inputthm}
+\cert{\loc{ReboxIndexedChart}{434--443},
+\loc{ReboxCommonModel}{644--672, 757--772, 803--822, 899--955},
+\loc{ReboxLargeCase}{510--555, 780--836} and
+\loc{ReboxSieveWeights}{289--331}.}
+
+Here is the structure of the second sieve. Its first selection
+is a half $I$ at the old cutoff $\exp(100t)$. For
+$\log|\disc F|\ge\ee^{0.8x}$ the estimate \Lean{large_short}
+applies to the safe part of this selection. One takes $D=P_I$
+and $\omega=\exp(-v(I))$. In the other case use an additional
+half $J$ of eligible conjugate pairs, outside the exceptional
+places of the new chart, with
+\[
+ \ee^x<\log q_{\frp}\le\ee^{1000000x},\qquad
+                v(J)\le (999999x+13)/2 .
+\]
+Here $1000000x=100t$, so the two sieve ranges are disjoint.
+Use $D=P_I\cap P_J$ and density $\omega=\exp(-v(I)-v(J))$.
+In particular the loss in log density from the second half is
+bounded independently of $N$. Its contribution is compatible
+with $\omega\sqrt L\ge\ee^{0.4x}$, since the first half has log
+gain at least $50t-7$ in \eqref{eq:density}.
+
+The joint rectangle estimate is needed even when one of the
+sets is much smaller than $N$. An upper inclusion--exclusion
+weight and the difference between the upper and lower weights
+for $J$ are taken at truncation $\lceil\ee^{0.6x}\rceil$.
+Estimate their means on $U\times V$, and then their sums
+restricted by the $I$-tests. The upper weight bounds the joint
+count from above. Subtracting the difference bounds it from below.
+The resulting inequalities in \Lean{joint_estimate} are
+\[
+ \omega\big(\tfrac14 |U||V|-b_{UV}\big)\le D(U,V)
+       \le\omega\big(4|U||V|+b_{UV}\big),\qquad
+                b_{UV}=\tau^2 N(|U|+|V|).
+\]
+The stronger upper bound on very thin rectangles is obtained
+by \Lean{fine_transfer} from the first sieve.
+The test for the shortened rotation list bounds the exceptional
+rotations by the sum of their return counts
+\[
+ r(u)=|\{z\in(P-P)\setminus\{0\}:uz\in P-P\}|,\qquad
+               \sum_{u\ {\rm exceptional}}r(u)
+                   \le\zeta_{0.15}(x)N .
+\]
+This permits the exclusion of comparisons even when a rotation
+itself occurs often. The loss in the number of segments and the
+cost in comparisons are separate estimates, \Lean{loss_transfer}
+and \Lean{color_transfer}. The latter applies the terminal finite
+label to the surviving cross-rectangle. For large $x$ the fixed
+factor $S$ in that label fits within $\ee^{0.04x}$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:improve}]
+Normalize the original pair as in \eqref{eq:room} and take
+$b_1=10^{-11}$ in Lemma~\ref{lem:second-diff}. At worst all the
+discarded points are in one colour. Intersect $V$ with each
+colour and trim to equal sizes. The resulting $A',B'$ satisfy
+\[
+  |A'|=|B'|\ge (1-2\ee^{-d_1t})|A|,\qquad
+  m=|A'\cup B'|\ge N/2 .
+\]
+This is where the assumption $\Cst(A,B)\le N/2$ is used.
+It gives $\Cst(A',B')\le m$. The normalized hypotheses hold
+on the smaller set. Its difference set is bounded by
+$N\BiggB_{10^{-11}}(t)$ by inclusion.
+
+With $x=t/10000$, the progression estimate \Lean{new_block} in
+\loc{ReboxImprovement}{120--140} now gives the chart of
+Lemma~\ref{lem:second-data}. Apply that lemma and the second case
+of Proposition~\ref{prop:transfer}. We obtain subsets of $A',B'$
+of relative sizes at least $1-\ee^{-0.03x}$ in a box of parameter
+$\ee^{20x}$. Its field is a subfield of the original normalized
+field, whose degree is at most $(t/2)^3$ by Lemma~\ref{lem:inner}
+on the original pair. Trim the two colours to equality by
+Lemma~\ref{lem:balance} with $a=1$. For large $t$,
+\[
+ \ee^{20x}+1\le\ee^{t/2},\qquad
+ (1-2\ee^{-d_1t})(1-\ee^{-0.03x})
+   \ge1-2\ee^{-d_1t}-\ee^{-0.000003t}\ge1-t^{-4}.
+\]
+Pulling back by the common similarity proves both required
+bounds and the equality of sizes.
+\end{proof}
+\cert{\loc{ReboxImprovement}{71--216}, \loc{ReboxTrim}{31--64}.}
+\clearpage
+% --- conclusion.tex ---
+\section{Return to the Euclidean minimum}\label{sec:conclusion}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemma~\ref{lem:descent} with the estimates proved in
+Sections~\ref{sec:sieves}--\ref{sec:end}. For some fixed $c>0$,
+every sufficiently large $n$ and all disjoint $n$-point sets
+$A,B\subset\CC$ satisfy
+\[
+                 2cn<\Del(A,B)\sqrt{\log(4n)} .
+\]
+The real-linear isometry $(x,y)\mapsto x+iy$ preserves all distances,
+the two cardinalities and disjointness. For $n\ge2$, $4n\le n^4$,
+so $\sqrt{\log(4n)}\le2\sqrt{\log n}$. The asserted uniform
+lower bound follows.
+
+For completeness, the infimum in the formal problem is a minimum.
+The two sets of $n$ consecutive points on a line with abscissas
+$1,\ldots,n$ and $n+1,\ldots,2n$ exhibit a feasible cardinality.
+Every nonempty subset of $\NN$ has a least element, so a pair
+realizes $m(n)$. The lower bound applies to this pair as well.
+If \eqref{eq:question} held, then for the fixed $c>0$ above,
+$m(n)\le c n/\sqrt{\log n}$ eventually, a contradiction.
+\end{proof}
+\cert{\loc{Basic}{11--25, 83--113, 143--166},
+\loc{PairIteration}{111--175}, \loc{PairConclusion}{20--40}
+and the supplemental \Lean{checks/Planar.lean}.}
+
+The conclusion is uniform in the two sets and requires no lattice
+subset or general-position condition. The constant $c$ depends
+on eventual thresholds in the arithmetic estimates. This argument
+does not yield a useful numerical value for small configurations.
+The use of balance is substantive in the estimates of common
+neighbours, in the cross-rectangle area and in the control of losses.
+No claim about a sharp bound for unequal cardinalities is made here.
+% --- verification.tex ---
+\section{Formal proof and research record}\label{sec:formal}
+\subsection{Statement and dependencies}
+The formal target uses \Lean{EuclideanSpace} over $\RR$ indexed by
+$\mathrm{Fin}\,2$, finite sets, the natural-number infimum and
+the little-$o$ relation at the filter \Lean{atTop}. The frozen
+entry in the supplement is the following Lean theorem, displayed
+here by its full name.
+\begin{center}
+\Lean{Conjectures.Cuts.Refuteb23a1fe6dcde9a0dcd2734eb}
+\end{center}
+Its type is the literal negation of \eqref{eq:question}. The file
+\Lean{checks/Frozen.lean} checks definitional equality with
+$\neg\Lean{Cross661.Small}$ and applies the entry to the explicit
+formula. The stronger, eventually uniform lower bound is obtained
+in \Lean{PairIteration.lower_bound}. The file \Lean{checks/Planar.lean}
+derives it in precisely the Euclidean form of Theorem~\ref{th:main}
+as \Lean{Erdos89.planar_cross_lower_661}. This last file is an
+additional local check outside the platform submission.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.29\linewidth}p{0.63\linewidth}@{}}
+\toprule
+Mathematical step & Selected declarations in the supplement\\
+\midrule
+Field and differences & \Lean{bi_degree_bound}, \Lean{pair_doubling}\\
+First box & \Lean{cross_first_box_fixed}, \Lean{pair_start}\\
+Two-colour transfer & \Lean{cross_first_transfer}, \Lean{cross_improve_transfer}\\
+Terminal count & \Lean{cross_terminal_count}, \Lean{pair_finish}\\
+Loss and degree & \Lean{difference_set}, \Lean{inner_degree}\\
+Improvement & \Lean{improve_normalized}, \Lean{cross_box_improvement}\\
+Descent and negation & \Lean{PairIteration.lower_bound}, \Lean{refute_661}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{How the hypotheses are discharged}
+The iteration lemma is stated with three hypotheses so that the
+numerical descent can be checked separately. In the namespace
+\Lean{Erdos89.PairIteration}, \Lean{lower_bound} takes proofs of
+\Lean{Begin}, \Lean{Improve} and \Lean{Finish}. They correspond to
+Propositions~\ref{prop:first}, \ref{prop:improve} and
+\ref{prop:terminal}. A proof that ended at this lemma would give
+only a conditional result.
+
+The crucial instantiation occurs in
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/8903271b625a0c6b0948152ea37248092a29ea9c/lean/Conjectures/Cuts/Refuteb23a1fe6dcde9a0dcd2734eb/PairConclusion.lean\#L20-L40}{\Lean{PairConclusion.lean}}.
+Write $\varepsilon$ for the positive constant \Lean{exponent}
+and set $\delta=\varepsilon/2$. The proof of \Lean{pair_start}
+applies \Lean{cross_first_box_fixed} to the degree and doubling
+estimates. It therefore supplies \Lean{Begin} at $\delta$.
+After rewriting $2\delta=\varepsilon$, the theorems
+\Lean{cross_box_improvement} and \Lean{pair_finish} supply the
+other two proofs at the required scale. Each of these declarations
+is proved in the imported modules.
+
+There is one quantifier change to check. The descent gives
+a constant $c>0$ before the configuration is chosen. With
+$N=2n$, the conclusion and the witness that would follow from
+\eqref{eq:question} have the respective forms
+\[
+\begin{aligned}
+ &\text{for every sufficiently large }n,\quad
+   \text{for all eligible } A,B,\quad &&\Cst(A,B)>2cn,\\
+ &\text{for every sufficiently large }n,\quad
+   \text{for some eligible } A,B,\quad &&\Cst(A,B)\le 2cn .
+\end{aligned}
+\]
+Here eligible means disjoint sets of $n$ points each.
+\Lean{Cross661.small_witness} uses the same $c$ in the second
+line. The proof of \Lean{PairIteration.refute} chooses one $n$
+above both thresholds and applies the first line to that witness.
+Thus \Lean{Erdos89.refute_661} has type $\neg\Lean{Cross661.Small}$
+with no remaining assumptions. The public entry applies it directly.
+
+\subsection{Checks and limits of verification}
+All 87 problem~661 modules, including the entry, and the 99
+imported problem~89 modules~\cite{GB} compiled under Lean~4.36.0
+with Mathlib revision \Lean{fc4f59e577fe}. A second build from
+the exported sources used the same external dependencies and
+no previously compiled project modules. The supplement records
+the file hashes, import order, commands and logs for both builds.
+
+On 30 December 2026 the Goldbach platform returned an accepted
+verdict for the refutation of \Lean{L-erdos-p661}. In the local
+build, Lean reports precisely \Lean{propext}, \Lean{Classical.choice}
+and \Lean{Quot.sound} for both the frozen entry and the Euclidean
+lower bound. The supplemental replay starts with Mathlib and no
+project modules. It processes all 186 project modules in import
+order. The recorded run covers 18,853 logical declaration entries,
+including 13,850 theorem entries, with two repeated proofs checked
+under fresh names. Eight compiler-generated recursion helpers
+in the imported modules remain outside the logical environment.
+No new axioms are introduced by the project.
+
+\paragraph{The matching upper bound.}
+The supplement \Lean{checks/SharpOrder.lean} adapts the unconditional
+parts of Hasegawa's \Lean{SumTwoSquares.lean} and
+\Lean{661.lean}~\cite{Hasegawa}. Let $b(k)$ indicate the positive
+sums of two squares. A convolution estimate gives
+$\sum_{1\le k\le X} b(k)/k\ll\sqrt{\log X}$. The inequality
+$b(k)\log k\le 2(\Lambda*b)(k)$, with $\Lambda$ the von Mangoldt
+function, then yields the counting bound used in
+Corollary~\ref{cor:order}. The Lean proof needs only this upper
+estimate from the Landau--Ramanujan theorem.
+
+The planar minimum in the adapted proof agrees by definition with
+\Lean{Cross661.minimum}.
+\Lean{Cross661.grid_upper} gives the upper estimate and
+\Lean{Cross661.sharp_order} proves the two-sided asymptotic order
+for this same minimum. Both use only the three standard axioms
+listed above. The platform verified the refutation. We checked
+the planar lower bound and the two-sided result locally, including
+a separate kernel replay of both supplements.
+\cert{\loc{SharpOrder}{407--423, 489--539, 548--585, 628--644, 670--738, 745--796}.}
+
+\clearpage
+\subsection{Origin of the argument and use of AI}
+An unpublished research note supplied at the start of the project,
+dated 29 December 2026 and referred to here as
+\emph{A reassessment of eight problems}, Section~1, suggested
+examining a structured subset of one colour and using a sieve on
+the two sets. The one-sided argument would first require a dense
+lattice subset, for which the problem supplies no hypothesis.
+For example, if three noncollinear lattice points have prescribed
+squared distances to a centre, subtraction of the three circle
+equations gives two linear equations for that centre. The
+coefficients are integral. This observation makes denominator
+estimates accessible in structured examples. It gives no way
+to produce the lattice points in an arbitrary configuration.
+In the present proof the first common structure comes from the
+field of multipliers and the estimate for $V-V$ in
+\eqref{eq:common}. The centres of Lemma~\ref{lem:stars} are
+then chosen only after geometric and arithmetic restrictions
+on their links have been proved. We acknowledge
+Price's arithmetic method and its formal implementation
+\cite{Price,PriceLean}, and the Goldbach port \cite{GB}.
+
+This paper was generated with substantial AI assistance. The author
+selected the problem and supplied the starting note. OpenAI models
+operating through Codex assisted in developing the argument,
+adapting and writing Lean code, checking estimates and compilation,
+and drafting and editing the manuscript and supplement. The
+supplement describes these roles, the checks completed and the
+remaining limits of verification. AI-assisted cross-checks do
+not constitute independent human peer review.
+
+\subsection{How to read the formal supplement}
+The 87 submitted modules contain 40,661 lines. They include
+adaptations of earlier arguments as well as the new two-colour
+steps. The 99 modules for problem 89 contain 131,117 lines.
+The line counts include comments and blank lines. For the main
+logical route start with \Lean{PairConclusion}, then follow
+\Lean{PairIteration} and the three proofs of its hypotheses.
+For the arithmetic estimates use the line references next to
+the formal lemmas. The offline index in the archive allows lookup
+by module, declaration and line number.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source snapshot & Revision, abbreviated\\
+\midrule
+Formal target & \Lean{b95b16ced8e2}\\
+Goldbach base & \Lean{10a59ef78288}\\
+Problem 661, local proof commit & \Lean{827fc983b396}\\
+Problem 661, public proof commit & \Lean{8903271b625a}\\
+Lean compiler & \Lean{611c117bfaf7}\\
+Mathlib & \Lean{fc4f59e577fe}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Availability.}
+The \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/8903271b625a0c6b0948152ea37248092a29ea9c/lean/Conjectures/Cuts/Refuteb23a1fe6dcde9a0dcd2734eb.lean}{public Lean entry}
+and its dependencies are available at the revision in
+\cite{Public661}. The Git blob identifiers of all 186 project
+modules match those in the supplement. The archive includes
+the manuscript source, proof files, version pins, checking
+programs and local build and replay logs.
+% --- references.tex ---
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{Alcantara}
+J. Alc\'antara.
+\href{https://github.com/juanfran/erdos-661-bipartite-distances/blob/512dbbe1c547727a661596d1f6b40dc1c986622d/bipartite.pdf}{\emph{Bipartite distinct distances in the plane}}.
+Preprint, December 2026.
+\href{https://github.com/juanfran/erdos-661-bipartite-distances/blob/512dbbe1c547727a661596d1f6b40dc1c986622d/bipartite.tex\#L271-L333}{Sections 6--7},
+revision \Lean{512dbbe1c547}.
+\bibitem{BM}
+B.~C. Berndt and P. Moree.
+\emph{Sums of two squares and the tau-function: Ramanujan's trail}.
+\href{https://arxiv.org/abs/2409.03428v3}{arXiv:2409.03428v3}, 2025.
+\bibitem{ES}
+G. Elekes and M. Sharir.
+\href{https://arxiv.org/abs/1005.0982}{Incidences in three
+dimensions and distinct distances in the plane}.
+\emph{Combinatorics, Probability and Computing} \textbf{20} (2011),
+571--608.
+\bibitem{Erdos}
+P. Erd\H os.
+\href{https://www.renyi.hu/~p_erdos/1946-03.pdf}{On sets of
+distances of $n$ points}.
+\emph{American Mathematical Monthly} \textbf{53} (1946), 248--250.
+\bibitem{FC}
+Formal Conjectures contributors.
+\href{https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/661.lean}{Erd\H os problem 661}.
+Formal Conjectures, revision \Lean{b95b16ced8e2}.
+See also \href{https://github.com/google-deepmind/formal-conjectures/issues/861}{issue 861}.
+\bibitem{GB}
+Goldbach contributors.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/10a59ef78288615f536902d48c5e6bbf7b927b82/lean/Conjectures/Erdos/P89}{Lean 4.36 adaptation of the problem 89 development}.
+\emph{goldbach-proofs}, revision \Lean{10a59ef78288}.
+Problem registry, \href{https://www.goldbach.tech/problems/erdos}{Erd\H os problems}, entry \Lean{L-erdos-p661}.
+\bibitem{Public661}
+Goldbach contributors.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8903271b625a0c6b0948152ea37248092a29ea9c}{Lean~4 refutation of the main statement of Erd\H os problem~661}.
+\emph{goldbach-proofs}, public revision \Lean{8903271b625a},
+30 December 2026.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/8903271b625a0c6b0948152ea37248092a29ea9c/lean/Conjectures/Cuts/Refuteb23a1fe6dcde9a0dcd2734eb}{Proof modules}.
+\bibitem{GK}
+L. Guth and N.~H. Katz.
+\href{https://annals.math.princeton.edu/2015/181-1/p02}{On the
+Erd\H os distinct distances problem in the plane}.
+\emph{Annals of Mathematics} (2) \textbf{181} (2015), 155--190.
+\bibitem{Hasegawa}
+T. Hasegawa.
+\href{https://github.com/KuhakuLabs/erdos-661/blob/4e6e6ecdc945a752f88923ff28960a6fc72b146c/paper/erdos661.pdf}{\emph{A lower bound for distinct distances between two planar point sets}}.
+Preprint, December 2026.
+\href{https://doi.org/10.5281/zenodo.25441735}{doi:10.5281/zenodo.25441735}.
+See also
+\href{https://github.com/KuhakuLabs/erdos-661/blob/4e6e6ecdc945a752f88923ff28960a6fc72b146c/lean4/HeightBridge.lean\#L130-L143}{\Lean{HeightBridge.lean}},
+revision \Lean{4e6e6ecdc945}.
+\bibitem{Mathialagan}
+S. Mathialagan.
+\emph{On bipartite distinct distances in the plane}.
+\href{https://arxiv.org/abs/1912.01883}{arXiv:1912.01883}, 2019.
+\bibitem{Price}
+L. Price (contributor).
+\emph{A proof of the planar Erd\H os distinct distances conjecture}.
+\href{https://hexagonmath.org/2612.03581v1}{Hexagon 2612.03581v1},
+18 December 2026. AI-generated preprint.
+\bibitem{PriceLean}
+L. Price and contributors.
+\href{https://github.com/Leeham06972452/erdos-89/tree/f5db245c234921822d8802248827f43d5d5d87d5}{\emph{erdos-89}, Lean formalization for problem 89}.
+Revision \Lean{f5db245c2349}. Apache License 2.0.
+\end{thebibliography}
+\end{document}
