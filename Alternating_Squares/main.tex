@@ -1,0 +1,538 @@
+% This source is self-contained. Compile with pdfLaTeX until references settle.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,geometry,xcolor}
+\geometry{a4paper,textwidth=156mm,textheight=238mm,headheight=15pt,headsep=6mm,footskip=11mm,top=30mm}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{24,49,68}
+\definecolor{link}{RGB}{13,83,105}
+\definecolor{accent}{RGB}{0,97,92}
+\definecolor{slate}{RGB}{68,86,99}
+\definecolor{russet}{RGB}{151,63,23}
+\hypersetup{linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Alternating squares for every vertex pair in one-factorizations of complete graphs},pdfauthor={longjia X},
+  pdfsubject={Mathematics preprint. Generated with AI assistance. Not peer reviewed.},
+  pdfkeywords={One-factorization, alternating square, lantern, pairwise balanced design.},bookmarksopen=true}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=8500 \widowpenalty=8500 \displaywidowpenalty=9000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ctr}{\chi'_{\mathrm{trans}}}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\smallhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\status}{Generated with AI assistance \enspace$\cdot$\enspace Not peer reviewed}
+\makeatletter
+\def\ps@research{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\color{slate}Alternating squares in one-factorizations\hfil longjia X}\vskip3pt\hrule height .35pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{slate}Revised preprint\enspace$\cdot$\enspace31 December 2026\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\def\ps@opening{\ps@research\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-3ex plus -.8ex minus -.2ex}{1.2ex plus .25ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.5ex plus -.7ex minus -.2ex}{.85ex plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\title{Alternating squares for every vertex pair in one-factorizations of complete graphs}
+\author{longjia X}
+\date{31 December 2026}
+\pagestyle{research}
+\begin{document}
+\ifdefined\localfontmaps
+  \pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}
+  \pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}
+\fi
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries\color{ink}Alternating squares for every vertex pair\\[2pt]in one-factorizations of complete graphs\par}
+\vspace{10pt}{\large longjia X\par}
+\vspace{5pt}{\sffamily\small\color{accent}\status\par}
+\end{center}
+\medskip
+\begin{quotation}\small\noindent\textbf{Abstract.}\enspace
+We prove that for every even order at least eight, a single
+one-factorization of the complete graph can realize every pair of
+vertices as opposite vertices of a bichromatic four-cycle. This answers
+and strengthens Open Problem~1 of Urrutia, de Werra and Januario.
+Known designs already imply the existence of nontrivial lanterns with
+at most four intermediate vertices. Our bound of two is best possible
+and holds simultaneously for all pairs. The proof uses triangle
+decompositions with a hole of order eleven and an explicit cyclic
+factorization of $K_{18}$. We also give a direct construction for
+$K_{4s+2}$, $s\ge3$, with at most three intermediate vertices per
+pair, independent of any design existence theorem.
+
+\medskip\noindent\textit{Keywords.}\enspace One-factorization, alternating square, lantern, pairwise balanced design.\\
+\textit{2020 Mathematics Subject Classification.}\enspace 05C70, 05C15, 05B05.
+\end{quotation}
+
+\section{A square at a prescribed pair}\label{sec:question}
+
+A round-robin schedule on an even number $N$ of teams is a proper edge
+coloring of $K_N$ with $N-1$ colors. Each color represents a round and
+forms a perfect matching, or \emph{one-factor}. The color classes together
+form a \emph{one-factorization}. Fix two teams $u,v$. Suppose that two
+other teams $x,y$ satisfy
+\begin{equation}\label{eq:square}
+ c(u,x)=c(v,y),\qquad c(u,y)=c(v,x).
+\end{equation}
+The cycle $u,x,v,y,u$ alternates between two colors. Exchanging these
+colors on the four edges gives a valid schedule and exchanges the
+opponents of $u$ and $v$ in exactly two rounds. We call such a cycle a
+\emph{square at} $\{u,v\}$. This specifies opposite vertices. Merely
+requiring a four-cycle containing $u$ and $v$ would allow them to be
+adjacent.
+
+\begin{theorem}\label{thm:every}
+For every even $N\ge 8$ there is a one-factorization of $K_N$ with a
+square at every pair of distinct vertices.
+\end{theorem}
+
+One schedule must serve every choice of $u,v$, although the two
+rounds may depend on that choice. The prescribed pair consists of
+vertices. Prescribing two colors instead leads to a different problem
+concerning the cycle structure of their union.
+
+\subsection{Lanterns and the existence question}
+For fixed $u,v$ write $X=V(K_N)\setminus\{u,v\}$ and
+$C_u(W)=\{c(u,w):w\in W\}$ for $W\subseteq X$.
+In the terminology of Urrutia, de Werra and Januario~\cite{Urrutia},
+a colorful chordless \emph{lantern} with endpoints $u,v$ consists of the
+edges from $u$ and $v$ to a nonempty set $W\subseteq X$,
+inclusion-minimal subject to $C_u(W)=C_v(W)$. It is \emph{nontrivial}
+if $W\ne X$. A factorization is \emph{L-flexible} if every pair of
+endpoints admits a nontrivial lantern. We measure size by $|W|$.
+
+\begin{lemma}\label{lem:cycles}
+Define $\pi_{uv}$ on $X$ by $c(v,\pi_{uv}(w))=c(u,w)$. Its cycles
+are precisely the minimal nonempty sets $W$ giving equal color sets.
+Every cycle has length at least two, and its cycles of length two are
+exactly the witnesses in~\eqref{eq:square}.
+\end{lemma}
+\begin{proof}
+Each endpoint sees every color except $c(u,v)$ exactly once on its edges
+to $X$. Hence $\pi_{uv}$ is a permutation. A fixed point would give two
+edges of the same color at $w$. Equality of color sets means
+$\pi_{uv}(W)=W$, and a minimal nonempty invariant set is a single cycle.
+For two points the permutation must interchange them.
+\end{proof}
+
+\begin{corollary}\label{cor:orders}
+Among positive even orders, an L-flexible one-factorization exists
+exactly for $N\ge8$. Whenever it exists, all pairs can simultaneously
+attain the minimum lantern size two.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:every} and Lemma~\ref{lem:cycles} suffice for $N\ge8$.
+For $N=2,4$ no nontrivial witness is possible. For $N=6$ a nontrivial
+witness would force a fixed-point-free permutation of four points with
+more than one cycle, hence two transpositions. But a square would force
+both of its colors to match the remaining two vertices to one another,
+which is impossible.
+\end{proof}
+
+Open Problem~1 of Urrutia, de Werra and Januario~\cite{Urrutia}
+asks for L-flexibility at every order $4s+2$ with $s\ge3$. Their
+Proposition~5 gives size two for bisymmetric factorizations. The
+block construction with sizes three and five discussed by
+Allsop~\cite[Section~6]{Allsop} already yields the weaker existence
+statement with size at most four, as we explain in
+Section~\ref{sec:assembly}. To our knowledge, Sections~2 and~3 give
+the first complete proof of the optimal simultaneous two-point bound
+for every even order $N\ge8$. Section~\ref{sec:direct} gives an
+independent construction with a bound of three for the orders in the
+original question.
+
+\section{Assembly from local factorizations}\label{sec:assembly}
+
+A pairwise balanced design on a set $V$ is a family of subsets, called
+blocks, such that each unordered pair of distinct points lies in exactly
+one block. We use blocks of odd size at least three. Introduce one
+extra vertex $\star$, common to all blocks. For each block $D$ choose a
+one-factorization of $K_{D\cup\{\star\}}$. Name the colors by $D$ so
+that $c_D(\star,x)=x$ for every $x\in D$.
+
+\begin{lemma}[Gluing]\label{lem:glue}
+These normalized local colorings define a one-factorization on
+$V\cup\{\star\}$ with color set $V$. Every local square is retained.
+More generally, every local lantern remains a lantern, though a locally
+trivial lantern can become nontrivial.
+\end{lemma}
+\begin{proof}
+Every edge with both ends in $V$ has a unique block. All prescriptions
+for an edge incident with $\star$ agree. At $x\in V$ a block $D$ through
+$x$ supplies precisely the colors in $D\setminus\{x\}$ on the ordinary
+edges at $x$. These sets partition $V\setminus\{x\}$. The edge $x\star$
+supplies $x$, and $\star$ sees each color once. This proves the
+factorization claim. All edges in a local witness retain their colors,
+as do those for every subset of its intermediate points. Thus both the
+color equalities and inclusion-minimality are preserved.
+\end{proof}
+
+For two ordinary endpoints take their unique common block. For an
+endpoint $\star$ and an ordinary endpoint $x$, take any block through
+$x$. Thus a local bound applies to every pair globally. In particular,
+if $|V|\ge7$ and the blocks have sizes three and five, the other
+vertices of the local complete graph give equal color sets on at most
+four points. Taking a minimal subset proves the four-point bound
+deduced above. A block of size five gives a local $K_6$,
+which has no square. We use a different block size to obtain two.
+
+\subsection{The design input and the local blocks}
+We use the following consequence of the theorem of Stern~\cite{Stern}
+in the form recorded by Li, Chang and Feng~\cite[Theorem~1.1]{LCF}.
+A triangle decomposition partitions the edge set into triangles.
+
+\begin{theorem}[Triangle decompositions with one hole]\label{thm:stern}
+For odd $v\ge 3$, the graph $K_v$ has a triangle decomposition when
+$v\equiv1,3\pmod6$. For odd integers $0<w<v$, the graph obtained by
+deleting the edges of a specified $K_w$ from $K_v$ has a triangle
+decomposition if $v\ge2w+1$ and
+$\binom v2-\binom w2\equiv0\pmod3$.
+\end{theorem}
+
+A triangle block requires only $K_4$. In its unique factorization up to
+color names the remaining two vertices witness~\eqref{eq:square} for
+any pair. For a block of size eleven the following doubled construction
+is convenient.
+
+\begin{lemma}\label{lem:double}
+For every even $m\ge 2$, $K_{2m}$ admits a one-factorization with a
+square at every pair.
+\end{lemma}
+\begin{proof}
+Start with a one-factorization on $m$ indices. For example, use
+$\{\infty\}\cup\Z_{m-1}$ and in round $h$ match $\infty$ to $h$ and
+$h+t$ to $h-t$ for $1\le t\le(m-2)/2$. Every finite edge has a unique
+midpoint modulo the odd number $m-1$.
+
+Replace $i$ by $i_0,i_1$. Make all $i_0i_1$ one color. Lift each
+index matching twice, using the parallel pairs $i_0j_0,i_1j_1$ in
+one color and the crossed pairs $i_0j_1,i_1j_0$ in the other, for every
+index edge $ij$. This partitions all edges into perfect matchings.
+For endpoints $i_e,j_f$ above distinct indices, take the partners
+$i_{1-e},j_{1-f}$. The two internal edges have the same color and the
+other two edges are parallel or crossed together. For endpoints
+$i_0,i_1$, take both vertices over any $j\ne i$.
+\end{proof}
+
+\subsection{Why a hole of size eleven suffices}
+Set $v=N-1\ge7$. If $v\equiv1,3\pmod6$, take triangle blocks only.
+Suppose $v\equiv5\pmod6$. For $v\ge23$ we have
+\[
+ v\ge2\cdot11+1,\qquad \binom v2\equiv\binom{11}2\equiv1\pmod3.
+\]
+Apply Theorem~\ref{thm:stern} with $w=11$ and use the deleted clique
+as one further block. Lemma~\ref{lem:double} with $m=6$ supplies the
+local coloring on that block together with $\star$. For $v=11$ use this
+coloring directly. By Lemma~\ref{lem:glue} only $v=17$ remains.
+
+For comparison, $w=5$ works for every $v\equiv5\pmod6$ with $v\ge11$,
+giving the four-point bound without an exception.
+
+\section{A cyclic certificate at order eighteen}\label{sec:k18}
+On $\Z_{17}\cup\{\infty\}$ let $F_0$ consist of the nine pairs
+\begin{equation}\label{eq:root}
+\begin{gathered}
+(0,\infty),\quad (1,3),\quad (2,10),\quad (4,15),\quad (5,8),\\
+(6,16),\quad (7,11),\quad (9,14),\quad (12,13).
+\end{gathered}
+\end{equation}
+Write $F_h=F_0+h$, translating the finite vertices and fixing $\infty$.
+The eight finite edges in~\eqref{eq:root} have undirected differences
+$2,8,6,3,7,4,5,1$ in that order. Each sweeps out its whole difference
+class once. The edges incident with $\infty$ are also used exactly once.
+As $F_0$ is a perfect matching, this gives a one-factorization.
+
+Translation adds the same element to every color. Up to translation
+and interchange of the endpoints, the only pairs are $(0,\infty)$ and
+$(0,d)$ for $1\le d\le8$. Table~\ref{tab:18} gives a square for each.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Nine representatives for the 153 pairs in $K_{18}$.
+Each column gives a witness for $(0,d)$.}\label{tab:18}
+\smallskip
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+$d$ & $\infty$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$x$ & 3&5&4&7&1&2&11&2&1\\
+$y$ & 12&10&7&11&11&15&15&4&6\\
+$c(0,x)=c(d,y)$ &12&8&10&1&5&16&13&16&5\\
+$c(0,y)=c(d,x)$ &3&11&1&13&13&14&14&10&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $d=1$, subtracting $8$ from the edges $(0,5),(1,10)$
+gives $(9,14),(10,2)$ in $F_0$. Subtracting $11$ from $(0,10),(1,5)$
+gives $(6,16),(7,11)$. The same subtraction test verifies each entry.
+
+\begin{proof}[Proof of Theorem~\ref{thm:every}]
+Section~\ref{sec:assembly} provides the required factorization for
+every even $N\ge8$ except $18$. For $N=18$ each of the nine columns of
+Table~\ref{tab:18} represents an orbit of seventeen pairs. These orbits
+are disjoint and exhaust all $\binom{18}{2}$ pairs.
+\end{proof}
+
+\section{A direct construction with at most three intermediate vertices}\label{sec:direct}
+
+Theorem~\ref{thm:every} uses an existence theorem to supply its blocks.
+For the orders in Open Problem~1 one can instead write down all matches
+from short lists of integers. In exchange, some of the designated
+lanterns use a third intermediate vertex.
+
+\begin{proposition}\label{prop:explicit}
+For every $s\ge3$ there is an explicit L-flexible one-factorization of
+$K_{4s+2}$ with a prescribed witness of size at most three for each
+pair. For $s\ge4$ the construction prescribes size three for exactly
+$12s$ unordered pairs and size two for all others.
+\end{proposition}
+
+The count concerns the witnesses produced by the rule. A pair assigned
+three points may also have a different witness of size two.
+
+For $s=3$ take all translates of the triples $(0,1,4)$ and $(0,2,7)$
+in $\Z_{13}$. Their difference sets $\{1,3,4\}$ and $\{2,5,6\}$
+partition the nonzero differences up to sign. The triangles form a
+design to which Lemma~\ref{lem:glue} applies with local copies of $K_4$.
+
+\subsection{A triangle and a path}
+Let $s\ge4$, $r=2s$, and $I=\Z_r\cup\{\infty\}$. We first construct
+a directed triangle $T$ and a path $P$ partitioning the finite
+indices. For $x,y$ in $\{0,\ldots,r-1\}$ write
+$\delta(x,y)=\min\{|x-y|,r-|x-y|\}$. The target multiset of
+differences of the edges in $T$ and $P$ is
+\begin{equation}\label{eq:diff}
+ \{1,1,2,2,\ldots,s-1,s-1,s\},
+\end{equation}
+with three distinct differences less than $s$ on $T$. The four cases
+of Table~\ref{tab:exceptions} can be checked by subtraction.
+All paths in the tables are open and every triangle is closed.
+
+\begin{table}[htbp]
+\centering
+\caption{Direct starters on $\Z_{2s}$ for four small values of $s$.}
+\label{tab:exceptions}
+\smallskip
+\begin{tabular}{@{}ccl@{}}
+\toprule $s$ & $T$ & $P$\\ \midrule
+4 & $(0,7,2)$ & $(6,1,5,3,4)$\\
+5 & $(0,9,3)$ & $(2,7,1,8,6,4,5)$\\
+6 & $(0,11,2)$ & $(10,3,9,1,8,4,7,5,6)$\\
+9 & $(0,17,2)$ & $(16,3,14,4,13,1,15,5,12,6,11,7,10,8,9)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For every other $s$ we construct two labelings of $0,\ldots,s-1$.
+The first is a triangle $T$ together with a path $A$ starting at $1$.
+The second is a path $B$ starting at $1$. In each labeling the absolute
+differences, without reduction modulo $r$, must be $1,\ldots,s-1$
+once each. Table~\ref{tab:seeds} gives the initial labelings.
+
+\begin{table}[htbp]
+\centering
+\caption{Two independent sets of initial labelings. In each half, select
+a row with $t\le s$ and $t\equiv s\pmod4$.}\label{tab:seeds}
+\smallskip
+\small
+\begin{tabular}{@{}ccl@{}}\toprule
+$t$ & $T$ & $A$\\ \midrule
+7 & $(2,3,5)$ & $(1,6,0,4)$\\
+8 & $(2,4,5)$ & $(1,6,0,7,3)$\\
+10 & $(3,5,6)$ & $(1,7,2,9,0,8,4)$\\
+13 & $(5,6,8)$ & $(1,10,2,12,0,11,4,9,3,7)$\\
+\bottomrule
+\end{tabular}
+\hspace{5mm}
+\begin{tabular}{@{}cl@{}}\toprule
+$t$ & $B$\\ \midrule
+3 & $(1,0,2)$\\
+4 & $(1,2,0,3)$\\
+5 & $(1,2,4,0,3)$\\
+6 & $(1,3,2,5,0,4)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To pass from $t$ to $t+4$, increase all labels by two and prepend
+$(1,t+2,0,t+3)$ to the shifted path. Its old first vertex is now $3$.
+The four added differences are $t+1,t+2,t+3,t$. The four new labels
+are exactly those missing from $\{2,\ldots,t+1\}$ in the enlarged
+range. This elementary extension is a special case of the type of
+graceful labeling extension in Burgess, Danziger and
+Traetta~\cite[Lemma~3.1]{BDT}. Both halves of Table~\ref{tab:seeds}
+have a suitable starting value for every nonexceptional $s$.
+
+Extend to $t=s$. Keep $T$ and concatenate the reverse of $A$ with
+the path $B+s$, where $s$ is added to every label of $B$. The joining
+edge has ends $1,1+s$. Within either half all differences are less
+than $s$. Thus the resulting path $P$ and triangle satisfy~\eqref{eq:diff}.
+
+\subsection{Translating and lifting the starter}\label{sec:liftconvention}
+Join $\infty$ to the two ends of $P$, forming an even cycle $D$ of
+length $2s-2$. Translate $T$ and $D$ together by $h\in\Z_r$ to
+obtain $T_h,D_h$, fixing $\infty$. Split $D_h$ alternately into two
+matchings $M_{h,0},M_{h,1}$, each covering $I\setminus V(T_h)$.
+
+\begin{lemma}\label{lem:twice}
+Every unordered pair of indices occurs exactly twice as an edge among
+the $T_h,D_h$ together, and at most once in a triangle.
+\end{lemma}
+\begin{proof}
+For $\delta<s$ each initial edge of difference $\delta$ runs once
+through the $r$ edges of its difference class. For difference $s$ the
+single edge runs twice through a class of $s$ edges. Each of the two
+initial edges at $\infty$ runs through all edges at $\infty$. Now
+apply~\eqref{eq:diff} and the distinctness of the three differences on $T$.
+\end{proof}
+
+Replace each index $i$ by $i_0,i_1$. The first color $Z$ comprises all
+edges $i_0i_1$. For each $h$ construct two further colors $a_h,b_h$.
+On each arrow $i\to j$ of $T_h$ put $i_0j_1$ in $a_h$ and $i_1j_0$
+in $b_h$. The single incoming and outgoing arrows at each index make
+each of these colors a perfect matching on the six vertices above $T_h$.
+
+Complete $a_h$ using $M_{h,0}$ and $b_h$ using $M_{h,1}$. For an edge
+$ij$ in these matchings use the parallel lift if $ij$ belongs to some
+triangle. If it occurs in no triangle, give one of its two matching
+occurrences the parallel lift and the other the crossed lift. Either
+assignment is allowed, independently for each such index pair.
+By Lemma~\ref{lem:twice}, every pair of distinct indices now contributes
+its four edges exactly once. Each of the $1+2r$ colors is a perfect
+matching.
+
+\smallhead{Convention for the computations}
+Read $D_h$ along the translated path in its listed order, followed by
+$\infty$ and the return to the start. Put the first edge in $M_{h,0}$
+and alternate. Order the matchings lexicographically by $(h,b)$,
+where $0\le h<2s$ and $b=0,1$. For a pair occurring twice in these
+matchings, \texttt{direct.py} assigns the parallel lift to its first
+occurrence and the crossed lift to its second.
+
+\subsection{Choosing the witnesses}
+Write $\bar e=1-e$. For endpoints $i_0,i_1$, take $W=\{j_0,j_1\}$
+with $ij$ in no triangle. We can use $j=\infty$ for finite $i$, and
+$j=0$ otherwise. Both endpoints see the two colors lifting $ij$.
+
+For endpoints $i_e,j_f$ with $i\ne j$ start with
+$W_0=\{i_{\bar e},j_{\bar f}\}$. Both endpoints see $Z$. The two
+remaining edges to $W_0$ form a parallel lift if $e\ne f$, and a
+crossed lift if $e=f$. Consequently $W_0$ works unless $e=f$ and
+$ij$ lies in a triangle $T_h$. In that case, with $k$ the third index,
+take
+\[
+                   W=W_0\cup\{k_{\bar e}\}.
+\]
+At either endpoint the edges to the opposite layer over the other
+two indices have colors $a_h,b_h$ in some order. Both color sets are
+therefore $\{Z,a_h,b_h\}$. Each of the $r$ triangles accounts for three
+index pairs and two choices of $e$, giving $6r=12s$ pairs. A nonempty
+invariant set of size two or three for a permutation without fixed
+points is a single cycle. Lemma~\ref{lem:cycles} proves minimality,
+and the sizes are strictly less than $4s$. This completes the proof
+of Proposition~\ref{prop:explicit}.
+
+\clearpage
+\section*{Verification and declarations}
+\smallhead{Cyclic schedule at order eighteen}
+For the factorization of Section~\ref{sec:k18}, testing all unordered
+pairs of intermediate points in~\eqref{eq:square} gives exactly 51
+endpoint pairs with one two-point witness, 68 with two, 17 with three
+and 17 with four. This calculation checks the starter independently
+of the nine representatives in Table~\ref{tab:18}.
+
+\smallhead{Dependence on lift choices}
+The direct construction of Section~\ref{sec:direct} gives a different
+schedule at order eighteen. For every allowed assignment of lifts,
+Proposition~\ref{prop:explicit} prescribes a two-point witness for
+105 pairs and a three-point witness for the remaining 48. Let $q$
+count how many of those 48 pairs also admit a two-point witness.
+Under the convention of Section~\ref{sec:liftconvention} used in \texttt{direct.py},
+$q=13$. Reversing just the assignment for the index pair $\{1,5\}$
+gives $q=12$, while reversing just the assignment for $\{3,7\}$
+gives $q=14$.
+
+For the $s=4$ starter in Table~\ref{tab:exceptions}, the eight
+triangles use 24 distinct index pairs. Each of the other
+$\binom92-24=12$ pairs allows a binary choice. With the alternating
+split fixed, \texttt{lifts18.py} checks all $2^{12}$ assignments and
+gives the following distribution.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$q$ & 10 & 11 & 12 & 13 & 14\\
+\midrule
+Number of assignments & 256 & 1024 & 1536 & 1024 & 256\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are counts of assignments before identifying isomorphic
+schedules. Neither Proposition~\ref{prop:explicit} nor
+Theorem~\ref{thm:every} uses these counts.
+
+\smallhead{Partial Lean formalization}
+Lean~4.36.0 checks the three finite factorizations of orders $4,12,18$
+and the square property at every pair in \texttt{SmallBlocks.lean}.
+The theorem \texttt{BlockGluing.assemble} in \texttt{Gluing.lean} proves
+the normalized gluing implication for the square property in
+Lemma~\ref{lem:glue}. It takes a design and compatible local tables as
+hypotheses. The general existence theorem is not fully formalized.
+The design input, transport to labeled blocks, order analysis, lantern
+arguments and direct construction are treated in the text. The lift
+enumeration above is a separate Python check.
+
+\smallhead{Data and code}
+The supplement contains the Lean sources, executable Python checks,
+finite matching tables, witnesses, the lift counts, and instructions for
+reproducing the computations. The proof of Theorem~\ref{thm:every}
+can also be checked directly from~\eqref{eq:root} and Table~\ref{tab:18}.
+
+\smallhead{AI assistance and review status}
+OpenAI ChatGPT and Codex assisted with mathematical exploration,
+the cyclic search, lift enumeration, proof development, literature checks, preparation
+of the English text, and generation and testing of code and Lean proofs.
+This preprint has not undergone peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Allsop}
+J.~Allsop, Cycles of quadratic Latin squares and antiperfect
+1-factorisations, \emph{J. Combin. Des.} \textbf{31} (2023), no.~9.
+\paperdoi{10.1002/jcd.21905}.
+
+\bibitem{BDT}
+A.~C. Burgess, P.~Danziger and T.~Traetta, On the Oberwolfach problem
+for single-flip 2-factors via graceful labelings,
+\emph{J. Combin. Theory Ser. A} \textbf{189} (2022), 105611.
+\paperdoi{10.1016/j.jcta.2022.105611}. Preprint \arx{2010.07231}.
+
+\bibitem{LCF}
+Y.~Li, Y.~Chang and T.~Feng, Triangle decompositions of
+$\lambda K_v-\lambda K_w-\lambda K_u$, preprint (2019).
+\arx{1910.03163}.
+
+\bibitem{Stern}
+G.~Stern, Tripelsysteme mit Untersystemen, \emph{Arch. Math. (Basel)}
+\textbf{33} (1979), 204--208.
+
+\bibitem{Urrutia}
+S.~Urrutia, D.~de Werra and T.~Januario, Recoloring subgraphs of
+$K_{2n}$ for sports scheduling, \emph{Theoret. Comput. Sci.}
+\textbf{877} (2021), 36--45. \paperdoi{10.1016/j.tcs.2021.03.029}.
+\end{thebibliography}
+\end{document}
