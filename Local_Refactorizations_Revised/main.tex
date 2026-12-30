@@ -1,0 +1,701 @@
+% This source is self-contained. Compile with pdfLaTeX until references settle.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,geometry,xcolor}
+\geometry{a4paper,textwidth=156mm,textheight=238mm,headheight=15pt,headsep=6mm,footskip=11mm,top=30mm}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{24,49,68}
+\definecolor{link}{RGB}{13,83,105}
+\definecolor{accent}{RGB}{0,97,92}
+\definecolor{slate}{RGB}{68,86,99}
+\definecolor{russet}{RGB}{151,63,23}
+\hypersetup{linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Logarithmic-width transformations of one-factorizations of complete graphs},pdfauthor={longjia X},
+  pdfsubject={Mathematics preprint. Generated with AI assistance. Not peer reviewed.},
+  pdfkeywords={One-factorization, edge coloring, reconfiguration, spectral gap.},bookmarksopen=true}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=8500 \widowpenalty=8500 \displaywidowpenalty=9000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ctr}{\chi'_{\mathrm{trans}}}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\smallhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\status}{Generated with AI assistance \enspace$\cdot$\enspace Not peer reviewed}
+\makeatletter
+\def\ps@research{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\color{slate}Logarithmic-width transformations of one-factorizations\hfil longjia X}\vskip3pt\hrule height .35pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{slate}Preprint\enspace$\cdot$\enspace30 December 2026\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\def\ps@opening{\ps@research\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-3ex plus -.8ex minus -.2ex}{1.2ex plus .25ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.5ex plus -.7ex minus -.2ex}{.85ex plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\title{Logarithmic-width transformations of one-factorizations of complete graphs}
+\author{longjia X}
+\date{30 December 2026}
+\pagestyle{research}
+\begin{document}
+\ifdefined\localfontmaps
+  \pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}
+  \pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}
+\fi
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries\color{ink}Logarithmic-width transformations of\\[2pt]one-factorizations of complete graphs\par}
+\vspace{10pt}{\large longjia X\par}
+\vspace{5pt}{\sffamily\small\color{accent}\status\par}
+\end{center}
+\medskip
+\begin{quotation}\small\noindent\textbf{Abstract.}\enspace
+A move on a one-factorization replaces some of its perfect matchings by a new partition of the same edges into perfect matchings. We prove that any two one-factorizations of $K_n$, for even $n$, can be joined by $O(1+(n/\log n)^2)$ moves, each involving $O(\log n)$ matchings. More generally, for a $d$-regular graph of even order $n$ with all nontrivial adjacency eigenvalues bounded in absolute value by $\rho d$, where $\rho<1/12$ is fixed, we obtain width $O_\rho(m)$ and length $O(1+(d/m)^2)$ for $m$ at least a sufficiently large multiple of $\log n$. The proof samples matchings independently at the two endpoints, extracts a common regular subgraph, and uses its factorization to join three shorter problems. Completion by one vertex gives the same logarithmic bound for optimal edge colorings of odd complete graphs.
+
+\medskip\noindent\textit{Keywords.}\enspace One-factorization, edge coloring, reconfiguration, spectral gap.\\
+\textit{2020 Mathematics Subject Classification.}\enspace 05C70, 05C15, 05C50.
+\end{quotation}
+
+\section{The width of a transformation}\label{sec:main}
+
+A \emph{one-factorization} of a graph is a partition of its edges into
+perfect matchings. In a \emph{move of width at most $B$} we select at
+most $B$ matchings and repartition their union into perfect matchings.
+The number of selected matchings is determined by the degree of their
+union, so the move is reversible. Vertices keep their names throughout.
+
+We answer the local-operations challenge of Kaski, de Souza Medeiros,
+\"Osterg{\aa}rd and Wanless \hyperlink{cite.Kaski}{(2014, p.~23)} by
+allowing arbitrary refactorizations of the union of a small number of
+factors. The following theorem shows that any two one-factorizations
+of a complete graph can be connected by changing a vanishing proportion
+of the edges at each step.
+
+\begin{theorem}\label{thm:complete}
+For even $n\ge2$, any two one-factorizations of $K_n$ can be joined by
+a sequence of $O(1+(n/\log n)^2)$ moves of width $O(\log n)$.
+The same bounds hold with specified color names at both endpoints.
+\end{theorem}
+
+A move involves at most $Bn/2$ edges of $K_n$, a fraction at most
+$B/(n-1)$. Every intermediate state is a one-factorization. If the
+factors have names, we reuse the selected names, one on each replacement
+factor. The bounds concern the length of an existing path. They give no
+running time for finding a path or mixing time for a random walk.
+
+\subsection{The edge chromatic transformation index}
+
+For a graph $G$, consider its proper edge colorings with a fixed palette
+of $\chi'(G)$ colors. The index $\ctr(G)$ of Asratian and
+Casselgren~\cite{AC} is the least $B\ge2$ such that all these colorings
+are connected by steps changing at most $B$ color classes. Each step
+must preserve properness and use the same palette. When $G$ is $d$-regular
+and one-factorizable, every color class of an optimal coloring is a
+perfect matching. The permitted steps are then precisely the named
+moves above.
+
+\begin{corollary}\label{cor:index}
+For every $r\ge2$,
+\[
+       \ctr(K_{2r-1})=\ctr(K_{2r})=O(\log r).
+\]
+At every fixed width the corresponding graphs of optimal colorings are
+isomorphic. The transformation length in Theorem~\ref{thm:complete}
+also applies at odd orders.
+\end{corollary}
+
+This gives an estimate for complete graphs in Problem~1.3
+of~\cite{AC}. The general constant-bound question in Problem~1.4 has
+a negative answer by Kuroki and Ohsugi~\cite[Theorem~1.4]{KO}. Their
+examples are regular simple graphs. Whether a constant suffices for
+complete graphs is left open by our estimates. Width two permits
+switching arbitrary collections of alternating cycles in two factors.
+Such moves need not connect the state space even after quotienting by
+isomorphism~\cite[Theorem~1]{Kaski}. We return to lower bounds in
+Section~\ref{sec:complete}.
+
+\subsection{A spectral version with a width parameter}
+
+All graphs below are finite, simple and undirected. For a regular graph
+$G$ on $n$ vertices write $A_G$ for its adjacency matrix, $d$ for its
+degree, $J$ for the all-ones matrix, and
+\[
+       \lambda(G)=\norm{A_G-dJ/n}.
+\]
+Here and throughout, $\norm{\cdot}$ is the Euclidean operator norm.
+For a regular graph this is the norm of $A_G$ on the orthogonal
+complement of the all-ones vector. In particular the least eigenvalue
+is controlled as well. All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+Fix $0\le\rho<1/12$. There is a positive integer $C=C(\rho)$ with
+the following property. Let $G$ be a $d$-regular graph of even order
+$n$, with $d\ge1$ and $\lambda(G)\le\rho d$. Given two
+one-factorizations and an integer $m\ge C\lceil\log(2n)\rceil$, there
+is a transformation of width at most $B=32m$ and length at most
+\[
+                         1+2(d/m)^2 .
+\]
+For specified color names at most $2\lceil d/B\rceil$ additional moves
+suffice, with no increase in width.
+\end{theorem}
+
+The existence of the input factorizations is automatic for sufficiently
+large $d$ by the following result, also used on three auxiliary graphs.
+
+\begin{theorem}[Ferber, Frederickson, Mao, Yepremyan and Zhu
+{\cite[Corollary~1.4]{FFMYZ}}]\label{thm:ff}
+There is an integer $d_0\ge1$ such that every $r$-regular graph $Q$ of
+even order with $r\ge d_0$ and $\lambda(Q)\le r/12$ has a
+one-factorization.
+\end{theorem}
+
+\subsection{Proof outline}
+Choose a small proportion $x$ of the factors from each endpoint,
+independently. Write $X,Y$ for the two unions. Their intersection need
+not be regular. We find a spanning regular subgraph $Z\subseteq X\cap Y$
+of degree close to $x^2d$ such that $Z,X-Z,Y-Z$ all have factorizations.
+Use the same factors on $Z$ at both ends. The transformation then
+splits into subproblems on $X$, $G-Z$ and $Y$. Their ideal degree
+ratios are $x,1-x^2,x$. The sum of the squares of these ratios is
+$1+x^4$. This small excess is the reason for varying $x$ with the
+degree and using a correction term in the induction on the path length.
+
+\section{Sampling factors at two endpoints}\label{sec:sample}
+
+Put $k=\lceil\log(2n)\rceil$. We first record an elementary norm bound
+to make clear where independence is used.
+
+\begin{lemma}[Sampling bound]\label{lem:moment}
+Let $d\ge k$ and let $M_1,\ldots,M_d$ be fixed real symmetric
+$n\times n$ matrices of norm at most one. For independent Bernoulli
+variables $\xi_i$ of mean $x$ put $W=\sum_i(\xi_i-x)M_i$ and
+$L=8\sqrt{dk}$. Then
+\[
+                   \Pr\{\norm W>L\}\le n\,16^{-k}.
+\]
+\end{lemma}
+\begin{proof}
+Expand $\mathbb E\operatorname{tr}(W^{2k})$ as a sum over words of
+length $2k$. Any index appearing once makes the corresponding expectation
+zero. There remain at most $k$ distinct indices in each contributing
+word. The absolute trace of a product of the matrices is at most $n$,
+and the scalar multipliers have absolute value at most one. For a word
+with $j$ distinct indices, choose the positions of first appearances,
+assign their indices, and fill the remaining positions in at most
+$j^{2k-j}$ ways. This gives
+\[
+ \mathbb E\operatorname{tr}(W^{2k})
+ \le n\sum_{j=1}^k \binom{2k}{j}d^j j^{2k-j}
+ \le n4^k(dk)^k.
+\]
+Indeed, $d^j j^{2k-j}\le(dk)^k(k/d)^{k-j}$. Symmetry gives
+$\norm W^{2k}\le\operatorname{tr}(W^{2k})$. Markov's inequality
+and $L^{2k}=(64dk)^k$ prove the claim.
+\end{proof}
+
+For a graph $Q$ let $\Delta_Q$ be the diagonal matrix of its degrees.
+If $Q$ is regular, write $d_Q$ for that common degree. All subgraphs
+in the proof have the original vertex set. Intersections, differences
+and disjoint unions refer to edge sets.
+
+\begin{lemma}\label{lem:samples}
+Let $\F,\F'$ be one-factorizations of a $d$-regular graph $G$ of order
+$n$, with $d\ge k$. For $0<x<1$, put $D=x^2d$ and $L=8\sqrt{dk}$.
+There are unions $X$ of factors of $\F$ and $Y$ of factors of $\F'$
+such that, with $H=X\cap Y$,
+\begin{align}
+ \norm{A_X-xA_G},\ \norm{A_Y-xA_G} &\le L,\label{eq:xy}\\
+ |d_X-xd|,\ |d_Y-xd| &\le L,\label{eq:degrees}\\
+ \norm{A_H-x^2A_G},\ \norm{\Delta_H-DI}&\le 2L.\label{eq:intersection}
+\end{align}
+\end{lemma}
+\begin{proof}
+Independently sample each factor in each of the two lists with probability
+$x$. Apply Lemma~\ref{lem:moment} to each list of matching adjacency
+matrices. The resulting bounds~\eqref{eq:xy} imply~\eqref{eq:degrees}
+by testing on the all-ones vector.
+
+Condition now on $X$. Restrict each factor of $\F'$ to its edges in $X$.
+These partial matchings partition $X$. Both their adjacency matrices
+and their diagonal degree matrices are symmetric contractions.
+The sampling decisions on $\F'$ are still independent. Two more
+applications give
+\[
+ \norm{A_H-x A_X}\le L,\qquad \norm{\Delta_H-x d_X I}\le L.
+\]
+These bounds have the same failure estimates for every $X$. The sum of
+the four failure probabilities is at most $4n16^{-k}<1$. On simultaneous
+success, the triangle inequality gives~\eqref{eq:intersection} with
+$(1+x)L\le2L$. This argument allows dependence among edges of $H$.
+\end{proof}
+
+\section{Extracting a regular spanning subgraph}\label{sec:regular}
+
+We use Tutte's factor theorem~\cite{Tutte} in the formulation of
+Tang and Zhang~\cite[Lemma~2.4]{TZ}, with the two sets interchanged.
+For disjoint vertex sets $S,T$, let $e_H(S,T)$ count edges between
+them and let $q(S,T)$ count components $U$ of $H-(S\cup T)$ for which
+$c|U|+e_H(U,S)$ is odd. For an integer $c\ge2$ there is a spanning
+$c$-regular subgraph of $H$ if and only if, for all such $S,T$,
+\begin{equation}\label{eq:tutte}
+ q(S,T)\le c|T|+\sum_{u\in S}\bigl(d_H(u)-c\bigr)-e_H(S,T).
+\end{equation}
+
+\begin{lemma}\label{lem:regular}
+Let $H$ have even order $n$ and suppose that for some $D,L$ with
+$D\ge1000L$ and $L\ge20$,
+\[
+       \norm{\Delta_H-DI}\le 2L,\qquad
+       \norm{A_H-DJ/n}\le D/12.
+\]
+Put $c=\lfloor D-4L\rfloor$. There is a spanning $c$-regular subgraph
+$Z\subseteq H$ with $\norm{A_H-A_Z}\le7L$.
+\end{lemma}
+\begin{proof}
+For $1\le |U|\le n/2$, the indicator vector of $U$ gives
+\[
+ \ind_U^{\mathsf T}A_H\ind_U\le D|U|^2/n+(D/12)|U|.
+\]
+The left side counts internal edges twice. Subtracting from the
+sum of degrees on $U$ yields
+\begin{equation}\label{eq:cut}
+ e_H(U,V\setminus U)\ge (D-2L-D/2-D/12)|U|\ge 0.40D|U|.
+\end{equation}
+In particular $H$ is connected. Put $s=|S|$, $t=|T|$, $z=s+t$. When
+$z=0$, the only component has $cn$ even, so $q(S,T)=0$. Assume $z>0$.
+At most one component of $H-(S\cup T)$ has more than $n/2$ vertices.
+All edges leaving any other component go to $S\cup T$. Together their
+boundaries use at most $(D+2L)z$ edges. By~\eqref{eq:cut}, the total
+order of those smaller components is at most $3z$. Thus
+\begin{equation}\label{eq:q}
+                         q(S,T)\le 1+3z .
+\end{equation}
+
+Write $R$ for the right side of~\eqref{eq:tutte}. We have
+$D-5L\le c\le D-4L$ and $d_H(u)-c\ge2L$ for every vertex.
+If $t\le s/4$, the bound $e_H(S,T)\le(D+2L)t$ gives
+\[
+ R\ge 2Ls-7Lt\ge Ls/4\ge 1+3z,
+\]
+since $s\ge1$, $z\le5s/4$ and $L\ge20$.
+
+If $t>s/4$, then $s<4t$ and $s+t\le n$ imply $s\le4n/5$.
+Using the two indicator vectors and the norm hypothesis,
+\[
+ e_H(S,T)\le Dst/n+(D/12)\sqrt{st}
+          \le(4/5+2/12)Dt\le0.98Dt.
+\]
+Consequently $R\ge(0.02D-5L)t\ge0.015Dt\ge1+3z$, as
+$D\ge20000$, $t\ge1$ and $z<5t$. In both cases~\eqref{eq:q}
+proves~\eqref{eq:tutte}, and $c\ge2$. For the resulting $Z$, the
+maximum degree of $H-Z$ is at most $(D+2L)-(D-5L)=7L$. Its adjacency
+norm is at most its maximum degree.
+\end{proof}
+
+\section{A common set of factors}\label{sec:bridge}
+
+We now fix $\rho$ as in Theorem~\ref{thm:main} and choose explicit
+constants. They are used to leave slack at each recursive step.
+Put
+\[
+ \delta=\tfrac1{12}-\rho,\qquad b=\tfrac18,\qquad K=16384,\qquad
+ C=\left\lceil\max\left\{128(d_0+2),
+        \left(\frac{800(K+1024)}{\delta}\right)^2\right\}\right\rceil .
+\]
+Keep $n,k,m$ fixed throughout the recursion, with $m\ge Ck$.
+For a current graph $G$ of degree $d$ put
+\[
+ \sigma=\frac d m,\qquad L=8\sqrt{dk},\qquad
+ \eta=8\sqrt{k/m}\le\frac{\delta}{100(K+1024)}<10^{-6}.
+\]
+In particular $L/d=\eta\sigma^{-1/2}$. To allow sampling errors, the
+induction will use the following weaker spectral hypothesis whenever
+$\sigma\ge1$.
+\begin{equation}\label{eq:invariant}
+            \lambda(G)\le \rho d+K L\sigma^{1/5}.
+\end{equation}
+It holds at the root. If $\sigma\le32$, we can refactor all edges at
+once. Henceforth suppose $\sigma>32$. Choose
+\begin{equation}\label{eq:x}
+         x=b\sigma^{-1/10},\qquad D=x^2d=\frac{m}{64}\sigma^{4/5}.
+\end{equation}
+Then $0<x\le1/8$, $x\sigma>2$, $D\ge2(d_0+2)$, $d\ge k$ and
+$L\ge20$. We will use
+\begin{equation}\label{eq:slack}
+ \frac{L}{D}=64\eta\sigma^{-3/10}\le10^{-3},
+ \qquad \frac{K L\sigma^{1/5}}{d}=K\eta\sigma^{-3/10}\le K\eta.
+\end{equation}
+
+\subsection{Three factorizable graphs}
+Apply Lemma~\ref{lem:samples} to the two current factorizations.
+By~\eqref{eq:intersection}, \eqref{eq:invariant} and~\eqref{eq:slack},
+\[
+ \norm{A_H-DJ/n}
+ \le x^2\lambda(G)+2L
+ \le\bigl(\rho+(K+128)\eta\bigr)D<D/12 .
+\]
+Lemma~\ref{lem:regular} supplies $Z\subseteq H$ of degree
+$c=\lfloor D-4L\rfloor\ge d_0$ with
+\begin{equation}\label{eq:z}
+                 \norm{A_Z-x^2A_G}\le 7L+2L=9L .
+\end{equation}
+For a regular graph $Q$ we have
+$\lambda(Q)=\norm{\Pi A_Q\Pi}$, where $\Pi=I-J/n$. Projecting
+in~\eqref{eq:z} removes the all-ones direction. Thus
+\begin{align*}
+ \lambda(Z)&\le x^2\lambda(G)+9L\\
+ &\le \rho c+K\eta D+(9+5\rho)L\\
+ &\le \rho c+(K+640)\eta D\le c/12 .
+\end{align*}
+Indeed $c\ge D/2$ and $2(K+640)\eta<\delta$.
+
+Set $a=x-x^2\ge x^2$. The degree $r=d_X-c$ of $X-Z$ satisfies
+$r\ge ad+3L\ge D$. Combining~\eqref{eq:z} with~\eqref{eq:xy} by the triangle
+inequality and then projecting gives
+\[
+ \lambda(X-Z)\le a\lambda(G)+10L
+      \le\rho r+(K+640)\eta r\le r/12 .
+\]
+The same calculation holds for $Y-Z$. The three graphs $Z,X-Z,Y-Z$
+are simple and regular of even order, with degrees at least $d_0$.
+By Theorem~\ref{thm:ff} choose factorizations
+$\mathcal Z,\mathcal U,\mathcal V$ of these graphs, respectively.
+We use one fixed choice of $\mathcal Z$ at both ends.
+
+\subsection{How to combine the smaller transformations}
+
+Let $\F_X$ and $\F'_Y$ be the sampled sets of factors. Put
+$\mathcal L=\F\setminus\F_X$ and $\mathcal R=\F'\setminus\F'_Y$.
+The intermediate factorizations of $G$ are
+\[
+ \mathcal A=\mathcal L\cup\mathcal U\cup\mathcal Z,\qquad
+ \mathcal B=\mathcal R\cup\mathcal V\cup\mathcal Z.
+\]
+The table gives the exact endpoints of the three recursive calls.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Stage & Graph & Initial factors & Final factors & Fixed factors\\
+\midrule
+$\F\to\mathcal A$ & $X$ & $\F_X$ & $\mathcal U\cup\mathcal Z$ & $\mathcal L$\\
+$\mathcal A\to\mathcal B$ & $G-Z$ & $\mathcal L\cup\mathcal U$
+  & $\mathcal R\cup\mathcal V$ & $\mathcal Z$\\
+$\mathcal B\to\F'$ & $Y$ & $\mathcal V\cup\mathcal Z$ & $\F'_Y$ & $\mathcal R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[Lifting paths]\label{lem:lift}
+If the three transformations in the table have width at most $B$ and
+lengths $t_1,t_2,t_3$, then $\F$ can be transformed into $\F'$ with
+width at most $B$ in $t_1+t_2+t_3$ moves.
+\end{lemma}
+\begin{proof}
+In each stage adjoin the fixed factors to every state of the given
+path. They partition the complementary edge set, so the augmented states
+are one-factorizations. The adjoined factors never change within that
+stage. The last state of each of the first two stages equals the first
+state of the next one. Concatenation proves the claim.
+\end{proof}
+
+In particular no single move is used to create $\mathcal A$ or
+$\mathcal B$. Every actual move is made in a terminal subproblem.
+
+\section{The recursive bounds}\label{sec:induction}
+
+\subsection{Preservation of the spectral hypothesis}
+Let $Q$ be one of $X,Y,G-Z$. Put $d'=d_Q$, $r=d'/d$,
+$\sigma'=r\sigma$ and $L'=8\sqrt{d'k}=\sqrt r L$.
+Equations~\eqref{eq:xy}, \eqref{eq:degrees} and~\eqref{eq:z} yield
+\[
+\begin{array}{cclc}
+ Q & a &\text{range of }r &\norm{A_Q-aA_G}\\ \hline
+ X,Y & x & x-L/d\le r\le x+L/d &\le L\\
+ G-Z & 1-x^2 & 1-x^2+4L/d\le r\le1-x^2+5L/d &\le 9L .
+\end{array}
+\]
+In both cases $0.99a\le r<1$ by~\eqref{eq:slack}. Also $a\ge x$,
+so $\sigma'\ge0.99x\sigma>1$. In particular every recursive call
+strictly reduces the degree while remaining in the induction range.
+
+Projecting and using $|ad-d'|\le5L$ gives
+\[
+ \lambda(Q)\le a\lambda(G)+9L
+ \le\rho d'+(aK\sigma^{1/5}+10)L .
+\]
+Since $L'(\sigma')^{1/5}=L\sigma^{1/5}r^{7/10}$, it suffices for
+the next instance of~\eqref{eq:invariant} to show
+\begin{equation}\label{eq:gap}
+          K\sigma^{1/5}(r^{7/10}-a)\ge10 .
+\end{equation}
+
+When $a=x$, we have
+\[
+ r^{7/10}-x\ge x^{7/10}(0.99-b^{3/10})\ge0.4x^{7/10}.
+\]
+The left side of~\eqref{eq:gap} is at least
+$0.4Kb^{7/10}\sigma^{13/100}\ge0.4Kb>10$.
+When $a=1-x^2$, we have $r\ge a$. Concavity gives
+$(1-u)^{3/10}\le1-3u/10$ for $0\le u\le1$, whence
+\[
+ r^{7/10}-a\ge a^{7/10}(1-a^{3/10})
+ \ge (1-b^2)\,3x^2/10.
+\]
+The left side of~\eqref{eq:gap} is now at least
+$0.3K(1-b^2)b^2>10$. This proves the spectral claim.
+
+\subsection{The length estimate}
+For $u\ge1$ define
+\[
+                        P(u)=u^2-\tfrac12 u^{9/5}.
+\]
+Then $P(u)\ge u^2/2$ and $0\le P'(u)\le2u$. First ignore sampling and
+rounding errors. The inequality $1-(1-v)^{9/5}\le(9/5)v$ for
+$0\le v\le1$ gives
+\begin{equation}\label{eq:potential}
+\begin{aligned}
+&\frac{P(\sigma)-2P(x\sigma)-P((1-x^2)\sigma)}{\sigma^2}\\
+&\quad=-x^4+\tfrac12\sigma^{-1/5}
+             \bigl[2x^{9/5}+(1-x^2)^{9/5}-1\bigr]\\
+&\quad\ge -x^4+\sigma^{-1/5}(x^{9/5}-0.9x^2)\\
+&\quad\ge (1-0.9 b^{1/5}-b^{11/5})x^{9/5}\sigma^{-1/5}\\
+&\quad\ge \tfrac1{256}\sigma^{-19/50}.
+\end{aligned}
+\end{equation}
+Indeed $x^{11/5}\sigma^{1/5}=b^{11/5}\sigma^{-1/50}\le b^{11/5}$.
+The coefficient in parentheses exceeds $1/4$ and
+$b^{9/5}\ge b^2=1/64$. This explains the choice of the two exponents
+in~\eqref{eq:x} and in $P$.
+
+Write $\sigma_1,\sigma_2,\sigma_3$ for the actual degree ratios to
+$m$ in the order $X,G-Z,Y$. The actual and ideal arguments of $P$
+are all in $[1,\sigma]$. The sum of absolute errors in the three
+arguments is at most $7\sigma L/d$. The resulting loss on the left
+of~\eqref{eq:potential} is at most
+\[
+ \frac{2\sigma\cdot7\sigma L/d}{\sigma^2}
+      =14\eta\sigma^{-1/2}
+      <\tfrac1{256}\sigma^{-19/50}.
+\]
+Hence
+\begin{equation}\label{eq:subadd}
+                    \sum_{i=1}^3 P(\sigma_i)\le P(\sigma).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First disregard the color names. We prove by strong induction on the
+degree that $2P(\sigma)$ moves of width at most $32m$ suffice under
+\eqref{eq:invariant} whenever $\sigma\ge1$. For $1\le\sigma\le32$
+one move suffices and $2P(\sigma)\ge1$. For $\sigma>32$ use the three
+subproblems of Section~\ref{sec:bridge}. Their degrees decrease, they
+satisfy~\eqref{eq:invariant}, and their ratios exceed one. By induction
+and Lemma~\ref{lem:lift} the total length is at most
+$2\sum_i P(\sigma_i)\le2P(\sigma)\le2\sigma^2$ by~\eqref{eq:subadd}.
+If $\sigma<1$ at the root, use one move. This proves the stated bound
+for unnamed factors.
+
+Starting with a named factorization, assign the selected color names
+bijectively to the replacement factors at each step. At the end it
+remains to realize a permutation of the color names. Every permutation
+is a product of two involutions. On each cycle, label the positions
+by $\Z_\ell$ and write $i\mapsto i+1$ as $i\mapsto-i$ followed by
+$i\mapsto1-i$. Do this on all cycles at once. Each involution consists
+of at most $\lfloor d/2\rfloor$ disjoint transpositions. In a single
+move exchange the names on at most $B/2$ pairs of factors. As $B$ is
+even, at most $2\lceil d/B\rceil$ moves suffice.
+\end{proof}
+
+\section{Consequences for complete graphs}\label{sec:complete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complete}]
+For even $n$, a one-factorization exists by the usual cyclic
+construction. On $\{\infty\}\cup\Z_{n-1}$ the factor indexed by $a$
+pairs $\infty$ with $a$ and pairs $a+t$ with $a-t$ for
+$1\le t\le(n-2)/2$. Each finite edge has a unique midpoint since $n-1$
+is odd. The adjacency matrix of $K_n$ acts as $-I$ on the orthogonal
+complement of the all-ones vector. Hence $\lambda(K_n)=1\le(n-1)/24$
+for even $n\ge26$. Take $\rho=1/24$ and $m=C\lceil\log(2n)\rceil$
+in Theorem~\ref{thm:main}. The color-name correction is absorbed in
+the length bound. The finitely many smaller orders allow one move of
+width $n-1$.
+\end{proof}
+
+\begin{proposition}[Completion]\label{prop:completion}
+For $r\ge2$, adjoining one fixed vertex gives a bijection from
+optimal edge colorings of $K_{2r-1}$ to optimal edge colorings of
+$K_{2r}$ with the same color names. For any two colorings it preserves
+exactly the set of colors on which they differ.
+\end{proposition}
+\begin{proof}
+Write $n=2r-1$. Each color on $K_n$ covers at most $(n-1)/2$ edges,
+so at least $n$ colors are necessary. Deleting one vertex from a
+one-factorization of $K_{n+1}$ attains this bound. In every optimum
+each color therefore misses exactly one vertex. Each vertex also
+misses just one color because it has $n-1$ incident edges. Add a new
+vertex $\infty$ and join it to each old vertex in the color missing
+there. This produces a one-factorization and is inverse to deletion.
+An unchanged color class has the same missing vertex, so its completion
+is unchanged. Any change on an old edge persists after completion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:index}]
+At a fixed width, two named colorings are adjacent if they differ in
+at most that many color classes. Proposition~\ref{prop:completion}
+preserves this condition in both directions. The transformation graphs
+are isomorphic, so their connectivity thresholds and path distances
+agree. Apply Theorem~\ref{thm:complete}.
+\end{proof}
+
+\subsection{Small orders and a lower bound}
+\begin{proposition}\label{prop:small}
+The index is two for $2\le n\le4$, four for $n=5,6$, and at least
+three for $n\ge7$.
+\end{proposition}
+\begin{proof}
+Use the lower bound two in the definition and the uniqueness of the
+unnamed factorizations of $K_2$ and $K_4$. Color names can be permuted
+by transpositions. For $K_3$ use Proposition~\ref{prop:completion}.
+
+Two edge-disjoint perfect matchings of $K_6$ form a six-cycle. Its
+complement is a triangular prism. A perfect matching in the prism
+uses one or three edges joining the triangles. Using all three leaves
+two odd cycles, so each factor in a factorization of the prism must
+use one. That edge determines the other two edges uniquely, and these
+three choices give the unique factorization. Thus any two disjoint
+factors in $K_6$ determine the full unnamed factorization.
+
+There are $15$ perfect matchings, each disjoint from $8$ others.
+Indeed each of its three edges occurs in two other matchings, and
+distinct matchings cannot share two edges. On the fixed vertex set
+there are consequently $(15\cdot8/2)/\binom52=6$ unnamed
+factorizations. Each matching lies in $8/4=2$ of them. A pair of
+distinct factorizations shares at most one factor, and
+$\binom62=15$ shows that each pair shares exactly one.
+A move involving at most three colors preserves two factors and hence
+cannot change the unnamed factorization. Conversely, align the name of
+the shared factor by a transposition, then refactor the four remaining
+colors to match the target. This gives four at orders six and five.
+
+For even $n>8$, two factors form disjoint even cycles. Repartitioning
+their union exchanges the colors on some subset of those cycles.
+The union stays fixed, so these exchanges may be made one at a time.
+After passage to isomorphism classes each such step is a factor switch
+or leaves the class unchanged. The disconnection theorem
+of~\cite[Theorem~1]{Kaski} rules out connectivity at width two.
+For $n=8$, the cyclic construction above is perfect. By translation
+and nonzero scaling modulo seven it suffices to test factors zero and
+one, which give the cycle
+$\infty,0,2,5,4,3,6,1,\infty$.
+Thus a width-two move only exchanges names. In contrast, the seven
+nonzero translations on $\mathbb F_2^3$ form a factorization with two
+squares in every two-color union. This proves the lower bound for eight.
+The odd orders follow by completion.
+\end{proof}
+
+\smallhead{Independent finite check}
+One can test the named transformation graph directly. At each of
+orders five and six, list the fifteen matchings of maximum size, select
+every five-element subset covering the edge set, then order each
+resulting partition in all $5!$ ways. The six partitions give $720$
+named states. The supplement compares all $\binom{720}{2}=258840$
+pairs of distinct states at both orders, tracking the set of changed
+colors under completion. The distribution is the same at both orders.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Number of changed classes & 2 & 3 & 4 & 5\\
+\midrule
+Unordered pairs of states & $3\,600$ & $7\,200$ & $59\,400$ & $188\,640$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At widths two and three there are six components of size $120$.
+At width four there is a single component. This enumeration is
+independent of the proof of Proposition~\ref{prop:small}.
+
+\subsection{Dense regular graphs and limitations}
+For a simple $d$-regular graph $G$, on the orthogonal complement of the
+all-ones vector we have $A_G=-I-A_{\overline G}$. Hence
+$\lambda(G)\le1+(n-1-d)=n-d$. For any fixed $0<\varepsilon<1/13$,
+\[
+ d\ge(12/13+\varepsilon)n
+ \quad\Longrightarrow\quad
+ \frac{\lambda(G)}d\le\frac{1}{12/13+\varepsilon}-1<\frac1{12}.
+\]
+Theorems~\ref{thm:ff} and~\ref{thm:main} therefore give existence and
+logarithmic width at sufficiently large even orders in this degree
+range. The constants in the argument are large. In particular the
+general bound can exceed the total number of factors at moderate
+orders. It remains to determine whether a bounded number of colors
+suffices for all complete graphs.
+
+\clearpage
+\section*{Verification and declarations}
+\smallhead{Partial Lean formalization}
+Lean~4.36.0 verifies the path-lifting and concatenation argument of
+Lemma~\ref{lem:lift} for exact covers in \texttt{PathLifting.lean}.
+The file \texttt{Completion.lean} verifies the two inverse operations
+and exact preservation of changed colors in
+Proposition~\ref{prop:completion}, given the missing-color conditions
+derived by counting. The sampling bound, regular subgraph argument,
+spectral estimates and length induction are mathematical proofs in
+the text. The main asymptotic bound has not been formalized in Lean.
+
+\smallhead{Data and code}
+The supplement contains the Lean proofs and a separate exhaustive
+check of the small-order argument for $K_5$ and $K_6$. A short rational
+arithmetic script checks numerical margins used in Sections~4 and~5.
+No computation
+is needed to infer the asymptotic estimates.
+
+\smallhead{AI assistance and review status}
+OpenAI ChatGPT and Codex assisted with the mathematical argument,
+derivation and checking of inequalities, literature checks, preparation
+of the English text, and generation and testing of code and Lean proofs.
+This preprint has not undergone peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AC}
+A.~S. Asratian and C.~J. Casselgren, The edge chromatic transformation
+index of graphs, preprint (2025). \arx{2512.01614}.
+
+\bibitem{FFMYZ}
+A.~Ferber, B.~Frederickson, D.~Mao, L.~Yepremyan and Y.~Zhu,
+Regular bipartite decompositions of pseudorandom graphs,
+preprint (2024). \arx{2410.12981}.
+
+\bibitem{Kaski}
+P.~Kaski, A.~de Souza Medeiros, P.~R.~J. \"Osterg{\aa}rd and
+I.~M. Wanless, Switching in one-factorisations of complete graphs,
+\emph{Electron. J. Combin.} \textbf{21} (2014), no.~2, Paper~2.49.
+\paperdoi{10.37236/3606}.
+
+\bibitem{KO}
+A.~Kuroki and H.~Ohsugi, Kempe equivalence on odd wheels and unbounded
+generator degrees for toric ideals of matching polytopes,
+preprint (2026). \arx{2612.45005}.
+
+\bibitem{TZ}
+X.~Tang and W.~Zhang, Spectral conditions for graphs to contain
+$k$-factors, preprint (2025). \arx{2508.05678}.
+
+\bibitem{Tutte}
+W.~T. Tutte, The factors of graphs, \emph{Canad. J. Math.}
+\textbf{4} (1952), 314--328.
+\end{thebibliography}
+\end{document}
