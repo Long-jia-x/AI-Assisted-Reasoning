@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Sharp uniform approximation of a five-variable submodular cost by fans},
+  pdfauthor={longjia X},pdfsubject={Submodularity and fan representations},
+  pdfkeywords={submodular functions, Boolean lattices, fan cone, uniform approximation}}
+\setlength{\textwidth}{444pt}
+\setlength{\textheight}{675pt}
+\setlength{\oddsidemargin}{4.5pt}
+\setlength{\evensidemargin}{4.5pt}
+\setlength{\topmargin}{-23pt}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{30pt}
+\setlength{\parindent}{15pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\pagestyle{myheadings}
+\markright{\normalfont\small longjia X\hspace{1em}$\cdot$\hspace{1em}Sharp uniform approximation by fans}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cfan}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tight}[1]{\widehat{#1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\err}[1]{\lVert #1\rVert_\infty}
+\newcommand{\D}{D}
+\newcommand{\zj}{\v{Z}ivn\'{y}, Cohen and Jeavons}
+\newcommand{\file}[1]{\texttt{#1}}
+\renewcommand{\arraystretch}{1.12}
+\title{Sharp uniform approximation of a five-variable submodular cost by fans}
+\author{longjia X}
+\date{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Sharp uniform approximation of a\\[4pt]
+    five-variable submodular cost by fans\par}
+  \vspace{12pt}
+  {\large longjia X\par}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+We determine the best uniform approximation to the Boolean submodular cost
+$\min\{3,2x_0+x_1+x_2+x_3+x_4\}$ by nonnegative sums of upper and
+lower fans with an arbitrary modular term. The minimum error is $1/12$.
+The closest function is unique and attains this error in absolute value
+at all $32$ inputs. An explicit separating inequality gives the lower
+bound and fixes the sign of each residual. A combination of fourteen
+fans and a modular term attains the bound. A direct argument with tight sets
+also proves nonrepresentability for a family extending this example
+to every arity at least five. The proofs are formalized in Lean~4.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Keywords.} Submodular functions, binary expressibility,
+fans, uniform approximation.
+
+\section{Introduction}
+How closely can a sum of fans approximate a Boolean cost expressible
+by binary submodular functions? \zj{} showed that every upper or lower
+fan has such a binary representation \cite[Theorem~8]{ZCJ}. They asked
+whether nonnegative sums of fans give all such costs
+\cite[Conjecture~20]{ZCJ}, \cite[Conjecture~3.12]{preprint}.
+The characterization holds through arity four
+\cite[Theorem~16 and p.~3356]{ZCJ}.
+
+Chen \cite[Corollary~4]{Chen} and Ercan \cite[Theorem~1]{Ercan} both
+disproved the conjecture in every arity at least five. Their
+five-variable examples agree up to relabelling. I acknowledge their
+priority for the counterexample and the negative answer to the
+conjecture. I used OpenAI Codex, an AI assistant, to develop the proofs,
+draft the paper and formalize the arguments in Lean.
+The proofs and the original draft were completed without consulting
+either preprint.
+
+We study the distance of this five-variable example from the fan cone.
+For a finite set $E$, let $\Cfan(E)$ consist of all finite nonnegative
+sums of fans plus an arbitrary modular function
+$S\mapsto b+\sum_{i\in S}u_i$. Section~\ref{sec:tight} gives a direct proof of
+nonrepresentability for the following family.
+
+\begin{proposition}\label{thm:family}
+Let $E=\{a\}\sqcup L$ with $\card{L}=m\ge4$. Put
+\[
+  w_a=m-2,\qquad w_i=1\ (i\in L),\qquad
+  f_m(S)=\min\left\{m-1,\sum_{i\in S}w_i\right\}.
+\]
+Then $f_m$ is monotone, submodular and expressible using binary
+submodular costs with one auxiliary bit. Every variable is essential,
+and $f_m\notin\Cfan(E)$.
+\end{proposition}
+
+\begin{theorem}[Main theorem]\label{thm:distance}
+Let $E=\{0,1,2,3,4\}$ and $a=0$. For $f=f_4$ we have
+\[
+   \min_{g\in\Cfan(E)}\err{g-f}=\frac{1}{12}.
+\]
+The minimizer $g_*$ is unique and satisfies
+$\card{g_*(S)-f(S)}=1/12$ for every $S\subseteq E$.
+\end{theorem}
+
+\noindent Section~\ref{sec:separator} gives the separating inequality.
+Section~\ref{sec:best} constructs $g_*$ and proves uniqueness.
+\newpage
+
+\section{Fans and binary representations}\label{sec:definitions}
+We identify an assignment $x\in\{0,1\}^E$ with its support $S\subseteq E$
+and write $S^c=E\setminus S$. A function $g:2^E\to\R$ is
+\emph{submodular} if
+\begin{equation}\label{eq:sub}
+ g(S\cup T)+g(S\cap T)\le g(S)+g(T)\qquad(S,T\subseteq E).
+\end{equation}
+A binary cost $B$ is submodular precisely when
+$B(0,0)+B(1,1)\le B(1,0)+B(0,1)$. A representation by binary costs
+takes a sum of such terms and minimizes over the auxiliary variables,
+keeping the observed assignment fixed.
+
+\subsection{The generators}
+We give the Boolean version of \cite[Definition~5]{ZCJ}.
+Let $\G$ be an antichain in $2^E$ and put $C=\bigcap_{A\in\G}A$,
+with $C=E$ when $\G$ is empty. Require
+$A\cap B=C$ whenever $A,B\in\G$ are distinct.
+The corresponding \emph{lower fan} is
+\begin{equation}\label{eq:lower}
+ \D_{\G}(S)=
+ \begin{cases}
+  -2 &\text{if } S\subseteq C,\\
+  -1 &\text{if } S\nsubseteq C \text{ and } S\subseteq A
+                        \text{ for some } A\in\G,\\
+   0 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+The \emph{upper fans} are $D_{\G}^{\vee}$, where $g^\vee(S)=g(S^c)$.
+Indeed, complementation exchanges the intersection condition with the
+common-union condition for upper fans. The empty family gives the
+constant $-2$, and $\G=\{A\}$ gives $-2\ind_{\{S\subseteq A\}}$.
+Explicitly, $g\in\Cfan(E)$ means that for some finite $J$,
+\begin{equation}\label{eq:cone}
+  g(S)=b+\sum_{i\in S}u_i+\sum_{j\in J}\lambda_j d_j(S),
+  \qquad b,u_i\in\R,\quad \lambda_j\ge 0,
+\end{equation}
+where each $d_j$ is a lower or upper fan.
+
+\begin{lemma}\label{lem:fans}
+Every fan is integer-valued and submodular. A lower fan is
+nondecreasing and takes values in $[-2,0]$.
+\end{lemma}
+\begin{proof}
+The range and monotonicity follow from \eqref{eq:lower}. Write
+$d=D_{\G}$. If $S\subseteq C$, adjoining $S$ to $T$ leaves $d(T)$
+unchanged, giving equality in \eqref{eq:sub}. If $d(S)=0$, use
+$d(S\cup T)\le0$ and $d(S\cap T)\le d(T)$. By symmetry only
+$d(S)=d(T)=-1$ remains. If both sets lie in a common member of
+$\G$, their union has value $-1$ and their intersection has value at
+most $-1$. Otherwise the intersection lies in $C$ and has value $-2$.
+Complementation preserves \eqref{eq:sub}.
+\end{proof}
+
+\subsection{One auxiliary bit}
+Set $r=m-1$ and $w(S)=\sum_{i\in S}w_i$. The identity
+\begin{equation}\label{eq:star}
+  f_m(S)=\min_{y\in\{0,1\}}\left(ry+\sum_{i\in E}w_i x_i(1-y)\right)
+\end{equation}
+follows by evaluating the two choices of $y$. Each binary term satisfies
+$0+0\le w_i+0$. Adding $ry$ to the term indexed by $a$ adds $r$ to
+both sides of the binary inequality. Thus \eqref{eq:star} uses only
+binary submodular costs.
+\newpage
+
+\section{An obstruction in all arities at least five}\label{sec:tight}
+For any $g:2^E\to\R$ define the top marginal
+$t_i(g)=g(E)-g(E\setminus\{i\})$ and the normalization
+\begin{equation}\label{eq:tight}
+ \tight g(S)=g(S)-g(\varnothing)-\sum_{i\in S}t_i(g).
+\end{equation}
+The map $g\mapsto\tight g$ is linear and kills every modular function.
+Put $R_g=\tight g(E)$ and $s_i(g)=\tight g(\{i\})$.
+
+\begin{lemma}\label{lem:bound}
+If $g$ is submodular then $\tight g$ is nondecreasing, and
+\[
+  0\le\tight g(S)\le R_g,\qquad
+  \tight g(S)\le\sum_{i\in S}s_i(g).
+\]
+For a fan $d$ the numbers $s_i(d)$ are integers, and
+\begin{equation}\label{eq:rank}
+ R_d\le 2 \qquad\text{or}\qquad \sum_{i\in E}s_i(d)-R_d\le 2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i\notin S$, submodularity applied first to $S\cup\{i\}$ and
+$E\setminus\{i\}$ and then to $S$ and $\{i\}$ gives
+\[
+ t_i(g)\le g(S\cup\{i\})-g(S)\le g(\{i\})-g(\varnothing).
+\]
+Subtract $t_i(g)$ and add along a chain starting at $\varnothing$.
+Integrality follows from \eqref{eq:tight}. For a lower fan,
+$t_i(d)\ge0$, so $R_d\le d(E)-d(\varnothing)\le2$. Direct substitution
+in \eqref{eq:tight} gives $R_{g^\vee}=\sum_i s_i(g)-R_g$.
+Apply the lower-fan bound to $d^\vee$ when $d$ is upper.
+\end{proof}
+
+\begin{proof}[Direct proof of Proposition~\ref{thm:family}]
+Binary expressibility follows from \eqref{eq:star}. All weights are
+positive and at most $r$, so $f_m$ is nondecreasing and
+$f_m(\{i\})=w_i>f_m(\varnothing)$. For submodularity, if either
+$w(S)$ or $w(T)$ is at least $r$, use monotonicity on the intersection
+and the bound $r$ on the union. Otherwise use
+$w(S)+w(T)=w(S\cup T)+w(S\cap T)$ and $f_m\le w$.
+
+Since $w(E)=2r$, deleting any one element leaves weight at least $r$.
+Thus $\tight f_m=f_m$. Assume \eqref{eq:cone} holds for $f_m$.
+After normalization, $f_m=\sum_j\lambda_j\tight d_j$. Each of the sets
+\[
+   S=\{a,i\}\quad\text{and}\quad S=L\setminus\{i\}\qquad(i\in L)
+\]
+has weight $r$. Hence $f_m(S)=f_m(E)=\sum_{k\in S}f_m(\{k\})$.
+For either choice of $S$ the two equalities say
+\[
+  \sum_j\lambda_j\bigl(R_{d_j}-\tight d_j(S)\bigr)=0,\qquad
+  \sum_j\lambda_j\left(\sum_{k\in S}s_k(d_j)-\tight d_j(S)\right)=0.
+\]
+By Lemma~\ref{lem:bound} every term in these sums is nonnegative.
+Thus any fan $d$ with positive coefficient satisfies
+$\sum_{k\in S}s_k(d)=R_d$ for all the specified sets.
+
+Write $R=R_d$. The pairs force all $s_i(d)$ for $i\in L$ to equal
+$z=R-s_a(d)$. The other sets give $R=(m-1)z$. Consequently
+$\sum_{i\in E}s_i(d)=R-z+mz=2R$, and either bound in
+\eqref{eq:rank} gives $R\le2$. Since $z$ is a nonnegative integer and
+$m-1\ge3$, we have $R=0$. Summing over the positive coefficients
+now yields $f_m(E)=0$, contradicting $f_m(E)=r$.
+\end{proof}
+\newpage
+
+\section{A separating inequality in arity five}\label{sec:separator}
+Take $a=0$, $L=\{1,2,3,4\}$ and $E=\{0\}\cup L$. Call the points of $L$
+light. We write
+$h(S)=\ind_{\{0\in S\}}$ and $k(S)=\card{S\cap L}$. Then
+$f(S)=\min\{3,2h(S)+k(S)\}$. Define
+$F(g)=\sum_{S\subseteq E}c(S)g(S)$ by the following table.
+\begin{equation}\label{eq:coeff}
+\begin{array}{c|rrrrr}
+ & k=0&1&2&3&4\\ \hline
+ h=0 &-4& 1&1&-2&2\\
+ h=1 & 2&-2&1& 1&-4
+\end{array}
+\end{equation}
+Each entry in column $k$ occurs $\binom4k$ times. Thus
+$\sum_S c(S)=0$, $\sum_S\card{c(S)}=48$ and $F(f)=-4$.
+Since $c(S^c)=c(S)$, we have $F(g^\vee)=F(g)$. For modular $u$ the
+sum $u+u^\vee$ is constant, hence $2F(u)=0$.
+
+\begin{proposition}\label{prop:separation}
+For every $g\in\Cfan(E)$, one has $F(g)\ge0$.
+\end{proposition}
+\begin{proof}
+It suffices to consider a lower fan. For $A\subseteq E$ put
+$H_A(S)=-\ind_{\{S\subseteq A\}}$ and
+$Z(A)=F(H_A)=-\sum_{S\subseteq A}c(S)$.
+The sets $A\setminus C$ for $A\in\G$ are disjoint. In particular, if
+$S\nsubseteq C$, at most one $A\in\G$ contains $S$. This proves
+\begin{equation}\label{eq:expand}
+  D_{\G}=2H_C+\sum_{A\in\G}(H_A-H_C).
+\end{equation}
+We bound the total decrease of $Z$ from $C$ to the members of $\G$
+by assigning a nonnegative charge $p_i$ to each $i\in E\setminus C$.
+
+Write $b=h(C^c)$ and $q=k(C^c)$. In the table below, $Z_{bq}=Z(C)$,
+$p_0$ is the charge on the distinguished point, and $p_L$ is the
+charge on each point of $L$ outside $C$. Set $p_i=0$ for $i\in C$.
+\begin{equation}\label{eq:charges}
+\begin{array}{c|c|rrrrr}
+ b& q &0&1&2&3&4\\ \hline
+ 0& Z_{0q}&0&0&2&3&2\\
+  & p_0   &0&0&0&0&0\\
+  & p_L   &0&0&4&4&2\\ \hline
+ 1& Z_{1q}&0&0&1&3&4\\
+  & p_0   &0&0&0&0&4\\
+  & p_L   &0&0&2&4&3
+\end{array}
+\end{equation}
+To obtain the $Z$ rows, sum the negatives of the entries of
+\eqref{eq:coeff} over $0\le h\le1-b$ and $0\le k\le4-q$, with
+multiplicity $\binom{4-q}{k}$. The table gives
+\begin{equation}\label{eq:budget}
+ b p_0+q p_L=4Z_{bq},\qquad
+ 2(Z_{bq}-Z_{b-d,q-t})\le d p_0+t p_L
+\end{equation}
+for $0\le d\le b$ and $0\le t\le q$ integral. For the inequality,
+in each column $q$ subtract the entries in columns $q,q-1,\ldots,0$
+of row $Z_{b-d}$ from $Z_{bq}$ and double. The respective upper
+bounds are $d p_0,d p_0+p_L,\ldots,d p_0+q p_L$.
+For example, when $(b,q,d)=(1,4,1)$ the differences after doubling
+are $4,2,4,8,8$, bounded by $4,7,10,13,16$.
+
+Apply \eqref{eq:budget} to $A\setminus C$ with $d=h(A\setminus C)$
+and $t=k(A\setminus C)$. Disjointness counts each charge at most once,
+so $2\sum_{A\in\G}(Z(C)-Z(A))\le4Z(C)$. By \eqref{eq:expand}
+this is $F(D_{\G})\ge0$.
+\end{proof}
+\newpage
+
+\section{The unique best uniform approximation}\label{sec:best}
+For $v:2^E\to\R$ let $\err{v}=\max_{S\subseteq E}\card{v(S)}$.
+Proposition~\ref{prop:separation} gives, for every $g\in\Cfan(E)$,
+\begin{equation}\label{eq:dual}
+  4\le F(g)-F(f)
+  =\sum_{S\subseteq E} c(S)(g(S)-f(S))
+  \le 48\,\err{g-f}.
+\end{equation}
+This proves the lower bound $1/12$. It also specifies the only possible
+minimizer at that distance. Indeed, equality in \eqref{eq:dual}
+forces equality in every term of the last bound. Since $c(S)\ne0$
+for every $S$, we must have
+\begin{equation}\label{eq:sign}
+ g(S)=f(S)+\frac{\operatorname{sgn}c(S)}{12}\qquad(S\subseteq E).
+\end{equation}
+It remains to exhibit this function in the cone.
+
+\subsection{An explicit combination of fans}
+For each $i\in L$ let $U_i$ be the lower fan of the singleton family
+$\{L\setminus\{i\}\}$. Let $\mathcal P$ be the three unordered partitions
+of $L$ into two pairs. For $P=\{B,B'\}\in\mathcal P$, let $V_P$ be the
+lower fan of $\{\{0\},B,B'\}$. The three sets are disjoint, so the core
+is empty. Define
+\begin{align}
+ R(S)&=\sum_{i\in L}U_i(S)+2\sum_{P\in\mathcal P}V_P(S),\label{eq:R}\\
+ g_*(S)&=\frac{19+6w(S)+R(S)+R(S^c)}{12},
+ \qquad w(S)=2h(S)+k(S).\label{eq:best}
+\end{align}
+The first two terms of the numerator are modular. The remaining terms
+are seven lower fans and their seven upper duals, with positive weights.
+Consequently $g_*\in\Cfan(E)$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:distance}]
+If $0\notin S$, precisely $4-k$ of the $U_i$ contribute $-2$ each.
+For the three $V_P$, the empty set gives three values $-2$, a light
+singleton gives three values $-1$, and a light pair gives a single
+value $-1$ because it occurs in exactly one partition. Larger light
+sets give zero. If $0\in S$, all $U_i$ vanish and each $V_P$ is $-1$
+for $S=\{0\}$ and zero otherwise. This gives the following evaluation,
+with the columns within each group ordered by $k$.
+\[
+\begin{array}{c|rrrrr|rrrrr}
+ &\multicolumn{5}{c|}{h=0}&\multicolumn{5}{c}{h=1}\\
+ k &0&1&2&3&4&0&1&2&3&4\\ \hline
+ f      &0&1&2&3&3&2&3&3&3&3\\
+ R      &-20&-12&-6&-2&0&-6&0&0&0&0\\
+ R^\vee &0&0&0&0&-6&0&-2&-6&-12&-20\\
+ 12g_*  &-1&13&25&35&37&25&35&37&37&35\\ \hline
+ 12(g_*-f)&-1&1&1&-1&1&1&-1&1&1&-1
+\end{array}
+\]
+Comparing the last row with \eqref{eq:coeff} proves \eqref{eq:sign}
+for $g_*$. Hence $g_*$ attains the lower bound and is the unique
+minimizer. The uniqueness here concerns the function, with no claim
+of uniqueness for its decomposition into fans.
+\end{proof}
+\newpage
+
+\section{Verification and reproducibility}\label{sec:verify}
+The two proofs use different features of fans. The first uses the
+integer values of each normalized generator before multiplication
+by its real coefficient. The second uses disjointness outside the
+core to control a linear functional. In particular, neither proof
+requires a list of the generators of the five-variable cone.
+
+\subsection{An independent finite check}
+For a finite collection $\mathcal A$ of candidate sets let $N(\mathcal A)$
+count its antichains, including the empty one. If $A\in\mathcal A$,
+write $\mathcal I_A$ for the members of $\mathcal A$ incomparable with
+$A$. Splitting according to whether an antichain contains $A$ gives
+\begin{equation}\label{eq:count}
+ N(\varnothing)=1,\qquad
+ N(\mathcal A)=N(\mathcal A\setminus\{A\})+N(\mathcal I_A).
+\end{equation}
+In the second class, deletion of $A$ is a bijection onto the antichains
+of $\mathcal I_A$, with inverse insertion. Starting with $\mathcal A=2^E$
+for $\card E=5$, the recurrence yields $7\,581$ antichains.
+
+The accompanying program \file{verify\_antichains.py} lists all these
+families. It intersects the members of each family and checks the
+pairwise intersections against the resulting core. For each family
+that passes, it evaluates \eqref{eq:lower} and its dual on the full
+Boolean cube. It checks the separating inequality and independently
+reconstructs \eqref{eq:best} with integer arithmetic after scaling by
+twelve. No optimization solver is involved.
+
+\subsection{Formal proofs}
+The Lean project uses finite sets for Boolean assignments and real
+coefficients in \eqref{eq:cone}. The sums over the five-variable cube
+and the entries of the tables are evaluated over the integers, then
+transported to the reals. The following names are relative to the
+namespace \file{FanPaper}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+\textbf{Result} & \textbf{Lean declaration}\\[2pt]\hline
+Proposition~\ref{thm:family}, binary terms only & \file{theorem\_one}\\
+Five-variable formula and witness & \file{five\_bits}, \file{five\_witness}\\
+Lemma~\ref{lem:fans} and \eqref{eq:rank} & \file{fan\_subm}, \file{fan\_bound}\\
+Equality on the specified sets & \file{expose}, \file{exposed\_fan}\\
+Equations \eqref{eq:expand} and \eqref{eq:budget} & \file{atom\_expansion}, \file{wallet}, \file{payment}\\
+Proposition~\ref{prop:separation} & \file{separator\_cone}\\
+Numerical tables & \file{Tables.zeta\_rows}, \file{Tables.orbit\_rows}\\
+Construction \eqref{eq:best} and signs \eqref{eq:sign} & \file{approximant\_mem}, \file{signed\_residual}\\
+Main theorem~\ref{thm:distance}, including uniqueness & \file{theorem\_two}\\
+Recurrence \eqref{eq:count} and final count & \file{Count.step}, \file{Count.antichains\_five}\\[2pt]\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{ZCJ}
+S.~\v{Z}ivn\'{y}, D.~A. Cohen and P.~G. Jeavons.
+\newblock The expressive power of binary submodular functions.
+\newblock \emph{Discrete Applied Mathematics} \textbf{157} (2009), 3347--3358.
+\newblock \href{https://doi.org/10.1016/j.dam.2009.07.001}{doi:10.1016/j.dam.2009.07.001}.
+
+\bibitem{preprint}
+S.~\v{Z}ivn\'{y}, D.~A. Cohen and P.~G. Jeavons.
+\newblock The expressive power of binary submodular functions.
+\newblock Preprint, 2008.
+\href{https://arxiv.org/abs/0811.1885v1}{arXiv:0811.1885v1}.
+
+\bibitem{Chen}
+J.~Chen.
+\newblock Centered holographic entropy cones and a counterexample to
+the fan conjecture.
+\newblock Zenodo preprint, 29 December 2026.
+\href{https://doi.org/10.5281/zenodo.25751866}{doi:10.5281/zenodo.25751866}.
+
+\bibitem{Ercan}
+E.~Ercan.
+\newblock Graph cuts, the fan conjecture and the minimum number of
+auxiliary variables.
+\newblock Zenodo preprint, 30 December 2026.
+\href{https://doi.org/10.5281/zenodo.25773883}{doi:10.5281/zenodo.25773883}.
+\end{thebibliography}
+\end{document}

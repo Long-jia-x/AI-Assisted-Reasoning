@@ -1,0 +1,47 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Started UTC 2026-12-30T15:19:18.317567+00:00
+Clean temporary build, lean -j3 -o <object> <source>
+PASS FanPaper/Base.lean   sha256 4f19d50b4027df315217b66edb910fcad913376dc427c77a5b1a821533492af4
+PASS FanPaper/Numbers.lean   sha256 1b0a17cfe89bf2ce619a65ccf4b95b5c76905324365bc0803fe22ce90cd1a000
+PASS FanPaper/Generators.lean   sha256 6bc9e8615758b8beecc595e2c16b4ed640616f645ec1729c02bc59ee6ddf939a
+PASS FanPaper/Separator.lean   sha256 1cef18958c6e7fff7d29b203f69b91ca13ba668eac8c9494631a5c8e2d86aea1
+PASS FanPaper/Distance.lean   sha256 5cf1829f845a4e38f3ee6c93d865b689dad5091fee2bd36cb19f03d59cb8d38f
+PASS FanPaper/Results.lean   sha256 ff2c1d02660edc2b157ace4569ec2e03f9f9b47d4dd54b4b994bf2514b984574
+PASS FanPaper/Count.lean   sha256 2313b264cd6a09c503a01a05316866c47c5970a7a16bbad017e013d9b714f0ad
+PASS FanPaper/Antichains.lean   sha256 db0b137a208e264c702d3824d5a54d08afdcb3c2dcffd56c686d3b1f89e164e9
+PASS FanPaper/Tables.lean   sha256 a104817fc48e46d2b8b0d722ee538e0b040738b7106a26fe452bcfe8fbe8fca1
+PASS FanPaper.lean   sha256 51782df053e5d8b94f398f3ac277f45fa649a453dee308ef48c1c36a5e5a726f
+FanPaper.theorem_one {X : Type} [DecidableEq X] [Fintype X] (a : X) (hn : 5 ≤ Fintype.card X) :
+  Monotone (FanPaper.cost a) ∧
+    FanPaper.Subm (FanPaper.cost a) ∧
+      FanPaper.BinaryOnly (FanPaper.cost a) ∧
+        (∀ (i : X), FanPaper.cost a ∅ < FanPaper.cost a {i}) ∧ ¬FanPaper.InCone (FanPaper.cost a)
+FanPaper.five_bits (s : FanPaper.Sub) :
+  FanPaper.cost 0 s =
+    min 3
+      (2 * ↑(FanPaper.bit s 0) + ↑(FanPaper.bit s 1) + ↑(FanPaper.bit s 2) + ↑(FanPaper.bit s 3) + ↑(FanPaper.bit s 4))
+FanPaper.five_witness :
+  Monotone (FanPaper.cost 0) ∧
+    FanPaper.Subm (FanPaper.cost 0) ∧
+      FanPaper.BinaryOnly (FanPaper.cost 0) ∧
+        (∀ (i : FanPaper.Pt), FanPaper.cost 0 ∅ < FanPaper.cost 0 {i}) ∧ ¬FanPaper.InCone (FanPaper.cost 0)
+FanPaper.separator_cone {g : FanPaper.Sub → ℝ} (h : FanPaper.InCone g) : 0 ≤ FanPaper.pairing5 g
+FanPaper.theorem_two :
+  FanPaper.InCone FanPaper.approximant ∧
+    FanPaper.uniformError FanPaper.approximant = 1 / 12 ∧
+      (∀ (s : FanPaper.Sub), |FanPaper.approximant s - FanPaper.cost 0 s| = 1 / 12) ∧
+        IsLeast {r | ∃ g, FanPaper.InCone g ∧ FanPaper.uniformError g = r} (1 / 12) ∧
+          ∀ (g : Finset FanPaper.Pt → ℝ),
+            FanPaper.InCone g → FanPaper.uniformError g = 1 / 12 → g = FanPaper.approximant
+FanPaper.Count.antichains_five : (FanPaper.Count.families Finset.univ).card = 7581
+'FanPaper.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanPaper.theorem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanPaper.Count.antichains_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 10 Lean source modules including entry point.
+PASS 111 theorems, 156 named declarations audited.
+Axioms in use: Classical.choice, Quot.sound, propext
+PASS no project axioms, sorry, admit, unsafe, implemented_by, or native_decide.
+PASS 7581 antichains. Integer-only verification.
+Finished UTC 2026-12-30T15:20:11.213449+00:00
+RESULT PASS
