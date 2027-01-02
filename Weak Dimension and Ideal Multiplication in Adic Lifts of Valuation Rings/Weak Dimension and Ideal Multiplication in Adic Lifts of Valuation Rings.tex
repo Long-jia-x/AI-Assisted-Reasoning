@@ -1,0 +1,1538 @@
+% Self-contained LaTeX source. No shell escape, no external figures, no BibTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.14in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Weak Dimension and Ideal Multiplication in Adic Lifts of Valuation Rings},
+  pdfauthor={longjia X},pdfsubject={Commutative algebra and p-adic Hodge theory}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Kc}{\widehat K}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\dbt}{\mathbin{\otimes^{\mathbf L}}}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\fd}{fd}
+\DeclareMathOperator{\wdim}{w.dim}
+\DeclareMathOperator{\rank}{rank}
+\title[Weak dimension and ideal multiplication]{Weak Dimension and Ideal Multiplication in Adic Lifts of Valuation Rings}
+\author{longjia X}
+% Keep the supplied capitalization in both the byline and the running head.
+\makeatletter
+\def\@setauthors{\begingroup\trivlist\centering\item\relax
+  \normalfont\large\authors\endtrivlist\endgroup}
+\makeatother
+\date{January 2, 2027}
+\subjclass[2020]{Primary 13D05, 13F30, 13J10. Secondary 13D02, 13F35}
+\keywords{Weak global dimension, Witt vectors, valuation rings, coherence, spherical completeness, idempotent ideals}
+\begin{document}
+\begin{abstract}
+Let $A$ be complete and separated for a regular parameter $\pi$,
+with $A/\pi A$ a nondiscrete rank-one valuation domain.
+We prove that $A$ and $A[1/\pi]$ have weak global dimension two
+if the value group is $\R$ and the completed fraction field is
+spherically complete, and three otherwise. In the latter case we
+construct two cyclic modules whose third Tor is $A/J$, where $J$
+is the intersection of the powers of the maximal ideal.
+In arbitrary rank, if the value group is nonzero with no least
+positive element, we prove that multiplication $J\otimes_A J\to J$
+is an isomorphism and compute $\fd_A J$. For Witt vectors we answer
+Kedlaya's questions on ordinary tensor multiplication and coherence
+after inverting $p$. We also classify divisors of Fontaine's
+cyclotomic element over several fields. Over every finite extension
+of the completed cyclotomic tower the possible supports are precisely
+the finite and cofinite sets.
+\end{abstract}
+
+\maketitle
+\makeatletter
+\def\@evenhead{\normalfont\scriptsize\rlap{\thepage}\hfil longjia X\hfil}
+\makeatother
+\begin{center}
+\small\textbf{Generated with AI assistance. Not peer reviewed.}\\
+Selected results have been formally verified in Lean. See the appendix for the precise scope.
+\end{center}
+
+\section{Introduction}\label{s:intro}
+
+A nonfield valuation domain has weak dimension one. Lifting it across
+a single regular parameter can raise this dimension by two, even in
+rank one. We construct a pair of cyclic modules detecting every prime
+where this occurs. The annihilator of their third Tor also governs
+the tensor product question for Witt vectors.
+
+Throughout, rings are commutative with identity. Let $\pi$ be a regular
+nonunit of $A$ and suppose that
+\[
+ A\simeq\varprojlim_{n\ge1} A/\pi^n A,\qquad
+ V=A/\pi A
+\]
+with $V$ a valuation domain having fraction field $K$, maximal ideal
+$\m$, residue field $k$, and additive value group $\Gamma$. The displayed
+isomorphism is the canonical map. We write
+\[
+ \n=\{a\in A:\bar a\in\m\},\quad
+ J=\bigcap_{n\ge1}\n^n,\quad Q=A/J,\quad B=A[1/\pi].
+\]
+Bars denote reduction modulo $\pi$. Examples include $V[[T]]$ with
+$\pi=T$ and, for perfect $V$ of characteristic $p$, $W(V)$ with
+$\pi=p$. We require no ring section of $A\to V$.
+
+Write $\wdim R=\sup_M\fd_R M$ over all $R$-modules $M$.
+In rank one we view $\Gamma$ as a subgroup of $\R$ and write
+$\Kc$ for the completion of $K$. Spherical completeness means that
+every chain of nonempty closed balls has nonempty intersection.
+Our criterion is invariant under rescaling.
+\begin{equation}\tag{S}\label{S}
+ \Gamma=\R\qquad\text{and}\qquad \Kc\text{ is spherically complete}.
+\end{equation}
+
+\begin{theorem}[Weak dimension]\label{thm:main}
+Suppose that $\Gamma$ is a dense subgroup of $\R$. Then
+\[
+ \wdim A=\wdim B=
+ \begin{cases}
+  2&\text{if \eqref{S} holds},\\
+  3&\text{otherwise}.
+ \end{cases}
+\]
+Condition \eqref{S} is equivalent to coherence of either ring and to
+the GCD property of either ring. In the second case there are nonzero
+$X,Y,Z\in A$ with
+\[
+ \Tor^A_3(A/(X,Y),A/(X,Z))\simeq Q.
+\]
+For arbitrary modules $U,V'$ one has $J\Tor^A_3(U,V')=0$.
+Consequently, when \eqref{S} fails, $J$ is the common annihilator
+of all third Tor groups and
+\[
+ \{\mathfrak p\in\operatorname{Spec} A:
+      \wdim A_{\mathfrak p}=3\}=V(J).
+\]
+All these assertions localize to $B$, where the displayed third Tor
+is the field $\Frac Q$.
+\end{theorem}
+
+Here the common annihilator means the intersection of the annihilator
+ideals. The locus in the theorem consists of two primes in $A$ and one
+in $B$. For instance, take $A=W(\cO_{\C_p^\flat})$. Here
+$\Gamma=\Q$, so both weak dimensions are three. The third Tor of
+the displayed pair is $W(\overline{\F}_p)$ integrally and
+$W(\overline{\F}_p)[1/p]$ on the generic fiber. In the power
+series case one obtains $k[[T]]$ and $k((T))$, respectively,
+for dense rank-one value groups when \eqref{S} fails.
+The next theorem explains the appearance of these coefficient rings.
+
+\begin{theorem}[Ideal multiplication]\label{thm:deep}
+Suppose that $\Gamma$ is nonzero and has no least positive element.
+Then $Q$ is a complete discrete valuation ring with uniformizer $\pi$.
+Every finite family in $J$ has the form
+\[
+                 f_i=xu_i+yv_i,\qquad x,y,u_i,v_i\in J.
+\]
+Multiplication induces isomorphisms
+\[
+ J\otimes_A J\simeq J,\qquad J\dbt_A J\simeq J,\qquad
+ Q\dbt_A Q\simeq Q .
+\]
+If $\Gamma_{>0}$ has a countable coinitial subset, the pair $x,y$ may
+be chosen regular and $(\fd_A J,\fd_A Q)=(1,2)$. Otherwise a single
+common factor suffices and the dimensions are $(0,1)$.
+\end{theorem}
+
+A subset is coinitial if some member lies at or below each given
+positive value. For a nontrivially valued perfect field of characteristic
+$p$, the value group is $p$-divisible, $J=W(\m)=\ker(W(V)\to W(k))$,
+and Theorem~\ref{thm:deep} applies in every rank. It answers
+Kedlaya's question~\cite[Remark 1.4]{Ked} affirmatively for the
+ordinary tensor product. Surjectivity allows finite sums of products,
+so the obstruction to a single product in \cite[Example 1.5]{Ked}
+is compatible with the theorem.
+
+\begin{corollary}[Witt vectors]\label{cor:witt}
+Let $K$ be a perfect field of characteristic $p$ with a nontrivial
+valuation of any rank. Either of $W(V)$ and $W(V)[1/p]$ is coherent
+if and only if the ordered group is isomorphic to $\R$ and the
+completion for this rank-one valuation is spherically complete.
+The same criterion holds for being a GCD domain. In the positive
+case all finite matrix kernels over both rings are finite free.
+Otherwise there are nonzero $x,y\in W(V)$ such that $(x)\cap(y)$
+is not countably generated in either ring.
+\end{corollary}
+
+This answers the localization question in Kedlaya~\cite[Remark 1.3]{Ked}.
+We prove the higher-rank assertion in Section~\ref{s:high}. The formula
+for weak dimension in Theorem~\ref{thm:main} concerns rank one only.
+For the trivial valuation the Witt ring is a discrete valuation ring
+and its localization is a field.
+
+\subsection*{Weak dimension and prior work}
+When $V[[T]]$ is coherent, J{\o}ndrup and Small~\cite[Lemma 1]{JS}
+give $\wdim V[[T]]=\wdim V+1$. For $\Gamma$ a proper dense subgroup
+of $\R$, Jones~\cite[Theorem A]{Jones} constructed a $V$-flat module
+of flat dimension at least two over $V[[T]]$.
+Aouichaoui, Jones and Wang~\cite[Theorem A]{AJW} stated the rank-one
+coherence criterion and, in the noncoherent case,
+$\wdim V[[T]]=\wdim V((T))>2$. We cite their second version to
+record this overlap. The preprint was withdrawn in version~3.
+Our proofs are independent of it.
+
+Li's theorem on free power series rings~\cite[Theorem D]{Li},
+specialized to one variable, also characterizes coherence and weak
+dimension two for $V[[T]]$. For dense $\Gamma\subseteq\R$, Li's
+condition is equivalent to \eqref{S}. It requires $\Gamma=\R$ and
+the intersection property for chains of balls in $K$ with bounded
+valuation thresholds. For bounded thresholds, density allows the
+centers of balls in $\Kc$ and a common point of such balls to be
+approximated in $K$ beyond all the thresholds. Chains with unbounded
+thresholds have a common point in $\Kc$ by completeness.
+
+To our knowledge, the upper bound of three is new even for noncoherent
+$V[[T]]$ in rank one. Theorem~\ref{thm:main} gives the exact value
+for all lifts under its hypotheses, both before and after inverting
+$\pi$. The cyclic pair in Proposition~\ref{prop:trace} determines
+both the common annihilator of third Tor and the entire locus where
+the weak dimension is three.
+
+\subsection*{Coherence of Witt rings}
+Kedlaya~\cite[Theorem 1.2]{Ked} proved noncoherence of $W(V)$ when
+the nontrivial value group is not order-isomorphic to $\R$.
+For complete fields with $\Gamma=\R$, Wang~\cite[Theorems 1.1,
+3.1 and 4.1]{Wang} settled the coherence and GCD questions for
+$V[[T]]$ and, when $K$ is perfect of characteristic $p$, for $W(V)$.
+He also proved a positive result for general lifts. His Remark~4.3
+extends the negative direction for the two rings to fields admitting
+a chain of balls with bounded valuation thresholds and empty
+intersection. We use Wang's method of stable images. The uniform
+lower bound in \eqref{eq:lattice} allows $K$ to be incomplete.
+A related bound appears in \cite[Section 3]{AJW} for power series.
+
+We know of no earlier coherence criterion for $W(V)[1/p]$ covering
+all the valued fields in Corollary~\ref{cor:witt}. When the criterion
+fails, the same two elements generate principal ideals whose intersection
+cannot be generated by a countable set in either ring.
+
+\subsection*{Ordinary ideal multiplication}
+To our knowledge, Theorem~\ref{thm:deep} gives the first proof of
+the ordinary multiplication isomorphism for $W(\m)$ in the full
+generality of Kedlaya's question. Morrow~\cite[p.~20, footnote 21]{Morrow}
+distinguishes the ideal generated by Teichm\"uller lifts of elements
+of $\m$ from $W(\m)$ and compares them after $p$-adic completion.
+Pridham~\cite[Section 3.2]{Pridham} works modulo $p^n$, and
+Zelich~\cite[Theorem 3.3]{Zelich} constructs compatible idempotent
+ideals in truncated Witt rings. These comparisons leave open the
+kernel of ordinary multiplication at infinite length.
+
+Gabber and Ramero~\cite[Section 2.1.1]{GR} require flatness of the
+tensor square for parts of almost ring theory. In the countably
+coinitial case, Theorem~\ref{thm:deep} gives a concrete instance
+of derived idempotence without flatness, a phenomenon discussed
+in \cite[Section 4, example (6)]{HS}.
+
+\subsection*{Strategy}
+A quadratic identity lets us gain two powers of $\pi$ in the
+remainder while spending one on elimination. In Section~\ref{s:mult}
+this produces a common regular pair controlling the kernel of
+multiplication in the countably coinitial case. Its matrix analogue
+in Theorem~\ref{thm:factor} factors scalar maps through a common
+free module of rank $2r$. A flat resolution of $J$ then bounds
+the flat dimension of second syzygies. Two complementary colon
+ideals give the matching lower bound in Section~\ref{s:bad}.
+
+\section{The intersection of the powers of the maximal ideal}\label{s:deep}
+Throughout Sections~\ref{s:deep} and~\ref{s:mult} assume the hypotheses
+of Theorem~\ref{thm:deep}. For $\bar a\ne0$ write
+$w(a)=v(\bar a)$, and set $w(a)=+\infty$ otherwise.
+The $\pi$-adic order of a nonzero element is finite and additive on
+products, by regularity of $\pi$ and integrality of $V$. Thus $A$
+is a domain. The geometric series for $(1-\pi a)^{-1}$ shows that
+$A$ is local with maximal ideal $\n$. An element with nonzero reduction
+preserves $\pi$-adic order under multiplication. Its principal ideal
+is closed and $\pi$-saturated, meaning that it contains $b$ whenever
+it contains $\pi b$. Indeed, multiplication reflects Cauchy sequences,
+and cancellation modulo $\pi$ gives saturation. Also $A_{(\pi)}$
+is a discrete valuation ring with residue field $K$.
+
+\begin{lemma}[Prescribing first coefficients]\label{lem:contract}
+Let $C_i\in A$ have nonzero reductions and let $a_i\in V$ be nonzero,
+for $i\ge0$. Suppose
+\[
+       v(a_i)\ge w(C_i)+2v(a_{i+1}).
+\]
+Choose lifts $b_i$ of $a_i$ and $u_i$ of $a_i/(\bar C_i a_{i+1}^2)$.
+For any $t_i\in A$ there is a unique sequence lifting the $a_i$ with
+\[
+ R_i=C_i R_{i+1}\bigl(\pi t_i+u_i(2b_{i+1}-R_{i+1})\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Iterate the right sides simultaneously starting with $b_i$.
+They preserve the prescribed reductions. At position $i$ the
+difference on inputs $z,z'$ is
+\[
+ C_i(z-z')\bigl(\pi t_i+u_i(2b_{i+1}-z-z')\bigr).
+\]
+The last factor is in $\pi A$, so each iteration gains one digit
+uniformly in $i$. Completeness gives a solution and separatedness
+gives uniqueness.
+\end{proof}
+
+\begin{lemma}\label{lem:dvr}
+The image of $J$ in $V$ is $\m$, and $\n^q=J+\pi^q A$ for $q\ge1$.
+The quotient $Q$ is a complete discrete valuation ring. In particular
+$J$ is closed and $\pi$-saturated.
+\end{lemma}
+\begin{proof}
+Given $0\ne a_0\in\m$, choose $a_{i+1}$ with
+$0<2v(a_{i+1})<v(a_i)$. To find such a value for $\alpha=v(a_i)$,
+choose $0<\beta<\alpha$ and use the absence of a least positive
+element to choose a positive value below both $\beta$ and $\alpha-\beta$.
+Use Lemma~\ref{lem:contract} with $C_i=1,t_i=0$. Every $R_i$ lies in
+$\n$, as does its displayed multiplier of $R_{i+1}$. Substituting
+arbitrarily often shows $R_0\in J$. This proves the assertion about
+the image. Expand $\n^q=(J+\pi A)^q$ and use $J\subseteq\n^q$ for
+the reverse inclusion.
+
+If $\pi^r\in\n^{r+1}$, take a finite sum of products witnessing it.
+Choose $d\in\n$ with positive finite $w(d)$ no larger than the
+finite weights of any of the factors in $\n$. All such factors lie in
+$(d,\pi)$, so $\pi^r\in(d,\pi^{r+1})$. Saturation of $(d)$ gives
+$1\in(d,\pi)$, a contradiction. The maximal ideal of $Q$ is therefore
+generated by $\pi$, all its powers are nonzero, and they have zero
+intersection. Every nonzero element is a unit times a power of $\pi$,
+so $Q$ is a discrete valuation ring. Each $\n^q$ is open and closed.
+Hence $J$ is closed, and $Q$ is complete by successively adjusting
+representatives of a compatible sequence by elements of $J$.
+\end{proof}
+
+\begin{lemma}[Finite divisibility]\label{lem:finite}
+For any finite $S\subset J$ and $k',N\ge1$,
+\[
+                   S\subseteq d^{k'}A+\pi^N A
+\]
+for every $d\in A$ of sufficiently small, strictly positive weight.
+One may take $d\in J$.
+\end{lemma}
+\begin{proof}
+Write the given elements as sums of products of $N+k'-1$ elements of
+$\n$. As above, all the factors lie in $(d,\pi)$ for sufficiently
+small positive $w(d)$. Every term in the expansion contains either
+$N$ copies of $\pi$ or $k'$ copies of $d$. Apply Lemma~\ref{lem:dvr}
+to choose the lift in $J$.
+\end{proof}
+
+In the Witt case the natural map to $W(k)$ is onto, kills $J$ by
+separatedness, and sends $\pi=p$ to a uniformizer. The induced
+surjection of discrete valuation rings is therefore an isomorphism.
+For power series the same proof gives $J=\m[[T]]$, the series
+with all coefficients in $\m$. If $\Gamma_{>0}$ has a countable
+coinitial subset, the values of the nonzero coefficients of such a
+series need not have a common positive lower bound.
+
+\begin{lemma}[Two digits per step]\label{lem:digits}
+Let $T$ be a $\pi$-adically complete separated module on which $\pi$
+acts injectively and for which $T/\pi T$ is torsion-free over $V$.
+Let $d_i\in J$ have nonzero reductions. Suppose that for $f\in T$
+and $i\ge0$,
+\begin{equation}\label{eq:preserve}
+ \begin{split}
+ f&\in d_i^3 T+\pi^{2i+2}T,\\
+ d_j&\in d_i^3 A+\pi^{2i+2}A\quad(0\le j<i).
+ \end{split}
+\end{equation}
+For any $E_i\in\End_A(T)$ congruent to $d_i\id$ modulo $\pi$,
+there exist $c_i\in d_i T$ with
+\[
+            f=\sum_{i\ge0}\pi^{2i} E_i c_i .
+\]
+\end{lemma}
+\begin{proof}
+Suppose that the remainder after indices $j<i$ is $\pi^{2i}r_i$.
+It belongs to $d_i^3T+\pi^{2i+2}T$ since every earlier correction
+retained a factor $d_j$. The map $d_i^3$ is injective on
+$T/\pi^a T$ for each $a$, by induction on $a$ using the assumption
+on $T/\pi T$. Consequently $r_i=d_i^3 h_i+\pi^2 l_i$.
+With $D_i=d_i\id$, put $c_i=d_i(2D_i-E_i)h_i$.
+Then
+\[
+ D_i^3-E_iD_i(2D_i-E_i)=D_i(D_i-E_i)^2
+\]
+maps $T$ into $\pi^2 T$. This starts with $r_0=f$ and improves
+the order by two at every step, proving the formula. Only the scalar
+$D_i$ has to commute with $E_i$.
+\end{proof}
+
+\section{Two common factors and the tensor square}\label{s:mult}
+
+If there is no countable coinitial set, use the finite-product
+expressions in Lemma~\ref{lem:finite} for $k'=2$ and all $N$. The
+positive values of the factors involved form a countable set.
+There is a positive value strictly below all of them. Choose one
+$d\in J$ of this weight. Closedness of $d^2A$ gives $S\subset d^2A$.
+Thus $J$ is a directed union of nonzero principal ideals and is flat.
+It is idempotent, and tensoring $J\hookrightarrow A$ with $J$ proves
+injectivity of multiplication.
+
+Assume now that $\Gamma_{>0}$ has a countable coinitial set.
+For a finite $S\subset J$, choose $d_i\in J$
+with $\alpha_i=w(d_i)$ positive, finite and coinitial, with
+$2\alpha_{i+1}<\alpha_i$, such that \eqref{eq:preserve} holds for
+$T=A$ and every $f\in S$. This is possible by applying
+Lemma~\ref{lem:finite} at stage $i$ to $S\cup\{d_0,\ldots,d_{i-1}\}$
+and imposing also the $i$-th coinitial bound.
+
+\begin{proposition}\label{prop:pair}
+There is an $A$-regular sequence $x,y\in J$ such that $S\subset xJ+yJ$.
+\end{proposition}
+\begin{proof}
+Choose $u_i$ lifting $\bar d_i/\bar d_{i+1}^2$. Solve
+\begin{equation}\label{eq:scalar}
+ x_i=u_i(2d_{i+1}-x_{i+1})x_{i+1}+\pi x_{i+2},
+              \qquad \bar x_i=\bar d_i .
+\end{equation}
+The difference estimate of Lemma~\ref{lem:contract} still gains
+one digit because the added shift is multiplied by $\pi$. Each $x_i$
+is in $\n$, and if all $x_i$ belong to $\n^q$, the equation puts
+all of them in $\n^{q+1}$. Hence $x_i\in J$.
+
+Write $b_i=u_i(2d_{i+1}-x_{i+1})$. The rows
+\[
+ R_0=(1,0),\quad R_1=(0,\pi),\qquad
+ R_{i+2}=\pi R_i-b_i R_{i+1}
+\]
+satisfy $R_i(x_0,x_1)^{\mathsf t}=\pi^i x_i$.
+Apply Lemma~\ref{lem:digits} with $E_i$ multiplication by $x_i$.
+For each $f\in S$ the row $\sum_i\pi^i c_i R_i$ converges in $J^2$
+(here the Cartesian square) and its product with the indicated column
+is $f$. Put $x=x_0$ and $y=x_1$.
+
+We check that
+\begin{equation}\label{eq:ratio}
+ \{z\in\Frac A:xz,yz\in A\}=A.
+\end{equation}
+Indeed $z\in D=A_{(\pi)}$ since $x$ has nonzero reduction.
+By the row identities $\pi^i x_i z\in A$, whence $x_i z\in A$
+since $\pi^iD\cap A=\pi^i A$. If the image of $z$ in $K$ is
+nonzero, its value is at least $-\alpha_i$ for every $i$, so it is
+nonnegative. Lift this residue (or zero) to $a_0\in A$. The element
+$(z-a_0)/\pi$ still has all $x_i$-multiples in $A$, by the same
+contraction of ideals from $D$. Iterate. The resulting expansion
+converges in $A$ and equals $z$ by separatedness of $D$.
+Finally $yu=xv$ implies $u/x=v/y\in A$, proving regularity.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:deep}]
+In the countably coinitial case Proposition~\ref{prop:pair} gives
+$J^2=J$. To see why this gives $a\otimes b=b\otimes a$ in
+$J\otimes_A J$, first take $a=uv$. Then
+$uv\otimes b=u\otimes vb=ub\otimes v=b\otimes uv$. Additivity gives the claim.
+Given a finite sum in the multiplication kernel, apply the proposition
+to all its left factors at once. The sum becomes $x\otimes s+y\otimes t$
+with $xs+yt=0$. Regularity gives $(s,t)=a(-y,x)$, so symmetry makes
+the tensor zero. This argument uses only algebraic tensors. All limits
+were taken in the coefficients before forming the tensor.
+
+The ideals $L=(x,y)$ furnished by the proposition are directed under
+inclusion and have union $J$, since the proposition applies to
+singletons and to the union of any two generating pairs. Each has a presentation
+\[
+       0\longrightarrow A\xrightarrow{(-y,x)}
+       A^2\xrightarrow{(x,y)}L\longrightarrow0.
+\]
+Tensoring this resolution with $J$ preserves injectivity on the left.
+Filtered colimits therefore give $\fd_A J\le1$ and
+$\Tor_i^A(J,J)=0$ for $i>0$. In the other case flatness was proved
+above. In either case tensor the triangle $J\to A\to Q$ first with $J$
+and then with $Q$, in the derived sense. This gives
+\begin{equation}\label{eq:idem}
+             J\dbt_A Q=0,\qquad Q\dbt_A Q\simeq Q .
+\end{equation}
+
+For a regular pair as above, tensor the Koszul resolution of $A/L$
+with $J$. The degree-one cycles are $A(-y,x)$ and the boundaries
+are $J(-y,x)$. Thus $\Tor_1^A(A/L,J)\simeq Q$, and dimension
+shifting gives $\Tor_2^A(A/L,Q)\simeq Q$. These witnesses also
+survive after inverting $\pi$. When $J$ is flat, $\fd_A Q\le1$,
+and any nonzero $a\in J$ gives $\Tor_1^A(A/aA,Q)=Q$. This proves
+the dimension assertions.
+\end{proof}
+
+\begin{remark}\label{rem:bms}
+In the setting of Bhatt, Morrow and Scholze~\cite[Section 9.2,
+p.~319]{BMS}, the tilt of the base field is a perfect rank-one
+field. Thus $J$ here is their ideal $W(\m^\flat)$, where
+$\m^\flat$ denotes the maximal ideal of the tilted valuation ring.
+For the ordinary ideal product, Proposition~\ref{prop:pair} gives
+$W(\m^\flat)^2=W(\m^\flat)$. This conflicts with the sentence
+immediately preceding Lemma~9.12 on p.~327 of \cite{BMS}.
+Our observation concerns that sentence alone. We see no conflict
+with the conclusion of Lemma~9.12. Moreover,
+$\fd_A(J\otimes_A J)=1$ by Theorem~\ref{thm:deep}, so the flatness
+condition used in \cite{GR} from (2.5.14) onwards still fails.
+The question on p.~329 of \cite{BMS} concerns a single product.
+Theorem~\ref{thm:cyclo} shows how the answer depends on the field.
+\end{remark}
+
+\section{Factoring scalar maps through finite free modules}\label{s:upper}
+For the rest of this section $\Gamma\subseteq\R$ is dense.
+A $V$-submodule of $K^r$ is bounded if it is contained in $a^{-1}V^r$
+for some $0\ne a\in V$. We consider $\pi$-adically complete and
+separated $A$-modules $L$ satisfying both conditions below.
+\begin{enumerate}
+\item $\pi$ acts injectively, and $E=L/\pi L$ is a bounded submodule
+      of $K^r$ spanning $K^r$.
+\item $L_{(\pi)}$ is finite free of rank $r$ over $A_{(\pi)}$.
+\end{enumerate}
+Such $L$ is torsion-free over $A$. For an element of $A$ with
+nonzero reduction, injectivity follows first modulo $\pi$, then
+modulo every power, and finally on $L$. Remove any power of $\pi$
+from a general nonzero scalar. In particular $L$ has rank $r$ over $A$.
+The case $r=0$ gives $L=0$.
+
+\begin{lemma}\label{lem:multiples}
+If $E=\m E$, then $L=JL$.
+\end{lemma}
+\begin{proof}
+Reduction and Lemma~\ref{lem:dvr} give $L=JL+\pi L$, hence
+$L=JL+\pi^N L$ for every $N$. Fix $f\in L$. At step $i$ use
+$N=2i+2$ and write the $JL$ term as a finite sum. Apply
+Lemma~\ref{lem:finite} to its coefficients in $J$ and all previously
+chosen $d_j$. This yields \eqref{eq:preserve} with $T=L$. Impose
+also $2w(d_{i+1})<w(d_i)$ and take the weights coinitial.
+Run \eqref{eq:scalar} for these $d_i$ and apply Lemma~\ref{lem:digits}
+with $E_i=x_i\id_L$. The same integral rows express $f$ as
+$x_0l_0+x_1l_1$ with $l_0,l_1\in L$. The last two coefficients
+converge by completeness of $L$. This removes the need for any
+closedness assumption on $JL$.
+\end{proof}
+
+\begin{lemma}[Lifting linear forms]\label{lem:forms}
+The image of $\Hom_A(L,A)$ in $\Hom_V(E,V)$ contains
+$\m\Hom_V(E,V)$. For every $\epsilon>0$ there are
+\[
+ e:A^r\longrightarrow L,\qquad g:L\longrightarrow A^r,\qquad d\in J
+\]
+with $0<w(d)<\epsilon$ and $eg=d\id_L$, $ge=d\id_{A^r}$.
+\end{lemma}
+\begin{proof}
+For each nonzero $c\in\m$, multiplication by $c$ on $E$ factors
+through $V^r$. In fact the nonzero determinants of $r$ columns in
+$E$ have values bounded below. Choose a matrix $U$ of such columns
+with determinant value less than the infimum plus $v(c)$. Cramer's
+rule gives $cU^{-1}E\subseteq V^r$. This factorization shows that
+$\m$ kills $\Ext^1_V(E,V)$ by contravariance.
+
+Put $D_n=\Hom_A(L,A/\pi^n A)$. The obstruction to lifting from $D_n$
+to $D_{n+1}$ lies in
+\[
+          \Ext^1_A(L,V)\simeq\Ext^1_V(E,V).
+\]
+Indeed a free resolution of $L$ stays exact in positive degrees
+modulo $\pi$, by the length-one resolution of $V$ and injectivity of
+$\pi$ on $L$. Thus the image of $D_{n+1}$ contains $JD_n$. Since
+$J^2=J$, the maps $JD_{n+1}\to JD_n$ are surjective. Passing to
+the inverse limit proves the first assertion, with no finite
+presentation hypothesis on $L$.
+
+For $r>0$ take $c,c'\in\m$ of small positive values.
+Lift $U$ columnwise to $e$ and $c'cU^{-1}$ on $E$ rowwise to
+$G:L\to A^r$. Put $T=Ge$. Its reduction is $c'c$ times the identity.
+For $b\in J$ of small positive weight set
+\[
+                g=b\,\operatorname{adj}(T)G,\qquad d=b\det T.
+\]
+Then $ge=d\id$, and $eg=d\id$ follows over $\Frac A$ by equal ranks
+and descends by torsion-freeness. The weight is
+$w(b)+r(v(c)+v(c'))$, which can be made arbitrarily small. The
+zero module is immediate.
+\end{proof}
+
+\begin{theorem}[Uniform free factorization]\label{thm:factor}
+Suppose $L$ satisfies the two conditions above and $E=\m E$.
+For every finite $S\subset J$ there are maps $Z_0,Z_1:A^r\to L$
+such that for each $j\in S$ one has
+\begin{equation}\label{eq:free}
+            j\id_L=Z_0 H_{0,j}+Z_1 H_{1,j},
+             \qquad H_{0,j},H_{1,j}:L\longrightarrow A^r.
+\end{equation}
+In particular, the same map $A^{2r}\to L$ works for the entire family.
+\end{theorem}
+\begin{proof}
+Write $P=A^r$. Inductively choose triples $(e_i,g_i,d_i)$ as in
+Lemma~\ref{lem:forms}, making the weights small enough for
+\eqref{eq:preserve} with $T=A$ and all $j\in S$. We can also arrange
+matrices $V_i\in\End_A(P)$ with
+\begin{equation}\label{eq:arrange}
+               e_i\equiv d_{i+1}e_{i+1}V_i\pmod\pi .
+\end{equation}
+Indeed, after $e_i$ is fixed, its finitely many reduced columns
+belong to $cE$ for one $0\ne c\in\m$, since $\m E=E$ and finitely
+many coefficients in a valuation domain have a common divisor of
+positive value. Require $2w(d_{i+1})\le v(c)$. Then
+\[
+ c E\subseteq\bar d_{i+1}^{\,2}E
+       \subseteq \bar d_{i+1}\bar e_{i+1} V^r
+\]
+by $e_{i+1}g_{i+1}=d_{i+1}\id_L$. Lift the resulting coordinate
+matrix. The divisibility requirements at each step are finite.
+
+We solve simultaneously, with $Z_i\equiv e_i\bmod\pi$,
+\begin{equation}\label{eq:mat}
+ Z_i=(2e_{i+1}-Z_{i+1})g_{i+1}Z_{i+1}V_i+\pi Z_{i+2}.
+\end{equation}
+For the triple $(e,g,d)$ at index $i+1$ the exact identity
+\begin{equation}\label{eq:reflect}
+           (e-h)g(e+h)=de-hgh
+\end{equation}
+uses both scalar identities in Lemma~\ref{lem:forms}. Thus the
+specified residues are preserved. If $h,k$ are in $\pi\Hom_A(P,L)$
+and their difference is divisible by $\pi^n$, the difference
+$hgh-kgk=(h-k)gh+kg(h-k)$ is divisible by $\pi^{n+1}$.
+This proves contraction on the prescribed residue classes, and
+$\Hom_A(P,L)$ is complete. In particular there is no commutativity
+assumption on the matrices.
+
+Expand the right side of \eqref{eq:mat} as written with
+$Z_{i+1}=e_{i+1}+h$. To eliminate variables we need the factor on
+the \emph{left} to be $Z_{i+1}$. This follows from
+\[
+ (2e-Z)gZ=2d Z-ZgZ=Zg(2e-Z).
+\]
+Consequently $Z_i=Z_{i+1}U_i+\pi Z_{i+2}$ with
+$U_i=g_{i+1}(2e_{i+1}-Z_{i+1})V_i$.
+Inductively $\pi^i Z_i=Z_0P_i+Z_1Q_i$ for matrices on $P$.
+The block columns $R_i=(P_i,Q_i)^{\mathsf t}$ start at
+$(1,0)^{\mathsf t},(0,\pi)^{\mathsf t}$ and satisfy
+$R_{i+2}=\pi R_i-R_{i+1}U_i$. The order of multiplication matters.
+
+Finally take $T=\End_A(L)$. It is complete and separated for
+the uniform $\pi$-adic filtration. Indeed maps with image in
+$\pi^n L$ are exactly $\pi^n T$ by unique division, and a uniform
+Cauchy sequence has a pointwise linear limit with the same uniform
+bounds. Also $T/\pi T$ embeds into $\End_V(E)$, hence is torsion-free.
+Apply Lemma~\ref{lem:digits} to $j\id_L$, using as $E_i$ left
+multiplication on $T$ by $Z_i g_i$. The congruences hold because
+$Z_i g_i\equiv d_i\id_L\bmod\pi$. We obtain
+\[
+ j\id_L=\sum_i\pi^{2i}Z_i g_i c_i,\qquad
+ \binom{H_{0,j}}{H_{1,j}}=\sum_i\pi^i R_i g_i c_i .
+\]
+The second series converges uniformly in $\Hom_A(L,P\oplus P)$.
+Substitution proves \eqref{eq:free}.
+\end{proof}
+
+\begin{theorem}[Second syzygies]\label{thm:syzygy}
+For every kernel $L$ of a map between finite free $A$-modules,
+\[
+ \fd_A L\le1,\qquad J\Tor^A_1(L,N)=0\quad\text{for every module }N .
+\]
+For every $0\ne j\in J$ the module $L[1/j]$ is finite projective.
+\end{theorem}
+\begin{proof}
+The kernel $L\subseteq A^m$ is closed and $\pi$-saturated. Its
+intrinsic $\pi$-adic filtration agrees with its induced filtration.
+Thus $L$ is complete, $E$ embeds into $V^m$, and
+$L_{(\pi)}$ is finite free over the discrete valuation ring $A_{(\pi)}$.
+Its reduction is $E\otimes_V K$, proving the required rank equality.
+Choose coordinates on this subspace by a nonsingular projection to
+$r$ coordinates. This also proves boundedness. Moreover
+\begin{equation}\label{eq:qtor}
+                     \Tor_i^A(Q,L)=0\quad (i>0)
+\end{equation}
+by shifting twice to the cokernel and using $\fd_A Q=2$.
+
+We explain why the two module conditions and \eqref{eq:qtor} persist
+when we remove a free direction. First $L/JL$ is torsion-free over $Q$.
+Indeed, by associativity and \eqref{eq:qtor},
+\[
+ k\dbt_Q(L/JL)\simeq k\dbt_A L\simeq k\dbt_V E .
+\]
+The latter is concentrated in degree zero because a torsion-free
+module over a valuation domain is flat (it is a filtered union of
+finite free submodules). Over the discrete valuation ring $Q$ this
+gives the desired injectivity of $\pi$.
+
+If $E\ne\m E$, choose $u\in L$ reducing to $e\notin\m E$.
+Then $K e\cap E=Ve$, since a coefficient of negative value would
+make $e$ divisible in $E$ by a nonunit. The map $A\to L$, $a\mapsto au$,
+preserves $\pi$-adic order, so has closed saturated image. Its quotient
+$L'$ is complete and separated with injective $\pi$ and reduction
+$E/Ve$, bounded in $K^r/Ke$ by linear projection. After localization
+at $(\pi)$ the nonzero reduction of $u$ makes it part of a basis.
+The rank thus decreases by one. Also $u$ is nonzero modulo $\n L$,
+so the map $Q\to L/JL$ is injective by torsion-freeness.
+The Tor sequence for $0\to A\to L\to L'\to0$ gives
+\eqref{eq:qtor} for $L'$. In particular its quotient by $J$ is
+again torsion-free. This procedure terminates after at most $r$ steps.
+
+Write $L_*$ for the last module. Its reduction equals its product
+with $\m$, so Lemma~\ref{lem:multiples} and \eqref{eq:qtor} give
+$Q\dbt_A L_*=0$. Hence $J\dbt_A L_*\simeq L_*$. For
+$D=L_*\dbt_A N$, the ideal $J$ kills $H_i(D)$ for $i>0$ because
+Theorem~\ref{thm:factor} factors each such scalar action through
+a finite free module. For every $Q$-module $T$, \eqref{eq:idem} implies
+$J\dbt_A T=0$ by associativity. Now a flat resolution of $J$ of
+length one gives short exact sequences
+\[
+ 0\to J\otimes_A H_i(D)\to H_i(J\dbt_A D)
+ \to\Tor_1^A(J,H_{i-1}(D))\to0 .
+\]
+These follow by tensoring $D$ with the two flat terms and taking
+the homology sequence. For $i\ge2$ both ends vanish. The middle
+term equals $H_i(D)$, proving $\fd_A L_*\le1$.
+
+At each preceding step the first Tor of the earlier module injects
+into that of the later module and the higher ones agree. This gives
+both assertions for $L$. After inverting $j$, the identity of $L_*[1/j]$
+factors through a finite free module by \eqref{eq:free}. All preceding
+extensions then split after localization, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:upper}
+One has $\wdim A\le3$ and $J\Tor_3^A(U,V')=0$ for all $U,V'$.
+Moreover $A[1/j]$ is coherent for each nonzero $j\in J$.
+\end{corollary}
+\begin{proof}
+For a finitely presented $U$, shift twice to a finite matrix kernel.
+Every module is a filtered colimit of finitely presented modules,
+and Tor commutes with these colimits. For coherence clear the
+denominators in a finite matrix and use Theorem~\ref{thm:syzygy}.
+\end{proof}
+
+\section{Coherence and bounded lifting}\label{s:positive}
+We recall that a commutative ring is coherent if every finitely
+generated ideal is finitely presented, equivalently if kernels of all
+finite matrices are finitely generated. We first isolate a
+localization argument independent of valuations.
+
+\begin{proposition}[Bounded denominators]\label{prop:den}
+Let $R$ be complete and separated for a regular nonunit $t$, with
+$R/tR$ coherent. Let $L\subset R^m$ be a closed $t$-saturated
+submodule. Then conditions (1)--(3) below are equivalent.
+\begin{enumerate}
+\item $L$ is finitely generated.
+\item $L[1/t]$ is finitely generated over $R[1/t]$.
+\item $L[1/t]$ is countably generated over $R[1/t]$.
+\end{enumerate}
+In particular $R$ is coherent if and only if $R[1/t]$ is coherent.
+\end{proposition}
+\begin{proof}
+Only the last implication back to the first needs proof. Lift
+countably many generators after clearing denominators and let $N_s$
+be the submodule generated by the first $s$. Saturation gives
+$L\cap t^nR^m=t^n L$. Hence $L$ is a complete metrizable group and
+\[
+            L=\bigcup_{s,d\ge0}\{u\in L:t^d u\in N_s\}.
+\]
+The closures of these subgroups cover $L$. By Baire's theorem one
+closure contains a neighborhood of zero and therefore $t^cL$ for some
+$c$. Thus $t^h L\subseteq\overline{N_s}$ for $h=c+d$. Write
+$N_s=\Psi R^s$. For each $u=u_0\in L$ choose successively
+$t^h u_i=\Psi a_i+t^{h+1}u_{i+1}$. Summing after multiplication by
+$t^i$ gives $t^h u=\Psi(\sum_{i\ge0}t^i a_i)$. In particular
+$t^h L\subseteq N_s$ holds without a closure. This is the open
+mapping argument in the present setting, cf.~\cite{Henkel}.
+
+For a finitely generated submodule $N=\Psi R^s\subset R^m$,
+the submodule $(N:t)=\{u:tu\in N\}$ is finitely generated. Lift
+a finite set of generators of $\ker(\Psi\bmod t)$ and adjoin
+$t$ times the standard basis of $R^s$. These generate
+$\Psi^{-1}(tR^m)$. Their images divided by $t$ generate $(N:t)$.
+Iterate $h$ times. Since $L$ is saturated,
+$(N_s:t^h)=L$. This argument requires coherence only modulo $t$.
+Kernels of matrices are closed and saturated, and denominators
+of a finite matrix can be cleared simultaneously.
+\end{proof}
+
+We will also use that $R/t^s$ is coherent for all $s$ in this
+proposition. Here is the direct argument. For a matrix $\Phi:R^m\to R^n$,
+we prove finite generation of $\Phi^{-1}(t^s R^n)$ by induction
+starting from $\Phi^{-1}(R^n)=R^m$ at $s=0$. If its generators are the columns of $\Psi$,
+write $\Phi\Psi=t^s D$. Then
+$\Phi^{-1}(t^{s+1} R^n)=\Psi(D^{-1}(t R^n))$, which is finitely
+generated by the same one-step calculation. Reduce modulo $t^s$.
+
+\begin{lemma}[Bounded intersections]\label{lem:bounded}
+Assume \eqref{S}. Let $P$ be a finite free $V$-module and
+$M_i$ a decreasing sequence of finitely generated submodules between
+$aP$ and $P$, where $a\ne0$. Every nested sequence of nonempty
+cosets of the $M_i$ in $P$ has nonempty intersection, and
+$\bigcap_i M_i$ is finite free.
+\end{lemma}
+\begin{proof}
+In rank one the cosets are closed balls with valuation thresholds
+between $0$ and $v(a)$. A point in their intersection in $\Kc$
+can be approximated by a point of $K$ to valuation greater than
+$v(a)$. The intersection ideal is principal because the supremum
+of the thresholds lies in $\Gamma$.
+
+In higher rank project to the first coordinate and choose a common
+coordinate there. The fibers are cosets of the intersections with
+the other coordinates. These submodules are finitely generated by
+coherence of $V$ and contain the corresponding $a$-multiple.
+Induction gives a common point. This also shows that projection of
+the intersection of the modules equals the intersection of the
+projections. Lift a generator of the latter and add generators
+of the kernel intersection. The resulting finite torsion-free module
+over $V$ is free.
+\end{proof}
+
+\begin{proposition}\label{prop:good}
+Under \eqref{S} every finite matrix kernel over $A$ or $B$ is finite
+free. Both rings are coherent GCD domains of weak dimension two.
+\end{proposition}
+\begin{proof}
+For $\Phi:A^m\to A^n$ let $L$ be its kernel, $L_s$ its kernel
+modulo $\pi^s$, and $\Lambda_s\subseteq V^m$ the reduction of $L_s$
+modulo $\pi$. Put $\Lambda=\im(L\to V^m)$. The $\Lambda_s$ are
+finitely generated by coherence at finite thickness, since $V$ is
+coherent. They decrease and contain $\Lambda$.
+
+Over $\Frac A$ choose a generalized inverse of $\Phi$ by taking a
+section on its image and extending by zero on a complement. Clear
+denominators to obtain $D$ over $A$ with
+$\Phi D\Phi=\pi^e b\Phi$, where $\bar b\ne0$.
+For $\Phi u\in\pi^{e+1}A^n$, the vector
+$b u-\pi^{-e}D\Phi u$ is integral, is in $L$, and reduces to
+$\bar b\bar u$. Thus for $P=\Lambda_{e+1}$ we have
+\begin{equation}\label{eq:lattice}
+          \bar bP\subseteq\Lambda\subseteq\Lambda_s\subseteq P
+                      \quad(s\ge e+1).
+\end{equation}
+Here $P$ is finite free over $V$. The uniform lower bound in
+\eqref{eq:lattice} is what permits an incomplete ground field.
+
+To see that $\Lambda=\bigcap_s\Lambda_s$, put
+$E_r=\bigcap_{s\ge r}\im(L_s\to L_r)$. Fix $u\in E_r$.
+The possible lifts to $L_{r+1}$ that come from $L_s$, for $s>r$,
+are nonempty nested cosets. Under the identification
+$\pi^r A^m/\pi^{r+1}A^m\simeq V^m$, their difference modules
+are $\Lambda_{s-r}$.
+Indeed the difference of two solutions agreeing at depth $r$ is
+$\pi^r$ times a solution modulo $\pi^{s-r}$, and conversely.
+Translate by one representative at $s=r+e+1$ and identify that
+layer with $V^m$. By \eqref{eq:lattice} and
+Lemma~\ref{lem:bounded}, all later cosets have a common point.
+Thus $E_{r+1}\to E_r$ is onto. Compatible lifts give a solution
+over $A$ by completeness. This proves the equality, and the same
+lemma gives a finite basis of $\Lambda$.
+
+Since $L$ is saturated, $L/\pi L=\Lambda$. Lift the basis to $L$,
+subtract combinations to match successive residues, and sum the
+coefficients in $A$. This generates $L$. A nontrivial relation,
+divided by the highest common power of $\pi$, would contradict
+independence modulo $\pi$. The assertion over $B$ follows by clearing
+denominators and localizing. Applying this result to $(x,-y)$ with
+$x,y$ nonzero gives a free rank-one intersection $(x)\cap(y)$,
+the standard lcm criterion for a GCD domain.
+
+Finite presentations now give resolutions of length at most two,
+hence the same bound on weak dimension by filtered colimits. The
+nonzero second Tor with $Q$ in the proof of Theorem~\ref{thm:deep}
+survives in $B$, giving equality in both rings.
+\end{proof}
+
+\section{Divisibility conditions with an unattained bound}\label{s:bad}
+We now build the cyclic modules detecting third Tor. The construction
+uses no multiplicative section of the residue map. We continue to
+assume $\Gamma\subseteq\R$ dense.
+
+\begin{lemma}[Separation]\label{lem:sep}
+Let $D=\pi t+be$ with $t$ a unit and $w(b),w(e)$ finite and positive.
+If $0<w(D')\le w(b)$, then $\pi\in(D,D')$.
+If each of finitely many elements with nonzero reductions has this
+separation property with every other one, their principal ideals
+intersect in the product ideal.
+\end{lemma}
+\begin{proof}
+Write $b=D'a+\pi c$ by comparing residues. Then $D$ is congruent
+to $\pi(t+ce)$ modulo $D'$, with $t+ce$ a unit. If $\pi\in(D,D')$,
+multiplication by $D'$ modulo $D$ is injective by $\pi$-saturation.
+This proves the assertion for a finite family by successive cancellation.
+The same cancellation works if the sum contains only a power of $\pi$.
+\end{proof}
+
+\begin{proposition}[A missing endpoint]\label{prop:obstruct}
+If \eqref{S} fails, there exist positive real numbers $r_i$ with
+$r_{i+1}<10^{-5}r_i$ and elements
+\[
+ C_i=\pi t_i+b_i e_i,\qquad
+ t_i\in A^\times,\quad w(b_i)>.4r_i,\quad w(e_i)>0,\quad
+            .997r_i<w(C_i)\le r_i .
+\]
+Writing $c_i=w(C_i)$, $s=\sum_{i\ge0}c_i$, and
+$B_n=\prod_{i<n}C_i$, there is no $D\in\bigcap_n B_n A$
+with $w(D)=s$.
+\end{proposition}
+\begin{proof}
+First suppose $\Gamma\ne\R$. Choose any scales $r_i$ as above
+and $s_0\in(.998r_0,.999r_0)\setminus\Gamma$. This is possible
+since a proper subgroup cannot contain an interval.
+Use density to choose $c_i\in\Gamma$ successively with
+$s_{i+1}=s_i-c_i\in(.998r_{i+1},.999r_{i+1})$.
+Then $\sum c_i=s_0$ and the required inequalities hold.
+Split each $c_i$ into two values greater than $.4r_i$ and lift
+elements with these values to $b_i,e_i$. Set $t_i=1$.
+There is no such $D$ because $s_0$ is not a value.
+
+Now suppose $\Gamma=\R$ and $\Kc$ is not spherically complete.
+Take a nested family of nonempty closed balls with empty intersection
+in $\Kc$. The supremum $s$ of their valuation thresholds is finite,
+since an unbounded cofinal sequence would give a Cauchy sequence of
+centers. There is no largest threshold. By translation, scaling,
+and restriction to a cofinal subfamily, take $s>0$ and all centers
+integral. Each ball can be centered in $K$ by density.
+
+Choose centers $\gamma_i\in V$ for $i\ge1$, using smaller and smaller
+balls. After choosing $\gamma_i$, choose the next ball to exclude
+$\gamma_i$ and to have threshold arbitrarily close to $s$. Then
+$\lambda_i=v(\gamma_{i+1}-\gamma_i)$ is strictly less than the
+new threshold, and the same value is obtained with any later
+center in place of $\gamma_{i+1}$. Thus $\lambda_i$ increases to $s$.
+The balls of centers $\gamma_i$ and thresholds $\lambda_i$ still
+have empty intersection since each lies in the original ball
+at that stage. By passing to a subsequence we can require
+\[
+ c_i=s-\lambda_i,\qquad 0<c_1<10^{-6}s,\qquad
+                      c_{i+1}<10^{-6}c_i\quad(i\ge1).
+\]
+Set $c_0=s-\sum_{i\ge1}c_i$, $r_i=c_i$ and $T_i=\sum_{j\ge i}c_j$.
+Then $T_{i+1}<2\cdot10^{-5}c_i$ for every $i\ge0$.
+
+To control the second coefficient we first fix an exact reference
+product. Apply Lemma~\ref{lem:contract} with outer factors $1$,
+$t_i=0$, residue values $T_i$, and lifts $a'_i$ of the selected
+residues $a_i$. This gives
+\[
+ R_i=L_i R_{i+1},\qquad L_i=b_i(2a'_{i+1}-R_{i+1}),\qquad
+ w(b_i)=c_i-T_{i+1},\quad w(L_i)=c_i.
+\]
+In particular $R_0=(\prod_{i=0}^n L_i)R_{n+1}$ exactly. Put
+$C_i=L_i+\pi t_i$, with $t_0=1$ and for $i\ge1$ choose units satisfying
+\[
+                  \bar t_i a_0/\bar L_i=\gamma_{i+1}-\gamma_i .
+\]
+This is possible since both sides have value $s-c_i$ when $t_i$
+is a unit. The displayed estimates on $b_i,e_i$ hold with
+$e_i=2a'_{i+1}-R_{i+1}$.
+
+
+Suppose $D$ is a counterexample. Multiplying it by a unit we can
+take $\bar D=a_0$. Thus for every $n$,
+\[
+ D=R_0+\pi h=B_{n+1}(R_{n+1}+\pi z_n)
+\]
+for some $h,z_n\in A$, since the specified leading coefficients
+agree. Expanding once modulo $\pi^2$ gives
+\[
+ \bar h=\bar B_{n+1}\bar z_n+
+           \sum_{i=0}^n\bar t_i a_0/\bar L_i.
+\]
+It follows that the fixed point $q=\bar h-a_0/\bar L_0+\gamma_1$
+satisfies $v(q-\gamma_{n+1})\ge\sum_{i=0}^n c_i$.
+For fixed $j$, choose $n\ge j$ with this sum greater than $\lambda_j$.
+Then $v(q-\gamma_j)\ge\lambda_j$. This contradicts the empty
+intersection.
+\end{proof}
+
+\begin{remark}\label{rem:end}
+Under \eqref{S} every sequence of nonzero reductions with summable
+weights admits such an endpoint. Indeed choose $\bar D$ of weight
+$s$ and consider all the conditions $D\in B_n A$ simultaneously.
+If $D_l$ satisfies them modulo $\pi^l$, the possible residues of $z$
+for which $D_l+\pi^l z\in B_n A+\pi^{l+1}A$ form a nonempty coset
+of $\bar B_n V$ by saturation. These cosets are nested, and their
+thresholds are bounded by $s$. Lemma~\ref{lem:bounded} supplies a
+common residue. Pass to the limit using closedness of the principal
+ideals. This argument needs only $s\in\Gamma$ and spherical
+completeness of $\Kc$ for the particular sequence.
+\end{remark}
+
+\subsection*{Three elements from one missing endpoint}
+Fix the data of Proposition~\ref{prop:obstruct}. Choose
+$\alpha_i,\beta_i,\theta_i\in\Gamma$ in the respective intervals
+\[
+ (1.08,1.09)r_i,\qquad (1.013,1.014)r_i,\qquad (.29,.30)r_i.
+\]
+Apply Lemma~\ref{lem:contract} twice with outer factors $C_i$
+and all parameters $t_i=1$, and then once with outer factors $U_i$
+from the first construction. The resulting identities are
+\begin{equation}\label{eq:three}
+ \begin{aligned}
+ X_i&=C_i U_i X_{i+1},& w(X_i)&=\alpha_i,\\
+ Y_i&=C_i V_i Y_{i+1},& w(Y_i)&=\beta_i,\\
+ Z_i&=U_i W_i Z_{i+1},& w(Z_i)&=\theta_i .
+ \end{aligned}
+\end{equation}
+In these formulas $V_i$ denotes an element of $A$. To check both
+the applications of the lemma and the separation we will need, the
+table gives open bounds in units of $r_i$. Each factor in the first
+column has the form $\pi t+be$ of Lemma~\ref{lem:sep}.
+\[
+ \begin{array}{c|c|c}
+ D&w(D)/r_i&w(b)/r_i\\ \hline
+ C_i&(.997,1]&>.4\\
+ W_i&(.19,.23)&>.19\\
+ U_i&(.079,.094)&>.079\\
+ V_i&(.012,.017)&>.012
+ \end{array}
+\]
+Indeed for $U_i$ the weight of $b$ is
+$\alpha_i-c_i-2\alpha_{i+1}$ and that of $e$ is $\alpha_{i+1}$.
+Replace $\alpha$ by $\beta$ for $V_i$ and replace $(\alpha_i,c_i)$
+by $(\theta_i,w(U_i))$ for $W_i$. The estimates follow from
+$r_{i+1}<10^{-5}r_i$. In particular each entry separates from every
+later entry, also across indices, in the order of this table.
+
+Set $X=X_0$, $Y=Y_0$, $Z=Z_0$ and
+\[
+ P_n=\prod_{i<n} U_i,\qquad
+ H=\bigcap_n P_n A,\qquad M=\bigcap_n B_n A.
+\]
+Both ideals are closed and $\pi$-saturated.
+\begin{lemma}\label{lem:colon}
+One has
+\[
+ H\cap M=XA,\qquad H=(X:Y),\qquad M=(X:Z).
+\]
+The intersection $(X)\cap(Y)$ is not countably generated, even
+after inverting $\pi$.
+\end{lemma}
+\begin{proof}
+By separation, any $a\in H\cap M$ is divisible by $P_n B_n$ for
+each $n$. Thus $w(a)\ge\sup_n(\alpha_0-\alpha_n)=w(X)$. Subtract
+a multiple of $X$ to cancel the residue, divide by $\pi$ in the
+intersection, and repeat. Completeness gives $a\in XA$. The
+opposite inclusion follows from \eqref{eq:three}. In particular
+$HM\subseteq XA$, $Y\in M$ and $Z\in H$. Multiplication by $Y$
+is injective modulo each $U_i$. Indeed all prefix factors through
+index $i$ cancel by separation, and $Y_{i+1}$ cancels by its
+weight and Lemma~\ref{lem:sep}. Thus $aY\in XA$ forces divisibility
+of $a$ by each $U_i$, hence membership in $H$. Cancelling $Z$
+modulo each $C_i$ proves the other colon equality.
+
+The infimum of the weights in $(X)\cap(Y)$ is
+$\alpha_0+\beta_0-s$. For the lower bound every common multiple is
+divisible by $\prod_{i<n} C_i U_i V_i$, whose weight tends to that
+number. For the upper bound use $XY/B_n$. If the intersection were
+finitely generated, one generator $G$ would have minimum weight.
+Successive subtraction and division by $\pi$ as above would give
+$(X)\cap(Y)=GA$. Then $D=XY/G$ would have weight $s$, and
+$XY/B_n\in GA$ gives $B_n\mid D$ for every $n$, contradicting
+Proposition~\ref{prop:obstruct}. Apply Proposition~\ref{prop:den}
+to this closed saturated intersection. Localization commutes with
+the intersection of these two ideals.
+\end{proof}
+
+\subsection*{The trace ideal and the third Tor}
+For an ideal $H$ write $\tr(H)=\sum_{f:H\to A} f(H)$, where $f$
+runs over $A$-linear forms. The exact value of this ideal will
+determine the obstruction.
+
+\begin{proposition}\label{prop:trace}
+With the data above,
+\[
+ H=JH,\qquad \tr(H)=J,\qquad
+ H\dbt_A M \xrightarrow{\ \mathrm{mult}\ } XJ
+ \text{ is an isomorphism}.
+\]
+Moreover
+\[
+ \Tor_3^A(A/(X,Y),A/(X,Z))\simeq A/J .
+\]
+\end{proposition}
+\begin{proof}
+Since $YH=(X)\cap(Y)$, $H$ is not finitely generated. Its reduction
+$E=H/\pi H$ is an ideal in $V$ by saturation. It has no element of
+minimum value, since otherwise the same lifting argument would make
+$H$ principal. Thus $E=\m E$. By the map $b\mapsto(-Yb/X,b)$,
+$H$ identifies with the kernel of the row $(X,Y)$, so it satisfies
+the module hypotheses of Section~\ref{s:upper}.
+Lemma~\ref{lem:multiples} gives $H=JH$, hence $\tr(H)\subseteq J$.
+The factorization of $j\id_H$ in Theorem~\ref{thm:factor} gives
+the reverse inclusion. Indeed every form on $H$ is multiplication
+by a fraction, as is seen after tensoring with $\Frac A$. Writing
+$j\id_H$ as a sum of two rank-one maps $h\mapsto h_i f_i(h)$
+therefore gives $j=\sum_i f_i(h_i)$.
+
+Inside $\Frac A$ we have $\Hom_A(H,A)=X^{-1}M$. To see this, write
+a multiplier as $b/X$ using $X\in H$. Then $Z\in H$ forces
+$b\in(X:Z)=M$, and the converse follows from $HM\subseteq XA$.
+Thus $HM=X\tr(H)=XJ$. As for $H$, the row $(X,Z)$ has kernel
+$M$ via $b\mapsto(-Zb/X,b)$. Tensoring this inclusion with $H$
+remains injective because
+$\Tor^A_1(H,(X,Z))=\Tor^A_2(H,A/(X,Z))=0$
+by Theorem~\ref{thm:syzygy}. On this tensor product the first
+coordinate is $-Z/X$ times the second in the fraction field, so
+the second coordinate, multiplication, is injective. Higher Tor
+vanishes by the same sequence and dimension shifting.
+
+Shift twice along the presentation of $A/(X,Y)$ to obtain
+$\Tor_1^A(H,A/(X,Z))$. It is computed as the homology at $H\oplus H$ of
+\[
+ H\otimes_A M\longrightarrow H\oplus H
+       \xrightarrow{\ (X,Z)\ } H .
+\]
+Indeed a free module surjecting onto $M$ gives the same boundaries,
+since tensoring preserves surjections. A cycle $(r,b)$ has $b\in H\cap(X:Z)=XA$. Conversely each $Xa$
+gives the unique cycle $(-Za,Xa)$, since $Z\in H$. The second
+coordinates of the boundaries form exactly $HM=XJ$. Hence the
+homology is $XA/XJ\simeq Q$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:good} handles \eqref{S}. Otherwise
+Lemma~\ref{lem:colon} rules out coherence and the GCD property in
+both rings. Corollary~\ref{cor:upper} gives the upper bounds and
+the annihilation statement, also after localization. The cyclic
+pair in Proposition~\ref{prop:trace} attains the bound precisely
+on $V(J)$, since $Q$ survives at every prime containing $J$.
+All modules over a localization are localizations of $A$-modules,
+so off $V(J)$ every third Tor vanishes. Finally $Q[1/\pi]$ is its
+fraction field, and $Q$ has precisely two primes.
+\end{proof}
+
+\section{Higher rank and the Witt criterion}\label{s:high}
+
+\begin{proposition}\label{prop:high}
+Suppose $0<w(b)<\infty$ and $D=\bigcap_{n\ge1}b^n A\ne0$.
+There is a pair $X,g$ with nonzero reductions such that
+$(X:g)=D$. Their principal ideals have intersection not countably
+generated in either $A$ or $B$.
+\end{proposition}
+\begin{proof}
+The ideal $D$ is closed and $\pi$-saturated. Choose $X\in D$ with
+nonzero reduction by removing a power of $\pi$. Put
+\[
+ X_j=X/b^j,\qquad g=\sum_{i\ge0}\pi^{i^2} X_{i^2}.
+\]
+If $z\in D$, summing the series with coefficients $z/b^{i^2}$
+shows $zg\in XA$. Conversely let $zg\in XA$. Truncate modulo
+$\pi^{(i+1)^2}$ for any $i\ge1$. The terms of index less than $i$,
+as well as $XA$, lie in $X_{i^2} b^{2i-1} A$. It follows that
+\[
+ \pi^{i^2}X_{i^2}z\in X_{i^2} b^{2i-1}A+\pi^{(i+1)^2}A .
+\]
+First cancel $X_{i^2}$ by preservation of $\pi$-adic order, then
+cancel $\pi^{i^2}$ using saturation of $b^{2i-1}A$. This gives
+$z\in b^{2i-1}A+\pi^{2i+1}A$. Fixing any exponent of $b$ and
+letting $i$ grow proves $z\in D$ by closedness. Since $D=bD\ne0$,
+Nakayama's lemma prohibits finite generation. Now
+$(X)\cap(g)=gD$ and Proposition~\ref{prop:den} applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:witt}]
+The rank-one case follows from Theorem~\ref{thm:main} and its proof.
+In higher rank there exist $a_0,b_0\in V$ with
+$v(a_0)>n v(b_0)>0$ for every $n\ge1$, by the ordered group
+criterion for the Archimedean property. For $b=[b_0]$ the nonzero
+element $[a_0]$ belongs to all $b^n A$ by multiplicativity of
+Teichm\"uller lifts. Proposition~\ref{prop:high} excludes both
+coherence and the GCD property, integrally and after localization.
+\end{proof}
+
+\section{Divisors of the cyclotomic element}\label{s:cyclo}
+Let $C$ be a perfectoid field of characteristic zero containing a
+compatible system of primitive $p^n$-th roots of unity. Put
+$F=C^\flat$, $V=\cO_F$, $A=W(V)$ and $\pi=p$. Write $v$ for the
+valuation on $F$ induced by $v_C(p)=1$. With $\varphi$ denoting
+Witt Frobenius, put
+\[
+ \epsilon=(1,\zeta_p,\zeta_{p^2},\ldots),\qquad u=\epsilon-1,\qquad
+ \mu=[\epsilon]-1,\qquad
+ \xi=\mu/\varphi^{-1}\mu,\qquad \xi_i=\varphi^{-i}\xi\quad(i\ge0).
+\]
+The fraction for $\xi$ is a geometric sum. Here $J=W(\m)$.
+Theorem~\ref{thm:deep} writes $\mu$ as a sum of two products in
+$J$. Following the question in \cite[p.~329]{BMS}, we ask
+when one product suffices. In this section
+$\N=\{0,1,2,\ldots\}$ and $E$ is called eventually periodic if its
+indicator is periodic outside a finite initial interval.
+
+\newpage
+\begin{theorem}\label{thm:cyclo}
+For divisors of $\mu$ up to units the map
+\[
+                    X\longmapsto E_X=\{i\in\N:\xi_i\mid X\}
+\]
+is an order embedding for divisibility and inclusion. Complement
+corresponds to $X\mapsto\mu/X$. A divisor lies in $J$ exactly when
+its support $E_X$ is infinite. The image has the following descriptions.
+\begin{enumerate}
+\item If $F$ is spherically complete, the image consists of the
+      sets $E$ with $\sum_{i\in E}p^{-i}\in v(F^\times)$.
+\item For algebraically closed $F$ the image contains all eventually
+      periodic sets. If also $v(F^\times)\subseteq\Q$, these are all
+      the supports. In particular this holds for $C=\C_p$.
+\item For every finite extension $C$ of
+      $C_0=\widehat{\Q_p(\mu_{p^\infty})}$ the image consists
+      exactly of the finite and the cofinite sets.
+\end{enumerate}
+Thus the least number of products in $J$ summing to $\mu$ is one
+over $\C_p$ and two over every such finite extension of $C_0$.
+\end{theorem}
+
+To our knowledge, the support criteria in parts~(1) and~(3) are
+new. Part~(3) excludes a factorization of $\mu$ into two elements
+of $J$ over every finite extension of $C_0$. As the example in
+\emph{Further questions} shows, the obstruction can persist when
+the weight of the proposed support belongs to the value group.
+
+\subsection*{The order embedding}
+The tilt formula gives $v(u)=p/(p-1)$ by taking the limit of
+$p^n v_C(\zeta_{p^n}-1)$. Thus $v(\bar\xi_i)=p^{-i}$.
+By \cite[Example 3.16]{BMS}, $\xi$ generates the kernel of
+$\theta:A\to\cO_C$, so the $\xi_i$ are prime and pairwise
+nonassociate. Each maps to $p$ in $W(k)$. We have
+\[
+             \mu=\left(\prod_{i<n}\xi_i\right)\varphi^{-n}\mu .
+\]
+For $XY=\mu$ both reductions are nonzero. Every $\xi_i$ divides at
+least one factor. Every finite product of distinct assigned primes
+divides that factor. In particular,
+\[
+ v(\bar X)\ge \sum_{i\in E_X}p^{-i},\qquad
+ v(\bar Y)\ge \sum_{i\in E_Y}p^{-i}.
+\]
+Adding shows that the inequalities are equalities and that the sets
+partition $\N$. Counting one extra copy also rules out a repeated
+prime. A finite support forces association to that finite product
+since the remaining factor has unit residue. An infinite support
+forces divisibility of the image in $W(k)$ by every power of $p$.
+These observations prove the assertion about $J$.
+
+For clarity, if $P_n=\prod_{i\in E,\ i<n}\xi_i$ divides $X$ and $Y$
+for all $n$ and $v(\bar X)=\sum_{i\in E}p^{-i}<\infty$, then $X\mid Y$.
+Indeed $z=Y/X\in W(F)$ exists there since $X$ is a unit in that ring.
+The elements $D_n=X/P_n$ satisfy $D_n z\in A$ and
+$v(\bar D_n)\to0$. Hence $\bar z\in V$. Replace $z$ by
+$(z-[\bar z])/p$. The same conditions persist since
+$pW(F)\cap A=pA$. Repetition puts all digits of $z$ in $V$, proving
+the claim. Apply it with $E=E_X\subseteq E_Y$ to obtain the order
+embedding. Apply Remark~\ref{rem:end} to the prescribed primes,
+inserting $1$ at omitted indices, to construct such an $X$ in
+case (1). Taking $Y=\mu$ proves $X\mid\mu$, and the value equality
+excludes additional primes. This also proves necessity in (1).
+
+\subsection*{Algebraically closed fields}
+Ansch\"utz~\cite[Lemma 4.6 and the proof of Theorem 4.9]{Ans}
+gives the underlying Frobenius equation and compares the product
+of the resulting factors with $\mu$ up to a scalar. For unramified
+coefficients of degree $d$, Frobenius permutes the $d$ components
+cyclically. This is the source of the periodic factorization below,
+including the even and odd factors for $d=2$. We give a direct
+lifting argument to identify the support of each factor. It uses
+no filtered exactness assertion from \cite{Ans}.
+
+Fix $d\ge1$. Solve $X=\xi\varphi^{-d}X$, or equivalently
+$\varphi^d X=\varphi^d(\xi)X$, with nonzero reduction. Start with a
+nonzero root of $x^{p^d-1}=\bar\xi^{p^d}$ in $F$. It is integral.
+Given a solution modulo $p^l$, adding $p^l[y]$ reduces the next
+correction to an equation
+$y^{p^d}-\bar\xi^{p^d} y=c$ with $c\in V$.
+A root exists in $F$ and is integral by the monic equation.
+Completeness gives $X$. Now $Y=\prod_{j<d}\varphi^{-j}X$ satisfies
+$Y=\xi\varphi^{-1}Y$, as does $\mu$. Their quotient in $W(F)^\times$
+is Frobenius fixed, hence lies in $\Z_p^\times$ by inspection of
+digits. Iteration of the equation for $X$ shows $d\N\subseteq E_X$.
+The $d$ shifted supports already cover every index, so each is
+exactly its prescribed residue class. Products realize their unions.
+For an eventually periodic set, choose an initial segment of length
+$n$, multiply its prescribed primes, and append a $\varphi^{-n}$
+shift of the periodic construction. The displayed factorization of
+$\mu$ proves divisibility. Conversely a rational value of
+$v(\bar X)/p$ has an eventually periodic base-$p$ expansion.
+The digits here are $\mathbf 1_{E_X}(i)$, starting at place $i+1$.
+The two possible expansions at a terminating value are both
+eventually periodic, including the endpoint $1$ when $p=2$.
+This proves (2).
+
+\subsection*{Finite extensions of the cyclotomic tower}
+Here an obstruction to splitting a divisor is visible in the negative
+exponents of a logarithm. A norm permits us to do the calculation in
+the base field even if the degree is divisible by $p$.
+
+The finite cyclotomic layers are totally ramified and generated
+integrally by $\zeta_{p^n}-1$ by Eisenstein. Frobenius on the
+integers modulo $p$ is surjective by passing to the next layer.
+Completion preserves this quotient. Thus $C_0$ is perfectoid.
+Its tilt $F_0$ is the completion of
+\[
+                    \bigcup_{r\ge0}\F_p((u^{1/p^r})).
+\]
+Indeed these series fields embed by evaluation. The projection
+$\cO_{F_0}\to\cO_{C_0}/p$ is onto, with kernel the elements of
+valuation at least one. The elements $\epsilon^{1/p^r}$ project to
+$\zeta_{p^r}$ modulo $p$. After subtracting a polynomial approximation,
+divide the difference by $u^{(p-1)/p}$ of valuation one and iterate.
+This proves density on the integers, hence on the field.
+By \cite[Theorem 3.7]{Sch}, $F/F_0$ is finite. Write
+$h=[F:F_0]$ and $a=v_p(h)$. For this calculation put
+$\nu=(p-1)v/p$, so $\nu(u)=1$ and
+$\nu(F_0^\times)=\Z[1/p]$.
+
+Set $R=W(F_0)$, $R^+=W(\cO_{F_0})$, and $t^\beta=[u^\beta]$ for
+$\beta\in\Z[1/p]$. For $m\ge1$ we have an additive decomposition
+\begin{equation}\label{eq:negative}
+ R/(R^++p^m R)=
+   \bigoplus_{\substack{\beta\in\Z[1/p]\\\beta<0}}
+                         (\Z/p^m\Z)t^\beta .
+\end{equation}
+For $m=1$, approximate modulo the valuation ring by an element of a
+single Laurent series field. Its negative part is finite, and a
+nonzero such polynomial has negative valuation. Next lift the finite
+negative part and the integral residue separately and divide the
+remaining difference by $p$. This gives existence by induction.
+Reduce a relation modulo $p$, then use $pR\cap R^+=pR^+$ and divide
+by $p$ to get uniqueness. Denote the resulting additive coefficients
+by $c_{\beta,m}$. Frobenius multiplies exponents by $p$ and fixes
+scalars. If $t^b Z\in R^++p^mR$ with $b\in\Z[1/p]$ nonnegative,
+then $c_{\beta,m}(Z)=0$ for $\beta<-b$. Indeed multiplication by
+$t^b$ respects the additive quotient for this sign of $b$.
+
+For a unit $Z\in R^\times$ define
+\[
+                 \mathcal L(Z)=p^{-1}\log(Z/[\bar Z]) .
+\]
+This belongs to $R$, is additive on products and commutes with
+Frobenius. The argument of the logarithm belongs to $1+pR$.
+The valuation bound $k-1-v_p(k)\ge0$ tends to infinity, so the
+formal logarithm identity for commuting variables can be evaluated
+by total degree also at $p=2$. For $Z=[z]+pH\in R^+$ with $z\ne0$
+and $H\in R^+$,
+\[
+ \mathcal L(Z)=\sum_{k\ge1}
+            (-1)^{k+1}\frac{p^{k-1}}{k}[z]^{-k}H^k .
+\]
+Let $K_m=\max\{k\ge1:k-1-v_p(k)<m\}$. Every surviving term
+modulo $p^m$ becomes integral on multiplication by
+$t^{K_m\nu(z)}$. Thus for each fixed $\beta<0$ and $m$,
+\begin{equation}\label{eq:tail}
+ c_{\beta,m}(\mathcal L(Z))=0
+                  \quad\text{if } K_m\nu(z)<-\beta .
+\end{equation}
+
+Take $X\mid\mu$, $E=E_X$, $e_i=\mathbf 1_E(i)$ and $P_n$ as above.
+Form $N(X)$ by multiplying over the $h$ embeddings of $F/F_0$ in
+a finite normal closure, acting on Witt coordinates. The extension
+is separable since $F_0$ is perfect. Invariance on coordinates and
+uniqueness of the extension of the valuation show that
+\[
+ N(X)=P_n^h R_n,\qquad R_n=N(X/P_n)\in R^+,\qquad
+ \nu(\bar R_n)=h\,\frac{p-1}{p}\sum_{\substack{i\in E\\i\ge n}}p^{-i}
+                         \longrightarrow0 .
+\]
+As $\mathcal L(\xi_j)=(\varphi^{-j}-\varphi^{-j-1})\mathcal L(\mu)$,
+equation~\eqref{eq:tail} implies
+\begin{equation}\label{eq:norm}
+ c_{\beta,m}(\mathcal L(N(X)))=
+ h\sum_{j<n}e_j c_{\beta,m}
+       \big((\varphi^{-j}-\varphi^{-j-1})\mathcal L(\mu)\big)
+\end{equation}
+for fixed $\beta,m$ and all sufficiently large $n$ depending on them.
+For fixed $m$ the left side has finite support in $\beta$.
+
+If $p$ is odd, take $m=a+1$. Because of the multiplier $h$ it suffices
+to compute $\mathcal L(\mu)$ modulo $p$ on the right. Raising the
+congruence $[1+u^{1/p}]\equiv1+t^{1/p}\bmod p$ to the $p$-th power
+gives $[1+u]\equiv(1+t^{1/p})^p\bmod p^2R$. Consequently
+\[
+       \mathcal L(\mu)\equiv
+          \sum_{r=1}^{p-1}\frac{\binom p r}{p}t^{-r/p}
+                                      \pmod {pR}.
+\]
+These exponents lie in distinct orbits under multiplication by $p$.
+At $\beta_i=-(p-1)/p^{i+1}$, $i\ge1$, the right side of
+\eqref{eq:norm} for sufficiently large $n>i$ is
+$h(e_i-e_{i-1})$ modulo $p^{a+1}$. It vanishes for all large $i$.
+Since $|e_i-e_{i-1}|\le1$, the digits stabilize.
+
+For $p=2$ take $m=a+2$. Squaring twice gives
+$[1+u]\equiv(1+t^{1/4})^4\bmod 8R$. Write $\mu/t=1+2d$. Then
+\[
+         d\equiv 2t^{-3/4}+3t^{-1/2}+2t^{-1/4}\pmod{4R}.
+\]
+Only $k=1,2,4$ survive in the divided logarithm, giving
+\begin{align*}
+ \mathcal L(\mu)&\equiv d-d^2-2d^4\\
+   &\equiv 2t^{-3/4}+3t^{-1/2}+2t^{-1/4}-t^{-1}-2t^{-2}
+                                              \pmod{4R}.
+\end{align*}
+The orbit of $-3/4$ occurs just once. At
+$\beta_i=-3/2^{i+2}$, $i\ge1$, formula~\eqref{eq:norm} now gives
+$2h(e_i-e_{i-1})$ modulo $2^{a+2}$. Again the digits stabilize.
+The extra digit detects a difference that the reduction modulo two
+alone would miss.
+
+In both cases $E$ is finite or cofinite. Conversely every finite
+support is realized by a finite product and the complementary
+divisor gives its complement. This proves (3). Finally a single
+product in $J$ requires two infinite complementary supports.
+The even and odd indices work in (2), and no such partition occurs
+in (3). This completes the proof of Theorem~\ref{thm:cyclo}.
+
+\section*{Further questions}
+Two limitations lead to concrete questions. First, in higher rank
+Proposition~\ref{prop:high} detects failure of coherence, but its
+ideal $D$ need not have the trace computed in
+Proposition~\ref{prop:trace}. Is the weak dimension of $W(V)$
+bounded independently of the rank? Second, for general perfectoid
+$C$, which subsets of $\N$ satisfy the simultaneous divisibility
+conditions defining a divisor of $\mu$? The finite extension case
+shows that the value of the first digit alone can be insufficient.
+For example take $C=C_0(p^{1/(p^2-1)})$. The weight
+$\sum_{i\ge0}p^{-2i}=p^2/(p^2-1)$ belongs to its value group,
+which equals that of the tilt. Nevertheless
+Theorem~\ref{thm:cyclo}(3) excludes the even indices as a support.
+
+\appendix
+\section{Scope of the formal verification}\label{s:lean}
+Selected results have been formally verified in Lean 4.36.0 with
+Mathlib. A fresh build checked the 135 supplied proof modules, their
+aggregate import and theorem audit, and three additional files. Of the 487 distinct declarations
+audited for axioms, none used axioms outside propositional extensionality,
+classical choice and quotient soundness. The accompanying archive includes the sources, pinned versions,
+build commands, full compilation logs, and the statements of the
+audited principal theorems.
+
+The formal results include bijectivity of ordinary ideal multiplication,
+the discrete valuation quotient and its completeness, the flatness
+criterion and positive self-Tor vanishing for the ideal and the quotient.
+They also include the coherence localization criterion, the Witt
+classification with its valuation hypotheses, and a Teichm\"uller
+factorization under algebraic closure. The supplementary correspondence
+table specifies which valuation and comparison arguments are used
+on paper.
+
+The additional file \texttt{Extension.lean} checks the rectangular
+map identities underlying \eqref{eq:mat} and \eqref{eq:reflect}, the
+gain in precision, the elimination recurrence and the two-digit
+identity. It also checks the cycle and boundary descriptions in
+Proposition~\ref{prop:trace}. Assuming the indicated ideal
+relations, \texttt{Homology.lean} constructs a linear equivalence
+between $A/J$ and the cycles modulo the boundaries.
+The construction of those ideals, the proof of the trace equality,
+the homological upper bound, the exact third Tor theorem and the
+classification of cyclotomic supports are paper proofs. Formal
+verification of the entire manuscript is not claimed.
+
+\subsection*{Disclosure and availability}
+This manuscript was generated with assistance from OpenAI's ChatGPT
+and Codex, including mathematical exploration, proof development,
+drafting, computational checks and Lean code. Additional AI reviews
+were used to look for errors. The work has not been peer reviewed.
+The accompanying materials include the AI use statement and
+reproduction instructions. No empirical dataset was used.
+
+\clearpage
+\begin{thebibliography}{15}
+
+\bibitem{Ans}
+J. Ansch\"utz,
+\emph{Breuil--Kisin--Fargues modules with complex multiplication},
+\href{https://arxiv.org/abs/1707.08857v1}{arXiv:1707.08857v1} (2017).
+See also the \href{https://doi.org/10.1017/S1474748024000434}{published erratum}.
+
+\bibitem{AJW}
+M. A. Aouichaoui, A. Jones and Y. Wang,
+\emph{Coherence and the Hilbert--syzygy identity for power series
+over valuation domains},
+\href{https://arxiv.org/abs/2611.05246v2}{arXiv:2611.05246v2} (2026).
+Historical version, \href{https://arxiv.org/abs/2611.05246v3}{withdrawn in v3}.
+
+\bibitem{BMS}
+B. Bhatt, M. Morrow and P. Scholze,
+\emph{Integral $p$-adic Hodge theory},
+\href{https://doi.org/10.1007/s10240-019-00102-z}{Publ. Math. IHES
+\textbf{128} (2018), 219--397}.
+
+\bibitem{GR}
+O. Gabber and L. Ramero,
+\emph{Almost ring theory}, sixth release,
+\href{https://arxiv.org/abs/math/0201175v3}{arXiv:math/0201175v3} (2002).
+
+\bibitem{HS}
+F. Hebestreit and P. Scholze,
+\emph{A note on higher almost ring theory},
+\href{https://arxiv.org/abs/2409.01940v2}{arXiv:2409.01940v2} (2025).
+
+\bibitem{Henkel}
+T. Henkel,
+\emph{An open mapping theorem for rings which have a zero sequence of units},
+\href{https://arxiv.org/abs/1407.5647v2}{arXiv:1407.5647v2} (2014).
+
+\bibitem{Jones}
+A. Jones, \emph{Weak dimension of power series rings over valuation rings},
+\href{https://doi.org/10.1016/j.jpaa.2024.107778}{J. Pure Appl. Algebra
+\textbf{229} (2025), 107778}.
+
+\bibitem{JS}
+S. J{\o}ndrup and L. W. Small,
+\emph{Power series over coherent rings},
+\href{https://doi.org/10.7146/math.scand.a-11530}{Math. Scand.
+\textbf{35} (1974), 21--24}.
+
+\bibitem{Ked}
+K. S. Kedlaya, \emph{Some ring-theoretic properties of $\Ainf$},
+\href{https://arxiv.org/abs/1602.09016v5}{arXiv:1602.09016v5} (2019).
+
+\bibitem{Li}
+Y. Li, \emph{Inner rank and weak global dimension of free power series
+rings over principal ideal and valuation domains},
+\href{https://doi.org/10.5281/zenodo.25879069}{Zenodo,
+doi:10.5281/zenodo.25879069} (2027).
+Also \href{https://hexagonmath.org/abs/2701.00966v1}{Hexagon
+2701.00966v1}, \href{https://hexagonmath.org/pdf/2701.00966v1\#page=16}{Theorem D, p.~16}.
+
+\bibitem{Morrow}
+M. Morrow, \emph{Notes on the $\Ainf$-cohomology of integral $p$-adic
+Hodge theory},
+\href{https://arxiv.org/abs/1608.00922v1}{arXiv:1608.00922v1} (2016).
+
+\bibitem{Pridham}
+J. P. Pridham, \emph{On $q$-de Rham cohomology via $\Lambda$-rings},
+\href{https://doi.org/10.1007/s00208-019-01806-7}{Math. Ann.
+\textbf{375} (2019), 425--452}.
+See also \href{https://arxiv.org/abs/1608.07142v4}{arXiv:1608.07142v4}.
+
+\bibitem{Sch}
+P. Scholze, \emph{Perfectoid spaces},
+\href{https://www.math.uni-bonn.de/people/scholze/PerfectoidSpaces.pdf}{Publ.
+Math. IHES \textbf{116} (2012), 83--161}.
+
+\bibitem{Wang}
+Y. Wang, \emph{Spherical completeness, coherence, and GCD properties of
+formal power series and Witt vector rings},
+\href{https://arxiv.org/abs/2608.04897v2}{arXiv:2608.04897v2} (2026).
+
+\bibitem{Zelich}
+I. Zelich, \emph{Almost Witt vectors},
+\href{https://arxiv.org/abs/2205.14745v2}{arXiv:2205.14745v2} (2023).
+
+\end{thebibliography}
+\end{document}
